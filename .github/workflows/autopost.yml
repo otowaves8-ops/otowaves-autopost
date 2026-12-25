@@ -22,7 +22,7 @@ jobs:
           node-version: '20'
 
       - name: Generate AI Captions & Hooks from Skills
-        env:
+        env:n
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/generate_caption.js
 
@@ -36,6 +36,10 @@ jobs:
         run: |
           git config user.name "otowaves-bot"
           git config user.email "bot@otowaves.local"
-          git add queue/queue.json
-          git diff --staged --quiet || git commit -m "chore: update queue after AI caption & post"
-          git push
+          if [ -f queue/queue.json ]; then
+            git add queue/queue.json
+            git diff --staged --quiet || git commit -m "chore: update queue after AI caption & post"
+            git push
+          else
+            echo "queue/queue.json not found yet — skipping commit."
+          fi
