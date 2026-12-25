@@ -1,87 +1,103 @@
-import fs from "fs";
-import path from "path";
+const fs = require('fs');
+const path = require('path');
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const READY_DIR = path.join(process.cwd(), "queue/ready");
-const QUEUE_FILE = path.join(process.cwd(), "queue/queue.json");
-const SKILL_FILE = path.join(process.cwd(), "skills/insta-hook.md");
+const VIDEO_EXTS = new Set(['.mp4', '.mov']);
+const rootDir = process.cwd();
+const readyDir = path.join(rootDir, 'queue', 'ready');
+const queueDir = path.join(rootDir, 'queue');
+const queuePath = path.join(queueDir, 'queue.json');
+const skillPath = path.join(rootDir, 'skills', 'insta-hook.md');
 
-if (!GEMINI_API_KEY) {
-  console.error("Missing GEMINI_API_KEY secret.");
-  process.exit(1);
+function loadQueue() {
+  if (!fs.existsSync(queuePath)) {
+    return { items: [] };
+  }
+  const parsed = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
+  return Array.isArray(parsed.items) ? parsed : { items: [] };
 }
 
-const skillRules = fs.existsSync(SKILL_FILE)
-  ? fs.readFileSync(SKILL_FILE, "utf-8")
-  : "Write a punchy Hinglish Instagram Reel hook, 2-line story caption, CTA, and 10 relevant hashtags.";
-
-let queue = [];
-if (fs.existsSync(QUEUE_FILE)) {
-  queue = JSON.parse(fs.readFileSync(QUEUE_FILE, "utf-8"));
+function getReadyFiles() {
+  if (!fs.existsSync(readyDir)) return [];
+  return fs
+    .readdirSync(readyDir)
+    .filter((file) => VIDEO_EXTS.has(path.extname(file).toLowerCase()))
+    .sort();
 }
 
-const videoFiles = fs.existsSync(READY_DIR)
-  ? fs.readdirSync(READY_DIR).filter((f) => f.endsWith(".mp4")).sort()
-  : [];
+function buildRawVideoUrl(fileName) {
+  const repo = process.env.REPO_FULL_NAME || 'otowaves8-ops/otowaves-autopost';
+  const branch = process.env.BRANCH_NAME || 'main';
+  return `https://raw.githubusercontent.com/${repo}/${branch}/queue/ready/${encodeURIComponent(fileName)}`;
+}
 
-const existingFiles = new Set(queue.map((item) => item.file));
+async function generateCaptionWithGemini(fileName, skillRules) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const fallback = `${fileName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')}\n\nKaunsa part sabse interesting laga? Comment mein batao.\n\n#otowaves #mahabharat #reelsindia #storytelling`;
 
-async function generateCaption(filename) {
-  // Turns "ep02_karna_entry.mp4" into "ep02 karna entry"
-  const topic = filename.replace(/\.mp4$/i, "").replace(/[_-]+/g, " ");
+  if (!apiKey) return fallback;
 
-  const prompt = `
-Follow these skill instructions strictly:
-${skillRules}
+  const prompt = [
+    skillRules,
+    '',
+    `Video filename: ${fileName}`,
+    'Write one ready-to-post Instagram Reel caption following the rules above.',
+  ].join('\n');
 
-Generate the final Instagram Reel caption (hook + short body + CTA + AI note + hashtags) for the video titled: "${topic}".
-Return ONLY the ready-to-post caption text with no extra explanations or markdown fences.
-`.trim();
-
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
     }),
   });
 
   if (!res.ok) {
-    throw new Error(`Gemini API error: ${res.status} ${await res.text()}`);
+    const errText = await res.text();
+    throw new Error(`Gemini API error (${res.status}): ${errText}`);
   }
 
   const data = await res.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+  return text || fallback;
 }
 
-async function run() {
-  let added = 0;
+async function main() {
+  fs.mkdirSync(queueDir, { recursive: true });
+  const queue = loadQueue();
+  const readyFiles = getReadyFiles();
+  const skillRules = fs.existsSync(skillPath) ? fs.readFileSync(skillPath, 'utf8') : '';
 
-  for (const file of videoFiles) {
-    if (existingFiles.has(file)) continue;
-
-    console.log(`Generating AI caption for: ${file}`);
-    const caption = await generateCaption(file);
-
-    queue.push({
-      file,
-      status: "ready",
-      caption,
-      createdAt: new Date().toISOString(),
-    });
-    added++;
+  if (readyFiles.length === 0) {
+    console.log('No .mp4 or .mov files found in queue/ready/.');
+    fs.writeFileSync(queuePath, JSON.stringify(queue, null, 2) + '\n');
+    return;
   }
 
-  if (added > 0) {
-    fs.writeFileSync(QUEUE_FILE, JSON.stringify(queue, null, 2));
-    console.log(`Added ${added} new video(s) with AI captions to queue.json.`);
-  } else {
-    console.log("No new videos found in queue/ready/.");
+  const fileName = readyFiles[0];
+  let item = queue.items.find((entry) => entry.file === fileName && entry.status !== 'posted');
+
+  if (!item) {
+    item = {
+      file: fileName,
+      ext: path.extname(fileName).toLowerCase(),
+      video_url: buildRawVideoUrl(fileName),
+      status: 'ready',
+      caption: '',
+      created_at: new Date().toISOString(),
+    };
+    queue.items.push(item);
   }
+
+  item.caption = await generateCaptionWithGemini(fileName, skillRules);
+  item.video_url = item.video_url || buildRawVideoUrl(fileName);
+  item.updated_at = new Date().toISOString();
+
+  fs.writeFileSync(queuePath, JSON.stringify(queue, null, 2) + '\n');
+  console.log(`Prepared caption for ${fileName}`);
 }
 
-run().catch((err) => {
+main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
