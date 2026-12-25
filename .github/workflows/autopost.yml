@@ -2,30 +2,40 @@ name: Auto Post Reel to Instagram
 
 on:
   schedule:
-    - cron: '30 13 * * *' # Roz shaam 7:00 PM IST (13:30 UTC)
-  workflow_dispatch:      # Manual button se test karne ke liye
+    # 13:30 UTC = 7:00 PM IST (daily peak window for India)
+    - cron: '30 13 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  publish:
+  autopost:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run publisher
+
+      - name: Generate AI Captions & Hooks from Skills
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate_caption.js
+
+      - name: Publish Next Ready Reel
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
         run: node scripts/publish.js
-      - name: Move posted files in Git
+
+      - name: Commit Updated Queue
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add queue/
-          git diff --cached --quiet || git commit -m "Moved published Reel to queue/posted"
+          git config user.name "otowaves-bot"
+          git config user.email "bot@otowaves.local"
+          git add queue/queue.json
+          git diff --staged --quiet || git commit -m "chore: update queue after AI caption & post"
           git push
