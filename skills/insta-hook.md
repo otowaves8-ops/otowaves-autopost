@@ -22,3 +22,13 @@
 ## Hashtag Strategy (10–12 max)
 - Mix of 3 broad, 4 niche Mahabharat, and 3 AI cinema tags:
   #Mahabharat #Otowaves #IndianMythology #HindiReels #MahabharatStories #AIFilmmaking #EpicStorytelling #ViralReelsIndia #SanatanDharma #GoogleFlow #AIVideo #ReelsIndia
+# Instagram Reel Hook & Caption Rules (@otowaves8)
+
+- Audience: Indian creators, mythology/Mahabharat viewers, and builders.
+- Language: Hinglish (natural, punchy, easy to read).
+- Structure:
+  1. Line 1: Curiosity or contrarian hook (under 12 words).
+  2. Body: 2-4 short lines explaining the core insight or Mahabharat parallel.
+  3. CTA: One question or comment prompt.
+  4. Hashtags: 5-8 relevant tags at the end.
+- Never invent plot or technical claims not implied by the filename.
