@@ -1,566 +1,122 @@
-<<<<<<< HEAD
 [
   {
-    "id": "E01C1",
-    "hook": "E01C1: No Exit",
-    "voice": "पूरा शहर नाकेबंदी पर है, अब यहाँ से निकलना नामुमकिन है।",
-    "caption": "पूरा शहर नाकेबंदी पर है, अब यहाँ से निकलना नामुमकिन है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L6 (Police Station Exterior Alley)\nSUBJECT: Kalu [K1], 26-year-old Indian male, wavy dark-brown hair, sharp restless eyes, sweating slightly, pressing back flat against a damp brick wall outside the station window.\nATTIRE: Heavy black zip hoodie over black collared shirt, silver curb chain resting on collarbone, dark charcoal cargo pants.\nLOCATION: Exterior gravel lane beside the Police Station [L6], weathered ochre outer wall, frosted glass window with vertical iron security bars seen from outside; interior police activity is a soft warm blur.\nPHYSICS & CAMERA: 50mm portrait lens, eye-level close-up, handheld micro-jitter. Kalu glances sideways with rapid darting pupils, mouth opens slightly on 0.8s, speaks, and closes mouth firmly at 6.0s. No physical interaction with bars.\nLIP-SYNC (Hindi): \"पूरा शहर नाकेबंदी पर है, अब यहाँ से निकलना नामुमकिन है।\"\nAUDIO: Distant police wireless static, dry crunch of gravel under boots, heavy ragged breathing. No background music."
+    "id": "Kachcha_Chittha_20_Episodes:EP001",
+    "hook": "एपिसोड 01: कोई रास्ता नहीं",
+    "voice": "कोई रास्ता नहीं पूरे शहर में नाकेबंदी लग चुकी थी और हर चौराहे पर खाकी वर्दी का साया था। कालू भीगी ईंटों की दीवार से सटा खड़ा अपनी तेज़ धड़कनों को रोकने की कोशिश कर रहा था। वह चुपचाप भागकर अपने बचपन के दोस्त नीलू के सैलून में पहुँचा। नीलू ने बिना कुछ पूछे तुरंत लोहे का शटर नीचे खींच दिया, जिससे बाहर की दुनिया की आवाजें दब गईं। घबराहट के बीच कालू ने नीलू से अपना हुलिया बदलने की गुहार लगाई। नीलू की आँखों में उलझन थी, और उसकी नज़र काउंटर पर उल्टे रखे फ़ोन की लाल बत्ती पर ठहर गई।",
+    "caption": "एपिसोड 01: कोई रास्ता नहीं\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E01C2",
-    "hook": "E01C2: No Exit",
-    "voice": "तू पागल हो गया है कालू, पुलिस हर गली छान रही है!",
-    "caption": "तू पागल हो गया है कालू, पुलिस हर गली छान रही है!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], 28-year-old stocky Indian barber, round face, chevron moustache, wiping sweat from forehead with the back of a wrist, looking anxiously toward the front door.\nATTIRE: Oversized beige crewneck t-shirt, heavy black canvas salon apron with brass rivets.\nLOCATION: Nilu's Salon [L1], black hydraulic styling chair in center, wide vanity mirror with white LED perimeter glow, metal rolling shutter visible at frame edge.\nPHYSICS & CAMERA: 35mm medium shot, stable tripod. Nilu reaches down and pulls the corrugated metal rolling shutter down with a sharp vertical pull until it meets the concrete threshold with a heavy clatter. Nilu turns to camera, speaks, mouth closes cleanly.\nLIP-SYNC (Hindi): \"तू पागल हो गया है कालू, पुलिस हर गली छान रही है!\"\nAUDIO: Metallic grinding scrape of shutter, heavy thud against concrete floor, oscillating wall fan. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP002",
+    "hook": "एपिसोड 02: पहचान मिटानी होगी",
+    "voice": "पहचान मिटानी होगी वॉशबेसिन पर पानी के छींटे मारते हुए कालू का चेहरा शीशे में भी उसे अपना नहीं लग रहा था। उसकी साँसों में अब भी डर भरा था कि कहीं कोई उसे पहचान न ले। नीलू ने अपने क्रोम के औज़ार और कंघी उठाई, लेकिन उसका हाथ जैसे ही कालू के घने बालों पर पहुँचा, वह ठिठक गया। कालू जानता था कि सिर्फ़ बाल काटने से काम नहीं चलेगा, उसे अपनी पुरानी पहचान को पूरी तरह मिटाना होगा। आखिरकार लंबी खामोशी के बाद नीलू ने ट्रिमर उठाया और एक गहरी साँस लेकर उसे चालू कर दिया।",
+    "caption": "एपिसोड 02: पहचान मिटानी होगी\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E01C3",
-    "hook": "E01C3: No Exit",
-    "voice": "सिर्फ़ तू ही मुझे बचा सकता है नीलू, मेरा हुलिया बदल दे।",
-    "caption": "सिर्फ़ तू ही मुझे बचा सकता है नीलू, मेरा हुलिया बदल दे।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1], seated tensely on the edge of the black faux-leather barber chair, fingers gripping the armrests, single sharp focus.\nATTIRE: Black hoodie over black collared shirt, silver neck chain catching LED reflection, dark charcoal cargo pants.\nLOCATION: Nilu's Salon [L1], reflection of Kalu's sharp silhouette in the LED mirror; Nilu remains an out-of-focus beige shoulder blur at the frame margin.\nPHYSICS & CAMERA: 85mm tight close-up, low-angle looking slightly upward. K1 leans forward into key light, lips articulate with tension, chin settles into rigid stillness after final syllable.\nLIP-SYNC (Hindi): \"सिर्फ़ तू ही मुझे बचा सकता है नीलू, मेरा हुलिया बदल दे।\"\nAUDIO: Low electrical buzz of neon mirror strip, distant muffled police siren passing in the lane outside. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP003",
+    "hook": "एपिसोड 03: वो दोपहर",
+    "voice": "वो दोपहर उस मनहूस दोपहर के ठीक दो बजे बैंक के सामने सन्नाटा पसरा था। सूरज की तेज़ धूप में सफेद रंग की कैश वैन सड़क किनारे खड़ी थी और ऊपर लगा सुरक्षा कैमरा पहले ही बेकार पड़ा था। बूढ़े गार्ड रमेश काका हमेशा की तरह लापरवाही से दो मिनट की चाय पीने सड़क पार चले गए। वैन के अंदर ड्राइवर अपने कानों में ईयरबड लगाए बेसुध बैठा था। सड़क के उस पार बिजली के खंभे के पास खड़ा कालू यह सब अपनी तेज़ आँखों से देख रहा था। खुला हुआ दरवाज़ा जैसे उसे किसी अनजान लालच का इशारा कर रहा था।",
+    "caption": "एपिसोड 03: वो दोपहर\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E01C4",
-    "hook": "E01C4: No Exit",
-    "voice": "चेहरा तो बदल दूँगा, पर इस गुनाह का क्या करेगा?",
-    "caption": "चेहरा तो बदल दूँगा, पर इस गुनाह का क्या करेगा?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], standing beside the laminate workstation, jaw tight, looking down at his counter with subtle conflict, ONLY N1 lips move.\nATTIRE: Oversized beige crewneck t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], laminate counter surface beside mirror; a smartphone sits strictly face-down on the laminate with a microscopic red LED dot blinking on its upper edge.\nPHYSICS & CAMERA: 50mm medium close-up, smooth slow push-in. Nilu casually sets his palm near the face-down phone without covering the red pinhole indicator, delivers his dialogue, and swallows dryly.\nLIP-SYNC (Hindi): \"चेहरा तो बदल दूँगा, पर इस गुनाह का क्या करेगा?\"\nAUDIO: Subtle metallic ping of scissors placed on laminate counter, slow ticking of a cheap wall clock. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP004",
+    "hook": "एपिसोड 04: खुला दरवाज़ा",
+    "voice": "खुला दरवाज़ा कालू के क़दम बिना सोचे-समझे वैन की तरफ़ बढ़ गए। उसके और उस खुले पिछले दरवाज़े के बीच सिर्फ़ कुछ क़दमों की दूरी थी। जैसे ही उसने अंदर झाँका, उसे मज़बूत डफ़ल बैग दिखाई दिया। काँपते हाथों से उसने भारी बैग को अपनी छाती से चिपका लिया। ठीक उसी पल ड्राइवर की नज़र रियरव्यू मिरर पर पड़ी। उसने झटके से अपना ईयरबड निकाला और पीछे मुड़कर चिल्लाया। कालू के पास अब सोचने या पीछे मुड़कर देखने का वक़्त नहीं था। वह एड्रेनालिन के झोंके में सड़क पर मुड़ा और अपनी पूरी ताक़त से भाग निकला।",
+    "caption": "एपिसोड 04: खुला दरवाज़ा\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E02C1",
-    "hook": "E02C1: पहचान बदलनी है",
-    "voice": "पहचान मिटानी होगी, ऐसी कि मेरी अपनी माँ भी ना पहचाने।",
-    "caption": "पहचान मिटानी होगी, ऐसी कि मेरी अपनी माँ भी ना पहचाने।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1], wavy hair disheveled, leaning over the white porcelain washbasin, gripping the ceramic rim with white knuckles.\nATTIRE: Black hoodie over black collared shirt, silver chain dangling forward over ceramic basin, dark cargo pants.\nLOCATION: Nilu's Salon [L1], washing station area, white tiled wall with lime-water stains, mirror reflection showing back of head.\nPHYSICS & CAMERA: 35mm wide angle, medium-profile tracking shot. Kalu splashes water onto his face with real fluid droplet dispersion, raises his dripping chin, looks straight into lens, speaks, mouth closes.\nLIP-SYNC (Hindi): \"पहचान मिटानी होगी, ऐसी कि मेरी अपनी माँ भी ना पहचाने।\"\nAUDIO: Water splashing into ceramic basin, tap valve squeaking shut, rhythmic dripping. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP005",
+    "hook": "एपिसोड 05: भाग",
+    "voice": "भाग भारी बैग कंधे पर उठाए कालू बाज़ार की भीड़ में अंधाधुंध दौड़ रहा था। उसे लग रहा था जैसे हर दुकान और हर राहगीर की नज़र उसी पर टिकी हो। दूसरी तरफ़ चाय की चुस्की छोड़ते हुए रमेश काका के हाथ से कप छूट गया और वह बदहवास होकर उसके पीछे दौड़े, लेकिन तब तक कालू काफी आगे निकल चुका था। वह एक चलती ई-रिक्शा के पीछे कूद गया और भीड़-भाड़ वाले रास्तों से होता हुआ अपने घर के अँधेरे स्टोररूम में घुस गया। उसने भारी लकड़ी का दरवाज़ा बंद कर अंदर से कुंडी लगाई और हाँफता हुआ फ़र्श पर गिर पड़ा।",
+    "caption": "एपिसोड 05: भाग\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E02C2",
-    "hook": "E02C2: पहचान बदलनी है",
-    "voice": "बाल कट जाएंगे, दाढ़ी छंट जाएगी, पर ये डर कैसे छुपाएगा?",
-    "caption": "बाल कट जाएंगे, दाढ़ी छंट जाएगी, पर ये डर कैसे छुपाएगा?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], standing rigid, holding a chrome-plated barber scissor and black comb, staring intently at Kalu's hairline.\nATTIRE: Beige oversized t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], counter surface visible with the dark phone positioned face-down, zero screen interface visible.\nPHYSICS & CAMERA: 50mm over-the-shoulder shot (Kalu's out-of-focus black hoodie shoulder in foreground). Nilu snaps the scissor blades twice in air with clean metallic snips, speaks with furrowed brow, mouth seals.\nLIP-SYNC (Hindi): \"बाल कट जाएंगे, दाढ़ी छंट जाएगी, पर ये डर कैसे छुपाएगा?\"\nAUDIO: Sharp double snip of barber shears, ambient hum of fluorescent ballast. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP006",
+    "hook": "एपिसोड 06: माँ की आवाज़",
+    "voice": "माँ की आवाज़ बाहर गली में दोपहर की हल्की धूप फैली थी जब कालू की माँ शांति ने नीले लकड़ी के दरवाज़े पर धीरे से दस्तक दी। अंदर स्टोररूम में कालू की साँसें थम गईं। वह दरवाज़े की दरार से झाँकते हुए अपनी घबराहट छिपाने लगा। माँ की आवाज़ में हमेशा जैसी चिंता थी, वह उसके लिए खाना बनाकर लाई थी और उसकी तबीयत पूछ रही थी। कालू ने भारी मन से सिरदर्द का बहाना बना दिया। माँ के लौटते ही उसने बोरी के नीचे छिपा बैग बाहर निकाला। उस बैग में अस्सी लाख रुपये थे, जिन्हें देखकर उसे अपनी माँ के इलाज का सपना याद आ गया।",
+    "caption": "एपिसोड 06: माँ की आवाज़\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E02C3",
-    "hook": "E02C3: पहचान बदलनी है",
-    "voice": "डर सिर्फ़ पकड़े जाने का है, और मैं पकड़ा नहीं जाऊँगा।",
-    "caption": "डर सिर्फ़ पकड़े जाने का है, और मैं पकड़ा नहीं जाऊँगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1], seated erect in the hydraulic chair, eyes burning with desperate intensity, throat muscles contracting.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Nilu's Salon [L1], centered against the mirror backplate, phone visible face-down on side shelf.\nPHYSICS & CAMERA: 85mm macro close-up focused strictly on Kalu's eyes and mouth. Camera pushes in steadily at 10cm/sec. Lips move distinctly, stopping on hard consonant closure at 6.2s.\nLIP-SYNC (Hindi): \"डर सिर्फ़ पकड़े जाने का है, और मैं पकड़ा नहीं जाऊँगा।\"\nAUDIO: Deep resonant breath, hum of transformer in the ceiling fixture. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP007",
+    "hook": "एपिसोड 07: ताज़ा ख़बर",
+    "voice": "ताज़ा ख़बर शाम ढलते ही सड़क किनारे चाय की टपरी पर रखे पुराने रेडियो पर वही ख़बर बार-बार बज रही थी। कालू अपना काला हुड नीचे खींचे एक कोने में चुपचाप चाय की चुस्की ले रहा था। पास ही खड़ा नीलू रेडियो की ख़बर सुनकर हैरान था। रेडियो बता रहा था कि बैंक वैन से अस्सी लाख रुपये गायब हुए हैं और पुलिस ने बेक़सूर गार्ड रमेश काका को हिरासत में ले लिया है। यह सुनते ही कालू के हाथ काँप गए और काँच का गिलास बेंच पर खनक उठा। नीलू की शक भरी निगाहें धीरे-धीरे उस कोने में बैठे कालू की तरफ़ घूमने लगीं।",
+    "caption": "एपिसोड 07: ताज़ा ख़बर\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E02C4",
-    "hook": "E02C4: पहचान बदलनी है",
-    "voice": "तो फिर बैठ चुपचाप, जैसा कहता हूँ वैसा कर।",
-    "caption": "तो फिर बैठ चुपचाप, जैसा कहता हूँ वैसा कर।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], lifting an electric hair clipper from the hook, his thumb resting near the power switch, eyes darting toward the floor.\nATTIRE: Beige oversized t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], workstation counter, dark phone resting face-down beside talcum powder bottle.\nPHYSICS & CAMERA: 50mm medium shot. Camera pans slowly from the face-down phone to Nilu's conflicted expression. Nilu delivers the line, then flicks the clipper toggle on at exactly 7.0s.\nLIP-SYNC (Hindi): \"तो फिर बैठ चुपचाप, जैसा कहता हूँ वैसा कर।\"\nAUDIO: Distinct mechanical click of plastic switch followed by steady 50Hz hum of electric clipper motor. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP008",
+    "hook": "एपिसोड 08: निलंबित",
+    "voice": "निलंबित थाने की पीली दीवारों के बीच इंस्पेक्टर का गुस्सा मेज़ पर ज़ोर से गिरा। सामने बूढ़ा गार्ड रमेश काका अपनी टोपी हाथों में भींचे सिर झुकाए खड़ा था। तीस साल की ईमानदार नौकरी के बाद आज उस पर साज़िश का इल्ज़ाम लग चुका था। इंस्पेक्टर ने साफ़ कह दिया कि जब तक असली चोर नहीं मिलता, वह निलंबित रहेगा और शहर नहीं छोड़ सकता। बाहर गली में खिड़की के पास दीवार से चिपका कालू यह सारा मंज़र देख रहा था। उसकी आँखों में पछतावे के आँसू उमड़ आए, लेकिन वह अपने किए से भागने के लिए मजबूर था।",
+    "caption": "एपिसोड 08: निलंबित\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E03C1",
-    "hook": "E03C1: वो दोपहर",
-    "voice": "उस दोपहर दो बजे बैंक के सामने कोई परिंदा भी नहीं था।",
-    "caption": "उस दोपहर दो बजे बैंक के सामने कोई परिंदा भी नहीं था।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon - Flashback Setup)\nSUBJECT: Kalu [K1], looking into the middle distance, pupils dilated as memory takes over, wavy hair casting thin shadows on forehead.\nATTIRE: Black hoodie over black collared shirt, silver curb chain, dark cargo pants.\nLOCATION: Nilu's Salon [L1], dim salon interior background, blurred counter outline.\nPHYSICS & CAMERA: 50mm close-up, static shot with slow rack focus from the silver chain to Kalu's lips. Speech flows with rhythmic pacing, settling to neutral resting face.\nLIP-SYNC (Hindi): \"उस दोपहर दो बजे बैंक के सामने कोई परिंदा भी नहीं था।\"\nAUDIO: Room tone fades slightly, subtle audio dissolve introducing distant street rumble. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP009",
+    "hook": "एपिसोड 09: फ़रार",
+    "voice": "फ़रार शहर से बाहर निकलने का फैसला कर कालू बस स्टैंड पहुँचा। उसने काँपते हाथों से अपना पुराना बस पास तोड़ दिया, मानो अपनी पिछली ज़िंदगी से रिश्ता खत्म कर रहा हो। घर की गली में माँ शांति अब भी दरवाज़े पर खड़ी उसका इंतज़ार कर रही थी। कालू एक खड़ी बस की खिड़की वाली सीट पर छिपकर बैठ गया, लेकिन बाहर प्लेटफ़ॉर्म पर वर्दी वालों की हलचल देखकर उसके होश उड़ गए। पुलिस हर बस की तलाशी ले रही थी। पकड़े जाने के डर से वह तुरंत बस से नीचे उतरा और समझ गया कि बिना चेहरा बदले वह शहर नहीं छोड़ सकता।",
+    "caption": "एपिसोड 09: फ़रार\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E03C2",
-    "hook": "E03C2: वो दोपहर",
-    "voice": "ड्राइवर भाई, दो मिनट में चाय पीकर आता हूँ, ज़रा देखना।",
-    "caption": "ड्राइवर भाई, दो मिनट में चाय पीकर आता हूँ, ज़रा देखना।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L2 (Bank Street - Flashback)\nSUBJECT: Ramesh [G1], 52-year-old broad-shouldered security guard, grey-peppered moustache, standing casually beside the van door.\nATTIRE: Plain khaki security uniform without readable badges, stiff peaked cap, plain leather belt.\nLOCATION: Bank Street [L2], exterior facade of branch with dark tinted plate glass windows, white cash van parked parallel along curb.\nPHYSICS & CAMERA: 50mm medium shot, direct blinding sunlight casting sharp downward shadows. Guard wipes collar with handkerchief, speaks with relaxed negligence, mouth locks shut.\nLIP-SYNC (Hindi): \"ड्राइवर भाई, दो मिनट में चाय पीकर आता हूँ, ज़रा देखना।\"\nAUDIO: Harsh outdoor ambient noise, distant honk of e-rickshaw, clatter of tea glasses across street. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP010",
+    "hook": "एपिसोड 10: सच या झूठ",
+    "voice": "सच या झूठ बंद शटर वाले सैलून के अंदर इस बार खामोशी भारी थी। कालू ने बिना किसी झिझक के नीलू के सामने अपना पूरा सच उगल दिया। बैंक वैन के अस्सी लाख रुपये सुनकर नीलू सन्न रह गया और उसके हाथ से तौलिया फिसलकर नीचे गिर पड़ा। कालू ने शीशे पर हाथ मारते हुए नीलू को इस खेल में हिस्सा देने का लालच भी दिया। लेकिन नीलू के लिए पैसे से ज़्यादा इस बात का डर था कि उसका दोस्त क्या कर बैठा है। उसकी निगाहें बार-बार काउंटर पर उल्टे रखे उस फ़ोन की तरफ़ जा रही थीं, जिसकी लाल बत्ती चुपचाप सब रिकॉर्ड कर रही थी।",
+    "caption": "एपिसोड 10: सच या झूठ\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E03C3",
-    "hook": "E03C3: वो दोपहर",
-    "voice": "जल्दी आना, कैश का बक्सा अंदर खुला पड़ा है।",
-    "caption": "जल्दी आना, कैश का बक्सा अंदर खुला पड़ा है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: D1 | L2 (Bank Street - Flashback)\nSUBJECT: Driver [D1], 36-year-old stocky man, resting elbow on open driver window sill of the cash van.\nATTIRE: Slate-grey work shirt, round black wireless earbuds visible in both ears.\nLOCATION: Cash Van Cab [L2], steering wheel and dashboard visible with no digital displays or instruments in focus.\nPHYSICS & CAMERA: 50mm close-up through open vehicle window frame. Driver taps steering wheel to earbud beat, speaks dismissively, then turns gaze straight ahead.\nLIP-SYNC (Hindi): \"जल्दी आना, कैश का बक्सा अंदर खुला पड़ा है।\"\nAUDIO: Low engine idle rumble, metallic vibration of van door, faint tinny audio leak from earbud. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP011",
+    "hook": "एपिसोड 11: नया चेहरा",
+    "voice": "नया चेहरा कालू ने अपनी हुडी की जेब से एक सिल्वर-ग्रे विग निकाली और सैलून के काउंटर पर रख दी। वह खुद को साठ साल के एक बूढ़े इंसान में बदलना चाहता था। नीलू ने उसके घने काले बालों को देखकर मना कर दिया, क्योंकि वह इस पागलपन में शामिल नहीं होना चाहता था। लेकिन कालू की आँखों में जेल का डर और ज़िंदगी बचाने की ज़िद साफ़ दिख रही थी। उसने नीलू का हाथ पकड़कर उसे समझाया कि बाल तो फिर उग आएँगे, पर समय हाथ से निकल गया तो कुछ नहीं बचेगा। आखिरकार नीलू ने भारी मन से सफ़ेद कपड़ा कालू के कंधों पर डाल दिया।",
+    "caption": "एपिसोड 11: नया चेहरा\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E03C4",
-    "hook": "E03C4: वो दोपहर",
-    "voice": "दरवाज़ा खुला था, और क़िस्मत ने मुझे इशारा कर दिया।",
-    "caption": "दरवाज़ा खुला था, और क़िस्मत ने मुझे इशारा कर दिया।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L2 (Bank Street - Flashback)\nSUBJECT: Kalu [K1], standing by an electric utility pole 15 meters away, observing the parked van through narrowed eyes.\nATTIRE: Black hoodie over black collared shirt, silver chain tucked partially into collar, dark cargo pants.\nLOCATION: Bank Street [L2], broken concrete sidewalk, broken CCTV camera dome on pole angled uselessly at the sky.\nPHYSICS & CAMERA: 85mm telephoto shot compressing distance. Kalu pulls hoodie drawstrings tight, mutters under breath with crisp lip movements, and steps off the curb moving screen-left to screen-right.\nLIP-SYNC (Hindi): \"दरवाज़ा खुला था, और क़िस्मत ने मुझे इशारा कर दिया।\"\nAUDIO: Passing motorcycle exhaust roar, dry wind rustling street litter, quick intake of breath. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP012",
+    "hook": "एपिसोड 12: स्टोररूम",
+    "voice": "स्टोररूम घर के पिछवाड़े वाले अँधेरे स्टोररूम में झाडू लगाते वक़्त शांति का ध्यान अचानक कोने में रखी बोरी पर गया। जब उसने बोरी हटाकर डफ़ल बैग की चेन खोली, तो अंदर नोटों के बंडल देखकर उसकी साँसें रुक गईं। उसे समझते देर नहीं लगी कि यह वही चोरी का पैसा है। वह नीले ट्रंक के सहारे फ़र्श पर बैठ गई और कालू की बचपन की तस्वीर सीने से लगाकर फूट-फूटकर रो पड़ी। लेकिन इस माँ ने हमेशा ईमानदारी सिखाई थी। आँसू पोंछते हुए उसने बैग उठाया, दरवाज़े पर ताला जड़ा और उस पाप के पैसे को घर से बाहर निकालने का फैसला कर लिया।",
+    "caption": "एपिसोड 12: स्टोररूम\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E04C1",
-    "hook": "E04C1: खुला दरवाज़ा",
-    "voice": "तीन क़दम... सिर्फ़ तीन क़दम की दूरी थी मेरे और उस वैन के बीच।",
-    "caption": "तीन क़दम... सिर्फ़ तीन क़दम की दूरी थी मेरे और उस वैन के बीच।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)\nSUBJECT: Kalu [K1], walking along the vehicle flank with hurried, calculated steps, eyes glued to the open van hatch.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Bank Street [L2], side of the white armored vehicle, sunlight glaring off white painted panels.\nPHYSICS & CAMERA: 35mm tracking shot moving alongside Kalu from left to right. Kalu turns head toward camera, speaks during continuous stride, mouth closes firmly at step completion.\nLIP-SYNC (Hindi): \"तीन क़दम... सिर्फ़ तीन क़दम की दूरी थी मेरे और उस वैन के बीच।\"\nAUDIO: Rhythmic rubber sole scuffs on gritty asphalt, heavy truck passing in background. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP013",
+    "hook": "एपिसोड 13: लाल बत्ती",
+    "voice": "लाल बत्ती सैलून की कुर्सी पर बैठा कालू अब पूरी तरह ट्रिमर की गूंज के बीच घिरा था। उसके सिर से काले बाल नीचे गिर रहे थे और चेहरा तेज़ी से बदल रहा था। अचानक शीशे के प्रतिबिंब में कालू की नज़र काउंटर पर उल्टे रखे फ़ोन पर पड़ी, जिसकी छोटी सी लाल बत्ती लगातार जल-बुझ रही थी। कालू की भवें तन गईं और उसने तुरंत नीलू से उस लाल बत्ती का कारण पूछा। एक पल के लिए नीलू का शरीर खिंच गया, लेकिन उसने चेहरे पर शांत भाव रखते हुए उसे सॉफ़्टवेयर अपडेट का बहाना बना दिया और ट्रिमर की रफ़्तार बढ़ा दी।",
+    "caption": "एपिसोड 13: लाल बत्ती\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E04C2",
-    "hook": "E04C2: खुला दरवाज़ा",
-    "voice": "हाथ काँप रहे थे, पर मैंने बैग उठा ही लिया।",
-    "caption": "हाथ काँप रहे थे, पर मैंने बैग उठा ही लिया।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)\nSUBJECT: Kalu [K1], torso leaning into the rear cavity of the armored cash van, hands reaching inward.\nATTIRE: Black hoodie over black collared shirt, silver chain swings outward under gravity, dark cargo pants.\nLOCATION: Armored Van Interior [L2], steel ribbed flooring, dark heavy-duty canvas duffel bag sitting upright with brass padlock clasp.\nPHYSICS & CAMERA: 50mm interior medium shot looking out at Kalu. Kalu's hands grasp the heavy webbed straps of the duffel bag, veins bulging on forearms. He whispers under strain, mouth finishes cleanly.\nLIP-SYNC (Hindi): \"हाथ काँप रहे थे, पर मैंने बैग उठा ही लिया।\"\nAUDIO: Heavy canvas rustle, dull metallic clunk of bag lifted off corrugated floor plates. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP014",
+    "hook": "एपिसोड 14: अजनबी",
+    "voice": "अजनबी जब सारा काम पूरा हुआ, तो शीशे में दिखने वाला इंसान कोई और ही था। सिल्वर-ग्रे विग और सफ़ेद दाढ़ी के साथ कालू बिल्कुल एक बुजुर्ग लग रहा था। अपनी इस नई शक्ल को देखकर वह खुद भी हैरान रह गया। नीलू ने अपना एप्रन उतारते हुए उसे चलने-फिरने का अंदाज़ भी बदलने की सलाह दी। कालू ने हुड थोड़ा आगे खींचा, नीलू का अहसान माना और आधे खुले शटर के नीचे से झुककर बाहर सड़क पर निकल गया। पीछे खाली सैलून में खड़े नीलू ने धीरे से अपना फ़ोन उठाया; उसके चेहरे पर अब एक कड़ा और भारी फैसला साफ़ झलक रहा था।",
+    "caption": "एपिसोड 14: अजनबी\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E04C3",
-    "hook": "E04C3: खुला दरवाज़ा",
-    "voice": "अरे कौन है पीछे? ओए, बैग छोड़!",
-    "caption": "अरे कौन है पीछे? ओए, बैग छोड़!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: D1 | L2 (Bank Street)\nSUBJECT: Driver [D1], seated in the driver's cabin, adjusting his rearview mirror with right hand, suddenly freezing.\nATTIRE: Slate-grey work shirt, round wireless earbuds in ears.\nLOCATION: Cash Van Cab [L2], sun visor pulled down, plain glass windscreen.\nPHYSICS & CAMERA: 50mm close-up framed from passenger side. Driver's eyes widen in mirror reflection, he rips out one earbud with a snap, shouts out the open window, lips snap shut.\nLIP-SYNC (Hindi): \"अरे कौन है पीछे? ओए, बैग छोड़!\"\nAUDIO: Plastic snap of earbud removal, sudden yell cutting through diesel drone, gear lever rattle. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP015",
+    "hook": "एपिसोड 15: दोस्ती या फ़र्ज़",
+    "voice": "दोस्ती या फ़र्ज़ खाली सैलून में बैठा नीलू गहरी कशमकश से गुज़र रहा था। एक तरफ़ उसके बचपन का यार था और दूसरी तरफ़ एक बेक़सूर बुजुर्ग की उजड़ती ज़िंदगी। उधर चाय की टपरी पर बैठा गार्ड रमेश काका काँपते हाथों से सिक्के गिन रहा था, क्योंकि उसकी पेंशन भी रोक दी गई थी। उस ईमानदार बुजुर्ग की बेबसी ने नीलू के अंदर के डर को खत्म कर दिया। वह अचानक कुर्सी से उठ खड़ा हुआ और शीशे में खुद से वादा किया कि वह किसी बेक़सूर को सज़ा नहीं होने देगा। फ़ोन जेब में डालकर वह तेज़ क़दमों से थाने की ओर चल पड़ा।",
+    "caption": "एपिसोड 15: दोस्ती या फ़र्ज़\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E04C4",
-    "hook": "E04C4: खुला दरवाज़ा",
-    "voice": "अब मुड़कर देखने का वक़्त नहीं था, बस भागना था।",
-    "caption": "अब मुड़कर देखने का वक़्त नहीं था, बस भागना था।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)\nSUBJECT: Kalu [K1], spinning around on his heels, hefting the heavy black duffel against his chest, eyes wide with adrenaline.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Bank Street [L2], rear corner of armored van, pedestrian sidewalk behind him.\nPHYSICS & CAMERA: 35mm low-angle Dutch tilt. Kalu pushes off the back bumper with his boot, sprints forward toward the camera, speaking on the move before breaking past lens frame right.\nLIP-SYNC (Hindi): \"अब मुड़कर देखने का वक़्त नहीं था, बस भागना था।\"\nAUDIO: Sudden violent burst of running footsteps on asphalt, tire squeal down the block. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP016",
+    "hook": "एपिसोड 16: घर की ओर",
+    "voice": "घर की ओर सिल्वर विग और झुके हुए कंधों के साथ कालू भीड़ भरी सड़क से गुज़र रहा था। किसी ने भी उसकी तरफ़ मुड़कर नहीं देखा, जिससे उसका हौसला बढ़ गया। दूसरी तरफ़ नीलू हाथों में फ़ोन भींचे थाने की सड़क पर तेज़ी से आगे बढ़ रहा था। घर से दूर जाने से पहले कालू अपनी माँ को बस एक बार दूर से देखना चाहता था। वह गली के कोने पर रुका और शीशे में अपनी नई शक्ल जाँची। लेकिन जैसे ही उसने गली के अंदर झाँका, उसके क़दम थम गए- नीम के पेड़ के नीचे एक पुलिस कॉन्स्टेबल डंडा लिए पहरा दे रहा था।",
+    "caption": "एपिसोड 16: घर की ओर\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E05C1",
-    "hook": "E05C1: भाग",
-    "voice": "हर आँख मुझे देख रही थी, हर रास्ता बंद लग रहा था।",
-    "caption": "हर आँख मुझे देख रही थी, हर रास्ता बंद लग रहा था।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)\nSUBJECT: Kalu [K1], sprinting along the sidewalk with the bulky black duffel bag hoisted on his right shoulder, muscles straining under momentum.\nATTIRE: Black hoodie billowing behind, black collared shirt, silver chain bouncing rhythmically, dark cargo pants.\nLOCATION: Bank Street [L2], market frontage, shuttered shop fronts rushing past in background blur.\nPHYSICS & CAMERA: 35mm dynamic front tracking shot running backward at matching speed ahead of Kalu. Kalu pants heavily between words, completing sentence before cutting stride.\nLIP-SYNC (Hindi): \"हर आँख मुझे देख रही थी, हर रास्ता बंद लग रहा था।\"\nAUDIO: Hard footfalls slamming concrete, rapid breathless panting, ambient market clamor. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP017",
+    "hook": "एपिसोड 17: पहरा",
+    "voice": "पहरा कालू नीम के पेड़ के तने के पीछे छिपकर अपने घर के बंद ताले को घूर रहा था। माँ घर पर नहीं थी, और यही बात उसे अंदर ही अंदर खाए जा रही थी। तभी सूखी टहनी टूटने की आवाज़ सुनकर पहरे पर खड़े कॉन्स्टेबल ने शक भरी आवाज़ में टोका। कालू ने तुरंत एक कमज़ोर बुजुर्ग की तरह अपनी पीठ झुकाई और खाँसता हुआ वहाँ से आगे बढ़ने लगा। उसने दवा लेने का बहाना बनाया, लेकिन उसकी आवाज़ में छुपे हल्के कंपन ने कॉन्स्टेबल को चौकन्ना कर दिया। सिपाही ने एक क़दम आगे बढ़ाया और उसे रुकने के लिए कहा।",
+    "caption": "एपिसोड 17: पहरा\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E05C2",
-    "hook": "E05C2: भाग",
-    "voice": "चोर... पकड़ो उसे! कोई रोको उसको!",
-    "caption": "चोर... पकड़ो उसे! कोई रोको उसको!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L2 (Bank Street)\nSUBJECT: Ramesh [G1], spilling a small paper cup of tea on the curb, eyes bulging with shock, running clumsily forward.\nATTIRE: Khaki guard uniform, peaked cap askew on head, plain leather belt.\nLOCATION: Bank Street [L2], roadside tea stall corner, spilled milky tea splashing across pavement stones.\nPHYSICS & CAMERA: 50mm tracking shot from behind guard, showing Kalu escaping in the deep distance. Guard stumbles forward, cupping hand around mouth to shout, lips seal abruptly.\nLIP-SYNC (Hindi): \"चोर... पकड़ो उसे! कोई रोको उसको!\"\nAUDIO: Spilling liquid sizzle on hot pavement, frantic breathless shouting, distant crowd commotion. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP018",
+    "hook": "एपिसोड 18: थाना",
+    "voice": "थाना किसी तरह सिपाही की नज़रों से बचकर कालू जब थाने के बाहर वाली गली में पहुँचा, तो खिड़की से अंदर का मंज़र देखकर उसके पैरों तले ज़मीन खिसक गई। उसकी माँ शांति इंस्पेक्टर की मेज़ पर अस्सी लाख रुपये से भरा वही काला बैग रख रही थी। उसने अपने बेटे की ज़िंदगी बख़्शने की गुहार लगाई, लेकिन इंस्पेक्टर ने साफ़ कर दिया कि पैसे लौटाने से जुर्म खत्म नहीं होता। बाहर धूल भरी गली में दीवार के सहारे गिरते हुए कालू फूट-फूटकर रो पड़ा। उसे एहसास हुआ कि उसके एक लालच ने उसकी माँ को भी थाने की चौखट पर ला खड़ा किया।",
+    "caption": "एपिसोड 18: थाना\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E05C3",
-    "hook": "E05C3: भाग",
-    "voice": "तेज़ चला भाई, बाज़ार की तरफ़ मोड़ ले!",
-    "caption": "तेज़ चला भाई, बाज़ार की तरफ़ मोड़ ले!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L2 to L3 (Transit)\nSUBJECT: Kalu [K1], leaping onto the back footboard of a green-and-yellow passenger e-rickshaw, pulling himself onto the bench seat.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Moving E-Rickshaw [L2], cheap vinyl seat upholstery, blurred street passing rapidly out the rear opening.\nPHYSICS & CAMERA: 50mm medium close-up inside the moving rickshaw cabin. Rickshaw vibrates on uneven road. Kalu leans toward the driver partition, speaks urgently, lips settle.\nLIP-SYNC (Hindi): \"तेज़ चला भाई, बाज़ार की तरफ़ मोड़ ले!\"\nAUDIO: High-pitched whine of electric rickshaw motor, vibration of thin sheet metal roof, horn beeps. No BGM."
+    "id": "Kachcha_Chittha_20_Episodes:EP019",
+    "hook": "एपिसोड 19: कच्चा चिट्ठा",
+    "voice": "कच्चा चिट्ठा अंदर थाने में माहौल और भारी हो गया जब नीलू ने आगे बढ़कर अपना फ़ोन मेज़ पर रख दिया। उस फ़ोन में कालू का पूरा इक़बाल-ए-जुर्म रिकॉर्ड था। अपने बेटे के सबसे करीबी दोस्त के हाथ में सबूत देखकर शांति की आँखों में गहरा दुख उतर आया। उधर इंस्पेक्टर ने तुरंत वायरलेस पर अलर्ट जारी किया और पूरे इलाके में नाकेबंदी का आदेश दिया। खिड़की के बाहर से यह सब सुनते ही कालू के होश उड़ गए। उसका अपना कच्चा चिट्ठा अब पुलिस के सामने खुल चुका था। एक पल भी गँवाए बिना वह मुड़ा और अपनी पूरी ताक़त से बाहर सड़क की ओर भागा।",
+    "caption": "एपिसोड 19: कच्चा चिट्ठा\n\n#Otowaves #FacelessReels"
   },
   {
-    "id": "E05C4",
-    "hook": "E05C4: भाग",
-    "voice": "यहाँ तक कोई नहीं आ सकता... फ़िलहाल बच गया।",
-    "caption": "यहाँ तक कोई नहीं आ सकता... फ़िलहाल बच गया।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L4 (Storeroom Inside L3)\nSUBJECT: Kalu [K1], slamming a heavy wooden interior door shut and throwing a sliding iron deadbolt into place with a sharp clank.\nATTIRE: Black hoodie drenched in sweat, black collared shirt, silver chain, dark cargo pants.\nLOCATION: Storeroom [L4], windowless dim space, single bare 40W bulb swaying overhead, blue steel trunk in corner.\nPHYSICS & CAMERA: 35mm wide shot. Kalu leans his entire back against the secured inward-swinging door, sliding down until seated on the raw concrete floor, delivering line with exhausted relief.\nLIP-SYNC (Hindi): \"यहाँ तक कोई नहीं आ सकता... फ़िलहाल बच गया।\"\nAUDIO: Heavy slam of solid wood door, harsh metallic slide and click of iron bolt, deep gasping exhale. No BGM."
-  },
-  {
-    "id": "E06C1",
-    "hook": "E06C1: माँ की आवाज़",
-    "voice": "कालू... दरवाज़ा खोल बेटा, दोपहर से अंदर क्यों बंद है?",
-    "caption": "कालू... दरवाज़ा खोल बेटा, दोपहर से अंदर क्यों बंद है?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)\nSUBJECT: Shanti [M1], 58-year-old elderly woman, silver hair pulled into a neat low bun, weathered face lined with worry, standing outside in the narrow alley.\nATTIRE: Mustard-yellow cotton salwar suit, off-white crushed cotton dupatta draped over shoulders.\nLOCATION: House Lane [L3], narrow exterior alleyway, exterior of teal-blue painted wooden door, overhanging leafy neem branch.\nPHYSICS & CAMERA: 50mm portrait shot, eye level. Shanti raises her right hand and taps gently with knuckles against the teal wooden door planks. Speaks with gentle maternal tremor, lips settle softly.\nLIP-SYNC (Hindi): \"कालू... दरवाज़ा खोल बेटा, दोपहर से अंदर क्यों बंद है?\"\nAUDIO: Three soft knuckle raps on weathered timber, rustling leaves of neem tree in breeze. No BGM."
-  },
-  {
-    "id": "E06C2",
-    "hook": "E06C2: माँ की आवाज़",
-    "voice": "माँ, सिर में बहुत दर्द है... थोड़ी देर सोने दे मुझे।",
-    "caption": "माँ, सिर में बहुत दर्द है... थोड़ी देर सोने दे मुझे।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: K1 | L4 (Storeroom Interior)\nSUBJECT: Kalu [K1], frozen on the floor beside the blue steel trunk, holding his breath, eyes fixed on the door crack.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Storeroom [L4], dim amber interior lit by single filament bulb, heavy black duffel bag hidden under rough jute sacking.\nPHYSICS & CAMERA: 50mm close-up, low-angle. Kalu places a flat trembling palm against his chest to suppress breathing, speaks in a strained whisper toward the locked door, mouth closing tight.\nLIP-SYNC (Hindi): \"माँ, सिर में बहुत दर्द है... थोड़ी देर सोने दे मुझे।\"\nAUDIO: Muffled exterior street murmur, creak of floorboard beneath Kalu's shift of weight. No BGM."
-  },
-  {
-    "id": "E06C3",
-    "hook": "E06C3: माँ की आवाज़",
-    "voice": "तेरे लिए रोटी बनाकर रखी है, तबीयत ज़्यादा ख़राब है क्या?",
-    "caption": "तेरे लिए रोटी बनाकर रखी है, तबीयत ज़्यादा ख़राब है क्या?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)\nSUBJECT: Shanti [M1], resting her wrinkled forehead against the cool painted wood of the locked door, brow creased in deep concern.\nATTIRE: Mustard-yellow cotton suit, off-white dupatta.\nLOCATION: House Lane [L3], exterior teal-blue door with heavy iron slide latch visibly secured from inside.\nPHYSICS & CAMERA: 85mm intimate profile close-up. Natural diffused daylight across her weathered profile. She speaks with maternal tenderness, pauses, and lets her lips rest together.\nLIP-SYNC (Hindi): \"तेरे लिए रोटी बनाकर रखी है, तबीयत ज़्यादा ख़राब है क्या?\"\nAUDIO: Distant call of a street vendor, soft sigh of elderly woman, gentle breeze. No BGM."
-  },
-  {
-    "id": "E06C4",
-    "hook": "E06C4: माँ की आवाज़",
-    "voice": "इस बैग में अस्सी लाख हैं माँ... तेरी हर बीमारी का इलाज है इसमें।",
-    "caption": "इस बैग में अस्सी लाख हैं माँ... तेरी हर बीमारी का इलाज है इसमें।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L4 (Storeroom Interior)\nSUBJECT: Kalu [K1], pulling back the corner of the jute sacking to expose the heavy black nylon duffel bag, eyes wide with conflicting emotion.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Storeroom [L4], dusty concrete floor, oxidized steel trunk corner.\nPHYSICS & CAMERA: 50mm medium shot. Camera tracks downward following Kalu's hand as it gently caresses the cold nylon surface of the bag. He looks up toward the ceiling bulb, delivers line, mouth firms.\nLIP-SYNC (Hindi): \"इस बैग में अस्सी लाख हैं माँ... तेरी हर बीमारी का इलाज है इसमें।\"\nAUDIO: Dull abrasive sound of coarse burlap dragged over canvas, low hum of the bare light bulb. No BGM."
-  },
-  {
-    "id": "E07C1",
-    "hook": "E07C1: Breaking News",
-    "voice": "चाय वाले के रेडियो पर वही ख़बर बार-बार दोहराई जा रही थी।",
-    "caption": "चाय वाले के रेडियो पर वही ख़बर बार-बार दोहराई जा रही थी।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L5 (Tea Stall)\nSUBJECT: Kalu [K1], seated on the far edge of a weathered wooden bench, hoodie pulled low over brow, sipping black tea from a plain glass.\nATTIRE: Black hoodie with hood up, black collared shirt visible at throat, silver chain tucked inside, dark cargo pants.\nLOCATION: Tea Stall [L5], roadside stall, wooden benches, steaming brass kettle on coal furnace in deep background.\nPHYSICS & CAMERA: 50mm medium shot, eye level. Kalu lowers the small glass tumbler to the rough plank bench, glances sideways with watchful eyes, articulates line, mouth snaps shut.\nLIP-SYNC (Hindi): \"चाय वाले के रेडियो पर वही ख़बर बार-बार दोहराई जा रही थी।\"\nAUDIO: Boiling water bubbling in brass kettle, clinking glass tumblers, scratchy low-volume radio static. No BGM."
-  },
-  {
-    "id": "E07C2",
-    "hook": "E07C2: Breaking News",
-    "voice": "बैंक वैन से अस्सी लाख ग़ायब... गार्ड को हिरासत में ले लिया पुलिस ने।",
-    "caption": "बैंक वैन से अस्सी लाख ग़ायब... गार्ड को हिरासत में ले लिया पुलिस ने।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L5 (Tea Stall)\nSUBJECT: Nilu [N1], standing near the stall counter waiting for tea, eyes fixed on an old transistor radio hanging from a wooden post.\nATTIRE: Oversized beige crewneck t-shirt, black canvas apron worn under light windbreaker.\nLOCATION: Tea Stall [L5], stall awning casting light shadow, steam swirling in air.\nPHYSICS & CAMERA: 50mm medium close-up, sharp focus on Nilu. Nilu shakes his head slowly from side to side in disbelief, speaks, and presses lips together firmly.\nLIP-SYNC (Hindi): \"बैंक वैन से अस्सी लाख ग़ायब... गार्ड को हिरासत में ले लिया पुलिस ने।\"\nAUDIO: Crackle of analog AM radio tuning, bubbling tea kettle, distant bicycle bell. No BGM."
-  },
-  {
-    "id": "E07C3",
-    "hook": "E07C3: Breaking News",
-    "voice": "बेक़सूर रमेश काका फँस गए... ये मैंने क्या कर दिया!",
-    "caption": "बेक़सूर रमेश काका फँस गए... ये मैंने क्या कर दिया!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L5 (Tea Stall)\nSUBJECT: Kalu [K1], flinching visibly, his hand trembling so the glass tumbler rattles slightly against the bench wood.\nATTIRE: Black hoodie over black collared shirt, dark cargo pants.\nLOCATION: Tea Stall [L5], end of wooden bench, street lane receding into background.\nPHYSICS & CAMERA: 85mm tight close-up on Kalu's jaw and eyes. Kalu swallows hard, his larynx bobbing up and down. Speaks in a low, raspy undertone, jaw locking.\nLIP-SYNC (Hindi): \"बेक़सूर रमेश काका फँस गए... ये मैंने क्या कर दिया!\"\nAUDIO: Subtle glass chink against wood, intake of breath through nostrils, passing scooter drone. No BGM."
-  },
-  {
-    "id": "E07C4",
-    "hook": "E07C4: Breaking News",
-    "voice": "पुलिस कह रही है कि चोर नज़दीक ही छुपा है, ज़्यादा दूर नहीं जा सकता।",
-    "caption": "पुलिस कह रही है कि चोर नज़दीक ही छुपा है, ज़्यादा दूर नहीं जा सकता।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L5 (Tea Stall)\nSUBJECT: Nilu [N1], turning around slowly to look in Kalu's direction, eyes scanning the seated figure's posture with rising suspicion.\nATTIRE: Beige oversized t-shirt, light windbreaker over apron.\nLOCATION: Tea Stall [L5], roadside edge with dirt curb and passing pedestrian silhouettes out of focus.\nPHYSICS & CAMERA: 50mm medium shot. Camera tracks Nilu's deliberate step forward. Nilu halts, speaks with lowered voice, resting chin into neutral position.\nLIP-SYNC (Hindi): \"पुलिस कह रही है कि चोर नज़दीक ही छुपा है, ज़्यादा दूर नहीं जा सकता।\"\nAUDIO: Dry crunch of dirt under sports shoe, heavy bus horn in far distance. No BGM."
-  },
-  {
-    "id": "E08C1",
-    "hook": "E08C1: निलंबित",
-    "voice": "वैन का दरवाज़ा खुला छोड़कर चाय पीने गए थे? ये लापरवाही नहीं, साज़िश है!",
-    "caption": "वैन का दरवाज़ा खुला छोड़कर चाय पीने गए थे? ये लापरवाही नहीं, साज़िश है!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior)\nSUBJECT: Inspector [P1], 44-year-old stern Indian police officer, sharp square jaw, neatly trimmed moustache, sitting upright behind heavy oak desk.\nATTIRE: Crisp khaki uniform shirt, shoulder tabs, plain brass belt buckle, no readable nameplates or badges.\nLOCATION: Police Station [L6], yellow distemper walls, stacks of bound paper case files, frosted window visible in background.\nPHYSICS & CAMERA: 50mm medium shot, formal low angle. Inspector brings his palm down flat on the desk surface with a sharp, controlled slap. Delivers line with cold authority, jaw clamping shut.\nLIP-SYNC (Hindi): \"वैन का दरवाज़ा खुला छोड़कर चाय पीने गए थे? ये लापरवाही नहीं, साज़िश है!\"\nAUDIO: Sharp palm slap on wood desk, creak of wooden swivel chair, whirring of old three-blade ceiling fan. No BGM."
-  },
-  {
-    "id": "E08C2",
-    "hook": "E08C2: निलंबित",
-    "voice": "साहब, तीस साल की नौकरी में कभी एक रुपया नहीं चुराया... मैं बेक़सूर हूँ।",
-    "caption": "साहब, तीस साल की नौकरी में कभी एक रुपया नहीं चुराया... मैं बेक़सूर हूँ।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L6 (Police Station Interior)\nSUBJECT: Ramesh [G1], standing before the desk, hands clasped together humbly in front of his belt, head bowed low, voice shaking.\nATTIRE: Plain khaki guard shirt and trousers, peaked service cap held in trembling hands at waist level, no badges.\nLOCATION: Police Station [L6], center floor before wooden desk, plain distemper wall backdrop.\nPHYSICS & CAMERA: 50mm eye-level portrait shot. Guard's shoulders hunch in defeat, chin lifts slightly to speak toward desk, then drops back to chest, lips trembling shut.\nLIP-SYNC (Hindi): \"साहब, तीस साल की नौकरी में कभी एक रुपया नहीं चुराया... मैं बेक़सूर हूँ।\"\nAUDIO: Muffled desk-fan drone, shuffling of paper files off-camera, quiet sniffle. No BGM."
-  },
-  {
-    "id": "E08C3",
-    "hook": "E08C3: निलंबित",
-    "voice": "जब तक असली चोर नहीं मिलता, तुम सस्पेंड रहोगे और शहर छोड़कर नहीं जाओगे।",
-    "caption": "जब तक असली चोर नहीं मिलता, तुम सस्पेंड रहोगे और शहर छोड़कर नहीं जाओगे।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior)\nSUBJECT: Inspector [P1], standing up from his chair, leaning forward with knuckles pressed on the desk blotter, eyes bore into the guard.\nATTIRE: Crisp khaki police shirt, brown leather service belt, no badges.\nLOCATION: Police Station [L6], behind desk, iron-barred side window visible in deep background to the left.\nPHYSICS & CAMERA: 50mm medium close-up, upward angle highlighting dominant authority. Inspector articulates final verdict with icy precision, standing motionless at cut.\nLIP-SYNC (Hindi): \"जब तक असली चोर नहीं मिलता, तुम सस्पेंड रहोगे और शहर छोड़कर नहीं जाओगे।\"\nAUDIO: Creak of leather belt under movement, dull thud of heavy official stamp set onto paper pad. No BGM."
-  },
-  {
-    "id": "E08C4",
-    "hook": "E08C4: निलंबित",
-    "voice": "मेरी लालच की सज़ा उस बुज़ुर्ग को मिल रही है... ये पाप कैसे धोऊँगा?",
-    "caption": "मेरी लालच की सज़ा उस बुज़ुर्ग को मिल रही है... ये पाप कैसे धोऊँगा?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L6 (Police Station Exterior Alley)\nSUBJECT: Kalu [K1], standing outside the barred window in the gravel lane, pressed against the exterior wall, watching the interrogation from safety.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Exterior Lane [L6], rough brick wall, barred window frame seen from outside; interior police figures remain soft blurred silhouettes.\nPHYSICS & CAMERA: 85mm close-up on Kalu's grief-stricken face. Tear wells up in corner of eye but does not spill. Kalu speaks with gut-wrenching guilt, teeth clinching behind lips.\nLIP-SYNC (Hindi): \"मेरी लालच की सज़ा उस बुज़ुर्ग को मिल रही है... ये पाप कैसे धोऊँगा?\"\nAUDIO: Distant telephone ring inside precinct, gust of dry wind swirling dust in alley, ragged breath. No BGM."
-  },
-  {
-    "id": "E09C1",
-    "hook": "E09C1: फ़रार",
-    "voice": "पुरानी ज़िंदगी ख़त्म... अब बस इस शहर से दूर निकलना है।",
-    "caption": "पुरानी ज़िंदगी ख़त्म... अब बस इस शहर से दूर निकलना है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L7 (Bus Stand)\nSUBJECT: Kalu [K1], standing by a concrete pillar near the departure bays, holding a plain white plastic bus pass card in trembling fingers.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Bus Stand [L7], weathered concrete platform, large green passenger bus idling in bay 3, exhaust smoke curling.\nPHYSICS & CAMERA: 50mm close-up on hands and face. Kalu snaps the plain plastic card in two with a sharp snap between thumb and fingers, looks up at bus, speaks, mouth seals.\nLIP-SYNC (Hindi): \"पुरानी ज़िंदगी ख़त्म... अब बस इस शहर से दूर निकलना है।\"\nAUDIO: Sharp plastic snap of card breaking, throbbing diesel engine idle, gravel crunch. No BGM."
-  },
-  {
-    "id": "E09C2",
-    "hook": "E09C2: फ़रार",
-    "voice": "कालू बिना बताए कहाँ चला गया... कभी ऐसा तो नहीं करता था वो।",
-    "caption": "कालू बिना बताए कहाँ चला गया... कभी ऐसा तो नहीं करता था वो।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)\nSUBJECT: Shanti [M1], standing by the open doorway of her lane house, holding a folded cotton hand-towel, looking down the empty alleyway.\nATTIRE: Mustard-yellow cotton salwar suit, off-white crushed dupatta over head.\nLOCATION: House Lane [L3], narrow brick path, teal-blue door open inward behind her, morning sun cutting across cobblestones.\nPHYSICS & CAMERA: 50mm medium portrait shot. Shanti steps forward by one pace, clutching the towel to her chest, calling out down the lane with deep yearning, lips resting softly.\nLIP-SYNC (Hindi): \"कालू बिना बताए कहाँ चला गया... कभी ऐसा तो नहीं करता था वो।\"\nAUDIO: Gentle cooing of pigeons on brick wall, distant temple bell chime, soft breeze through neem leaves. No BGM."
-  },
-  {
-    "id": "E09C3",
-    "hook": "E09C3: फ़रार",
-    "voice": "पुलिस हर बस की तलाशी ले रही है... यहाँ बैठना मौत को दावत देना है।",
-    "caption": "पुलिस हर बस की तलाशी ले रही है... यहाँ बैठना मौत को दावत देना है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L7 (Bus Stand - Bus Interior)\nSUBJECT: Kalu [K1], seated on a cracked vinyl window seat inside the bus, ducking his head low as two khaki uniforms walk past outside.\nATTIRE: Black hoodie pulled far forward over wavy dark hair, dark cargo pants.\nLOCATION: Bus Interior [L7], steel window frame with scratched safety glass, outside platform visible through glass.\nPHYSICS & CAMERA: 50mm interior medium close-up. Camera holds steady as two blurry khaki silhouettes walk past on the platform outside. Kalu whispers against the glass panel, mouth settling closed.\nLIP-SYNC (Hindi): \"पुलिस हर बस की तलाशी ले रही है... यहाँ बैठना मौत को दावत देना है।\"\nAUDIO: Heavy rhythmic rattle of idling bus chassis, metallic clatter of ticket conductor's punch outside. No BGM."
-  },
-  {
-    "id": "E09C4",
-    "hook": "E09C4: फ़रार",
-    "voice": "भागने से काम नहीं चलेगा... पहले अपना चेहरा बदलना ही होगा।",
-    "caption": "भागने से काम नहीं चलेगा... पहले अपना चेहरा बदलना ही होगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L7 (Bus Stand - Departure Lane)\nSUBJECT: Kalu [K1], stepping rapidly down the rubber-lined bus exit steps, dropping onto the platform and striding back toward the city axis.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Bus Stand Exit [L7], concrete apron, diesel exhaust haze backlighting the figure.\nPHYSICS & CAMERA: 35mm tracking shot moving backward ahead of Kalu as he walks with rapid, determined stride. He delivers line directly to camera, lips locking tight.\nLIP-SYNC (Hindi): \"भागने से काम नहीं चलेगा... पहले अपना चेहरा बदलना ही होगा।\"\nAUDIO: Hydraulic hiss of bus doors closing, screech of air brakes, rapid rubber-soled footsteps. No BGM."
-  },
-  {
-    "id": "E10C1",
-    "hook": "E10C1: सच या झूठ",
-    "voice": "हाँ, मैंने ही लूटी है वो वैन... अस्सी लाख रुपये हैं मेरे पास!",
-    "caption": "हाँ, मैंने ही लूटी है वो वैन... अस्सी लाख रुपये हैं मेरे पास!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1], standing inside the locked salon, chest heaving, staring Nilu straight in the eyes.\nATTIRE: Black hoodie over black collared shirt, silver chain gleaming under fluorescent lamp, dark cargo pants.\nLOCATION: Nilu's Salon [L1], metal shutter lowered completely, warm yellow side-lamp casting long shadows.\nPHYSICS & CAMERA: 50mm medium shot. Kalu steps forward, closing distance, fists clenched at his sides. Lips articulate each syllable with unyielding honesty, snapping shut.\nLIP-SYNC (Hindi): \"हाँ, मैंने ही लूटी है वो वैन... अस्सी लाख रुपये हैं मेरे पास!\"\nAUDIO: Heavy metallic clang of locked shutter bolt, muffled hum of street traffic outside, ragged breathing. No BGM."
-  },
-  {
-    "id": "E10C2",
-    "hook": "E10C2: सच या झूठ",
-    "voice": "तू होश में तो है? अस्सी लाख? पुलिस तुझे ज़िंदा नहीं छोड़ेगी!",
-    "caption": "तू होश में तो है? अस्सी लाख? पुलिस तुझे ज़िंदा नहीं छोड़ेगी!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], freezing mid-motion while holding a white towel, jaw dropping in absolute shock, eyes widening in disbelief.\nATTIRE: Oversized beige t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], standing beside the workstation counter; dark smartphone rests face-down beside mirror.\nPHYSICS & CAMERA: 50mm close-up, smooth push-in onto Nilu's stunned features. Nilu lowers the towel slowly to the counter, speaks with rising panic, mouth closes.\nLIP-SYNC (Hindi): \"तू होश में तो है? अस्सी लाख? पुलिस तुझे ज़िंदा नहीं छोड़ेगी!\"\nAUDIO: Dull thud of towel dropping onto laminate surface, sound of dry swallow, high-pitched ringing tone. No BGM."
-  },
-  {
-    "id": "E10C3",
-    "hook": "E10C3: सच या झूठ",
-    "voice": "मुझे कोई नहीं पकड़ सकता, अगर तू मेरी मदद करे... आधा हिस्सा तेरा होगा!",
-    "caption": "मुझे कोई नहीं पकड़ सकता, अगर तू मेरी मदद करे... आधा हिस्सा तेरा होगा!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1], stepping aggressively close to the mirror, slapping his own reflection on the glass with an open palm.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Nilu's Salon [L1], large vanity mirror reflecting Kalu's strained face, hair hanging over eyebrows.\nPHYSICS & CAMERA: 35mm medium shot framing Kalu and his sharp glass reflection. Hand slaps mirror glass producing a solid vibration. Delivers dialogue with ferocious intensity, lips sealing.\nLIP-SYNC (Hindi): \"मुझे कोई नहीं पकड़ सकता, अगर तू मेरी मदद करे... आधा हिस्सा तेरा होगा!\"\nAUDIO: Sharp flat crack of palm against thick mirror glass, vibration of glass panel in wooden frame. No BGM."
-  },
-  {
-    "id": "E10C4",
-    "hook": "E10C4: सच या झूठ",
-    "voice": "पैसा नहीं चाहिए मुझे... बस तू यहाँ से सही-सलामत निकल जा।",
-    "caption": "पैसा नहीं चाहिए मुझे... बस तू यहाँ से सही-सलामत निकल जा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], turning his head slightly toward the counter where the face-down phone sits with its red LED dot pulsing faintly.\nATTIRE: Beige oversized t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], workstation counter, dark smartphone face-down on wood grain laminate, no readable text.\nPHYSICS & CAMERA: 50mm medium close-up. Nilu's eyes drop to the face-down device for a split second, then rise back up to Kalu. Nilu speaks with heavy internal conflict, jaw setting.\nLIP-SYNC (Hindi): \"पैसा नहीं चाहिए मुझे... बस तू यहाँ से सही-सलामत निकल जा।\"\nAUDIO: Low hum of ceiling strip lights, slow ticking of wall clock, subtle creak of salon chair. No BGM."
-  },
-  {
-    "id": "E11C1",
-    "hook": "E11C1: नया चेहरा",
-    "voice": "ये विग देख... मुझे पूरी तरह से साठ साल का बूढ़ा बना दे।",
-    "caption": "ये विग देख... मुझे पूरी तरह से साठ साल का बूढ़ा बना दे।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1] (original appearance with long wavy dark-brown hair), reaching into his hoodie pouch and pulling out a silver-grey wig.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Nilu's Salon [L1], black hydraulic chair, bright LED mirror illumination.\nPHYSICS & CAMERA: 50mm medium shot. Kalu sets the neatly dressed silver-grey wig onto the counter glass next to a jar of styling wax. Speaks with decisive resolve, mouth closing completely.\nLIP-SYNC (Hindi): \"ये विग देख... मुझे पूरी तरह से साठ साल का बूढ़ा बना दे।\"\nAUDIO: Soft rustle of synthetic hair fibers on glass counter, rustle of fleece hoodie pocket. No BGM."
-  },
-  {
-    "id": "E11C2",
-    "hook": "E11C2: नया चेहरा",
-    "voice": "तेरे ये घने काले बाल काटने में मेरा हाथ काँप जाएगा कालू, ये पागलपन है!",
-    "caption": "तेरे ये घने काले बाल काटने में मेरा हाथ काँप जाएगा कालू, ये पागलपन है!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], looking at the silver wig on the counter, shaking his head with visceral reluctance, hands gesturing in protest.\nATTIRE: Oversized beige t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], workstation counter, dark phone resting face-down beside the wig.\nPHYSICS & CAMERA: 50mm medium shot, eye level. Nilu backs up half a step, palms raised in refusal. Speaks with urgent cadence, then lips press into a thin line.\nLIP-SYNC (Hindi): \"तेरे ये घने काले बाल काटने में मेरा हाथ काँप जाएगा कालू, ये पागलपन है!\"\nAUDIO: Shuffling of rubber-soled shoes on smooth salon floor tiles, hum of the overhead mirror ballast. No BGM."
-  },
-  {
-    "id": "E11C3",
-    "hook": "E11C3: नया चेहरा",
-    "voice": "बाल दोबारा उग आएँगे भाई, पर अगर जेल गया तो ज़िंदगी वहीं सड़ जाएगी!",
-    "caption": "बाल दोबारा उग आएँगे भाई, पर अगर जेल गया तो ज़िंदगी वहीं सड़ जाएगी!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K1], grabbing Nilu's canvas apron strap with one hand, forcing Nilu to maintain eye contact, jaw set like iron.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.\nLOCATION: Nilu's Salon [L1], hydraulic chair area, bright mirror reflection.\nPHYSICS & CAMERA: 50mm tight two-shot framing, strictly Kalu in sharp optical focus; Nilu's beige shoulder soft out-of-focus. Kalu articulates with fierce determination, chin holding firm.\nLIP-SYNC (Hindi): \"बाल दोबारा उग आएँगे भाई, पर अगर जेल गया तो ज़िंदगी वहीं सड़ जाएगी!\"\nAUDIO: Straining canvas fabric of apron under tension, rapid sharp intake of breath. No BGM."
-  },
-  {
-    "id": "E11C4",
-    "hook": "E11C4: नया चेहरा",
-    "voice": "ठीक है, बैठ कुर्सी पर... आज के बाद तू कालू नहीं रहेगा।",
-    "caption": "ठीक है, बैठ कुर्सी पर... आज के बाद तू कालू नहीं रहेगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], taking a deep resigned breath, unhooking the heavy chrome electric hair clipper from the wall mount.\nATTIRE: Oversized beige t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], black chair backdrop, white poly barber cape folded on armrest.\nPHYSICS & CAMERA: 50mm medium shot. Nilu shakes out the crisp white barber cape with a loud snap of polyester fabric. Delivers dialogue, then snaps clipper switch into ON position.\nLIP-SYNC (Hindi): \"ठीक है, बैठ कुर्सी पर... आज के बाद तू कालू नहीं रहेगा।\"\nAUDIO: Loud crisp whip-snap of polyester cape fabric, mechanical click of switch, steady hum of clipper motor. No BGM."
-  },
-  {
-    "id": "E12C1",
-    "hook": "E12C1: Store Room",
-    "voice": "यहाँ इतना कबाड़ क्यों जमा कर रखा है इस लड़के ने?",
-    "caption": "यहाँ इतना कबाड़ क्यों जमा कर रखा है इस लड़के ने?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: M1 | L4 (Storeroom Inside L3)\nSUBJECT: Shanti [M1], holding a traditional grass broom, sweeping the dusty concrete floor of the dim back storeroom.\nATTIRE: Mustard-yellow cotton salwar suit, off-white crushed dupatta tied securely around waist.\nLOCATION: Storeroom [L4], dim amber tungsten light, stacks of plastic milk crates, oxidized blue steel trunk in corner.\nPHYSICS & CAMERA: 35mm wide shot, low-angle. Broom bristles push dust piles across floor until the broom head catches on the corner of the hidden jute sack. Shanti pauses, looks down, speaks softly, lips closing.\nLIP-SYNC (Hindi): \"यहाँ इतना कबाड़ क्यों जमा कर रखा है इस लड़के ने?\"\nAUDIO: Rhythmic coarse scraping of grass broom on concrete, rustle of cotton fabric, distant crow call. No BGM."
-  },
-  {
-    "id": "E12C2",
-    "hook": "E12C2: Store Room",
-    "voice": "हे भगवान! इतना सारा रुपया... कालू ये तूने क्या अनर्थ कर दिया!",
-    "caption": "हे भगवान! इतना सारा रुपया... कालू ये तूने क्या अनर्थ कर दिया!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L4 (Storeroom Inside L3)\nSUBJECT: Shanti [M1], kneeling on the concrete, pulling the rough jute burlap away to reveal the heavy black nylon duffel bag with its metal zip.\nATTIRE: Mustard-yellow cotton suit, off-white dupatta.\nLOCATION: Storeroom [L4], beside the blue steel trunk, single bare bulb hanging above.\nPHYSICS & CAMERA: 50mm close-up tracking her trembling wrinkled hands as she pulls the heavy nylon zipper open by six inches, exposing neat stacks of currency. Her breath catches, speaks in shock, mouth closing.\nLIP-SYNC (Hindi): \"हे भगवान! इतना सारा रुपया... कालू ये तूने क्या अनर्थ कर दिया!\"\nAUDIO: Coarse metallic rattle of heavy nylon zipper opening, sharp gasp of elderly woman, heart-thump ambient pulse. No BGM."
-  },
-  {
-    "id": "E12C3",
-    "hook": "E12C3: Store Room",
-    "voice": "गरीबी में पाल-पोसकर बड़ा किया था, पर कभी किसी का हक़ मारना नहीं सिखाया।",
-    "caption": "गरीबी में पाल-पोसकर बड़ा किया था, पर कभी किसी का हक़ मारना नहीं सिखाया।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: M1 | L4 (Storeroom Inside L3)\nSUBJECT: Shanti [M1], collapsing back against the steel trunk, clutching a framed childhood photograph of Kalu against her chest, tears streaming.\nATTIRE: Mustard-yellow cotton suit, off-white dupatta.\nLOCATION: Storeroom [L4], dusty floor, corner of blue trunk, dim golden bulb overhead.\nPHYSICS & CAMERA: 85mm intimate portrait shot. Real tears glisten on wrinkled cheeks. She rocks slightly back and forth, clutching the framed photo, speaks through heartbreak, mouth settling closed.\nLIP-SYNC (Hindi): \"गरीबी में पाल-पोसकर बड़ा किया था, पर कभी किसी का हक़ मारना नहीं सिखाया।\"\nAUDIO: Soft maternal weeping, creak of oxidized steel trunk lid under shifting weight, floorboard tick. No BGM."
-  },
-  {
-    "id": "E12C4",
-    "hook": "E12C4: Store Room",
-    "voice": "ये पाप का पैसा मेरे घर में एक पल भी नहीं रहेगा।",
-    "caption": "ये पाप का पैसा मेरे घर में एक पल भी नहीं रहेगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)\nSUBJECT: Shanti [M1], emerging through the front doorway, clutching the heavy black duffel bag against her chest with both arms, locking the teal door.\nATTIRE: Mustard-yellow cotton suit, off-white dupatta wrapped securely over the bag to disguise its shape.\nLOCATION: House Lane [L3], exterior brick wall, weathered teal-blue wooden door, iron padlock.\nPHYSICS & CAMERA: 35mm medium tracking shot. Shanti clicks an iron padlock onto the door latch with a firm snap, turns her body toward the street axis, speaks with resolute moral clarity, mouth firm.\nLIP-SYNC (Hindi): \"ये पाप का पैसा मेरे घर में एक पल भी नहीं रहेगा।\"\nAUDIO: Solid metallic click of padlock snapping shut, rustle of heavy cotton fabric, firm deliberate footstep on cobblestone. No BGM."
-  },
-  {
-    "id": "E13C1",
-    "hook": "E13C1: लाल बत्ती",
-    "voice": "जल्दी चला हाथ नीलू, मुझे यहाँ बैठे-बैठे दम घुट रहा है।",
-    "caption": "जल्दी चला हाथ नीलू, मुझे यहाँ बैठे-बैठे दम घुट रहा है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K3 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K3] (active shave transition), scalp partially shaved down to pale skin, dark hair clippings resting on cape, trimmed black beard.\nATTIRE: White poly barber cape clipped tightly around neck, covering black collared shirt completely.\nLOCATION: Nilu's Salon [L1], black hydraulic chair, mirror reflections showing shaved scalp strip, laminate counter left.\nPHYSICS & CAMERA: 50mm medium close-up, high detail. Camera focuses on the sharp contrast between dark wavy hair and freshly shaved scalp. Kalu winces slightly as trimmer passes, delivers line, mouth closing cleanly.\nLIP-SYNC (Hindi): \"जल्दी चला हाथ नीलू, मुझे यहाँ बैठे-बैठे दम घुट रहा है।\"\nAUDIO: Continuous buzzing drone of electric hair clipper teeth, soft snip of loose hair falling onto cape fabric. No BGM."
-  },
-  {
-    "id": "E13C2",
-    "hook": "E13C2: लाल बत्ती",
-    "voice": "सफ़ाई से काम करने दे भाई, ज़रा सी चूक हुई तो सारा भंडा फूट जाएगा।",
-    "caption": "सफ़ाई से काम करने दे भाई, ज़रा सी चूक हुई तो सारा भंडा फूट जाएगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], standing behind the chair, guiding the electric clipper along Kalu's scalp, eyes darting nervously toward the counter.\nATTIRE: Oversized beige t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], workstation counter surface beside chair, dark smartphone sitting face-down on wood.\nPHYSICS & CAMERA: 50mm over-the-shoulder shot (K3's shaved nape in soft focus). Nilu slows the clipper movement deliberately, stalling for time. Speaks with forced composure, jaw relaxing to neutral.\nLIP-SYNC (Hindi): \"सफ़ाई से काम करने दे भाई, ज़रा सी चूक हुई तो सारा भंडा फूट जाएगा।\"\nAUDIO: Steady hum of hair clipper motor, scrape of plastic guard against scalp skin. No BGM."
-  },
-  {
-    "id": "E13C3",
-    "hook": "E13C3: लाल बत्ती",
-    "voice": "नीलू... तेरे फ़ोन की ये लाल बत्ती किसलिए जल रही है?",
-    "caption": "नीलू... तेरे फ़ोन की ये लाल बत्ती किसलिए जल रही है?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K3 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K3], eyes narrowing in the mirror reflection, catching sight of the workstation counter surface.\nATTIRE: White poly barber cape with scattered hair clippings, black collared shirt visible at throat band.\nLOCATION: Nilu's Salon [L1], vanity mirror angle reflecting the phone resting face-down with its tiny red LED indicator dot pulsing.\nPHYSICS & CAMERA: 85mm macro focus shifting from Kalu's sharp reflective gaze to the tiny blinking red LED dot on the dark phone rim. Kalu's head turns slightly, eyebrow twitching, articulates line, mouth locks.\nLIP-SYNC (Hindi): \"नीलू... तेरे फ़ोन की ये लाल बत्ती किसलिए जल रही है?\"\nAUDIO: Subtle electrical whine of LED circuit, clipper motor slowing down slightly as hand pauses. No BGM."
-  },
-  {
-    "id": "E13C4",
-    "hook": "E13C4: लाल बत्ती",
-    "voice": "नया सॉफ़्टवेयर अपडेट हो रहा है, तू सामने देख और सिर सीधा रख।",
-    "caption": "नया सॉफ़्टवेयर अपडेट हो रहा है, तू सामने देख और सिर सीधा रख।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], body tensing instantly, smoothly sliding his left palm over the phone casing to shield the red dot while keeping clipper running.\nATTIRE: Beige oversized t-shirt, black canvas apron.\nLOCATION: Nilu's Salon [L1], workstation counter, dark phone casing hidden beneath palm, no screen visible.\nPHYSICS & CAMERA: 50mm close-up on Nilu's face as he maintains an impassive, steady expression without panic. Delivers serious quick cover excuse smoothly, jaw setting into place.\nLIP-SYNC (Hindi): \"नया सॉफ़्टवेयर अपडेट हो रहा है, तू सामने देख और सिर सीधा रख।\"\nAUDIO: Clipper resumes full-speed buzz against hair, subtle slide of palm over laminate wood, calm breath. No BGM."
-  },
-  {
-    "id": "E14C1",
-    "hook": "E14C1: अजनबी",
-    "voice": "कमाल कर दिया तूने नीलू... आईने में मुझे कोई और ही नज़र आ रहा है।",
-    "caption": "कमाल कर दिया तूने नीलू... आईने में मुझे कोई और ही नज़र आ रहा है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K2] (full disguise completed), impeccably fitted silver-grey lace wig, silver-streaked dyed beard, 60-year-old elder appearance.\nATTIRE: Black hoodie over black collared shirt, silver chain resting outside collar, dark charcoal cargo pants.\nLOCATION: Nilu's Salon [L1], standing upright before the LED vanity mirror, admiring the transformed reflection.\nPHYSICS & CAMERA: 50mm medium profile turning toward mirror. Kalu gently strokes his silver beard with fingertips, eyes reflecting deep astonishment. Delivers line, mouth closing naturally.\nLIP-SYNC (Hindi): \"कमाल कर दिया तूने नीलू... आईने में मुझे कोई और ही नज़र आ रहा है।\"\nAUDIO: Soft rustle of fingers stroking beard whiskers, gentle hum of neon mirror lights. No BGM."
-  },
-  {
-    "id": "E14C2",
-    "hook": "E14C2: अजनबी",
-    "voice": "चलने का अंदाज़ भी बदल लेना, वरना ये रूप तुझे ज़्यादा देर नहीं बचाएगा।",
-    "caption": "चलने का अंदाज़ भी बदल लेना, वरना ये रूप तुझे ज़्यादा देर नहीं बचाएगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], untying the rear straps of his black canvas apron with deliberate, tired motions, leaning against the counter edge.\nATTIRE: Oversized beige t-shirt, black canvas apron being removed.\nLOCATION: Nilu's Salon [L1], workstation counter, dark phone resting face-down beside folded cape.\nPHYSICS & CAMERA: 50mm medium shot. Nilu folds the apron over a chair back, looking at Kalu with an unreadable, solemn expression. Speaks with quiet finality, mouth setting firm.\nLIP-SYNC (Hindi): \"चलने का अंदाज़ भी बदल लेना, वरना ये रूप तुझे ज़्यादा देर नहीं बचाएगा।\"\nAUDIO: Soft snap of apron ties, rustle of canvas, slow tick of the wall clock. No BGM."
-  },
-  {
-    "id": "E14C3",
-    "hook": "E14C3: अजनबी",
-    "voice": "तेरा ये अहसान मैं कभी नहीं भूलूँगा, ध्यान रखना अपना।",
-    "caption": "तेरा ये अहसान मैं कभी नहीं भूलूँगा, ध्यान रखना अपना।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L1 (Nilu's Salon)\nSUBJECT: Kalu [K2], pulling the black hood loosely over the silver wig, stepping toward the metal exit shutter.\nATTIRE: Black hoodie over black collared shirt, silver wig visible at front hairline, silver-streaked beard, dark cargo pants.\nLOCATION: Nilu's Salon [L1], doorway threshold, corrugated metal shutter slightly elevated at the bottom.\nPHYSICS & CAMERA: 35mm wide shot looking toward shutter. Kalu ducks his head under the partially raised shutter, glances back one last time, delivers line, then stoops and exits out of frame.\nLIP-SYNC (Hindi): \"तेरा ये अहसान मैं कभी नहीं भूलूँगा, ध्यान रखना अपना।\"\nAUDIO: Metallic creak of shutter edge resting on stoppers, rubber shoe scuffing concrete, street wind gust. No BGM."
-  },
-  {
-    "id": "E14C4",
-    "hook": "E14C4: अजनबी",
-    "voice": "माफ़ करना दोस्त, पर बेक़सूर रमेश काका को मैं जेल नहीं जाने दे सकता।",
-    "caption": "माफ़ करना दोस्त, पर बेक़सूर रमेश काका को मैं जेल नहीं जाने दे सकता।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], standing alone in the empty salon, walking to the counter and picking up the dark smartphone with both hands.\nATTIRE: Oversized beige t-shirt without apron.\nLOCATION: Nilu's Salon [L1], workstation counter, quiet salon interior with fallen hair clippings swept into a neat pile.\nPHYSICS & CAMERA: 50mm close-up on Nilu's face as his thumb taps the side button of the dark device once. No screen UI or readable text shown to camera. He whispers with heavy resolve, mouth closing.\nLIP-SYNC (Hindi): \"माफ़ करना दोस्त, पर बेक़सूर रमेश काका को मैं जेल नहीं जाने दे सकता।\"\nAUDIO: Subtle mechanical click of phone side button, solitary heavy sigh, sweep of wind under shutter base. No BGM."
-  },
-  {
-    "id": "E15C1",
-    "hook": "E15C1: दोस्ती या फ़र्ज़",
-    "voice": "एक तरफ़ बचपन का यार है, और दूसरी तरफ़ एक ईमानदार बुज़ुर्ग की ज़िंदगी।",
-    "caption": "एक तरफ़ बचपन का यार है, और दूसरी तरफ़ एक ईमानदार बुज़ुर्ग की ज़िंदगी।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], sitting on the hydraulic styling chair, elbows on knees, holding the dark phone between clasped fingers, staring at floor.\nATTIRE: Oversized beige t-shirt, dark work trousers.\nLOCATION: Nilu's Salon [L1], swept tile floor, dim overhead tube light buzzing.\nPHYSICS & CAMERA: 50mm medium close-up, low-angle. Nilu's brow furrows with deep internal torment. Lips articulate line with slow emotional weight, sealing shut.\nLIP-SYNC (Hindi): \"एक तरफ़ बचपन का यार है, और दूसरी तरफ़ एक ईमानदार बुज़ुर्ग की ज़िंदगी।\"\nAUDIO: Electrical buzz of failing fluorescent tube, slow measured breathing, distant dog bark. No BGM."
-  },
-  {
-    "id": "E15C2",
-    "hook": "E15C2: दोस्ती या फ़र्ज़",
-    "voice": "पेंशन भी रोक दी साहब ने... अब इस बुढ़ापे में कोर्ट-कचहरी के चक्कर कैसे काटूँगा?",
-    "caption": "पेंशन भी रोक दी साहब ने... अब इस बुढ़ापे में कोर्ट-कचहरी के चक्कर कैसे काटूँगा?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L5 (Tea Stall)\nSUBJECT: Ramesh [G1], sitting alone on the edge of the tea bench, counting out small brass coins from an open palm to pay the vendor.\nATTIRE: Faded plain khaki uniform shirt without badges, peaked cap resting on the wooden bench beside him.\nLOCATION: Tea Stall [L5], roadside bench, kettle steam billowing softly in the background.\nPHYSICS & CAMERA: 50mm medium shot. Guard counts coins with trembling fingers, looking down at his palm. Speaks with shattered dignity, lips settling into a sad downward curve.\nLIP-SYNC (Hindi): \"पेंशन भी रोक दी साहब ने... अब इस बुढ़ापे में कोर्ट-कचहरी के चक्कर कैसे काटूँगा?\"\nAUDIO: Tiny metallic clinks of coins sliding on skin, bubbling water in kettle, rumble of passing truck. No BGM."
-  },
-  {
-    "id": "E15C3",
-    "hook": "E15C3: दोस्ती या फ़र्ज़",
-    "voice": "दोस्ती अपनी जगह है, पर किसी बेक़सूर का घर उजड़ते नहीं देख सकता।",
-    "caption": "दोस्ती अपनी जगह है, पर किसी बेक़सूर का घर उजड़ते नहीं देख सकता।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)\nSUBJECT: Nilu [N1], standing up abruptly from the barber chair, posture stiffening with decisive clarity.\nATTIRE: Oversized beige t-shirt, dark work trousers.\nLOCATION: Nilu's Salon [L1], salon center, mirror reflecting his resolute profile.\nPHYSICS & CAMERA: 35mm medium shot. Camera tracks upward as Nilu rises. He turns toward the mirror, gazes directly into his own reflection, speaks firmly, mouth closing like a vault.\nLIP-SYNC (Hindi): \"दोस्ती अपनी जगह है, पर किसी बेक़सूर का घर उजड़ते नहीं देख सकता।\"\nAUDIO: Sudden squeak of hydraulic chair piston releasing, resolute intake of air, cloth rustle. No BGM."
-  },
-  {
-    "id": "E15C4",
-    "hook": "E15C4: दोस्ती या फ़र्ज़",
-    "voice": "मुझे जो करना है, अब वही करूँगा... चाहे अंजाम कुछ भी हो।",
-    "caption": "मुझे जो करना है, अब वही करूँगा... चाहे अंजाम कुछ भी हो।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 to L6 (Transit)\nSUBJECT: Nilu [N1], slipping the dark phone deep into his front trouser pocket, stepping out through the salon doorway into the sun.\nATTIRE: Oversized beige t-shirt, dark trousers.\nLOCATION: Salon Exterior Threshold [L1], dusty concrete step, bright daylight outside.\nPHYSICS & CAMERA: 35mm tracking shot moving alongside Nilu from left to right as he walks with rapid, purposeful strides down the street axis. Delivers line on the move, lips set.\nLIP-SYNC (Hindi): \"मुझे जो करना है, अब वही करूँगा... चाहे अंजाम कुछ भी हो।\"\nAUDIO: Footsteps striking gravel on concrete, sudden rush of city traffic ambience, sharp horn. No BGM."
-  },
-  {
-    "id": "E16C1",
-    "hook": "E16C1: घर की ओर",
-    "voice": "कोई नहीं पहचान रहा... नीलू ने वाकई नया जन्म दे दिया मुझे।",
-    "caption": "कोई नहीं पहचान रहा... नीलू ने वाकई नया जन्म दे दिया मुझे।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L5 (Tea Stall Approach)\nSUBJECT: Kalu [K2] (silver wig and beard disguise), walking with a slightly stooped, measured gait, hands tucked inside hoodie pockets.\nATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants, silver hair showing beneath hood.\nLOCATION: Tea Stall Road [L5], roadside dirt verge, pedestrian traffic walking in opposite direction.\nPHYSICS & CAMERA: 50mm medium tracking shot moving backward ahead of Kalu. Kalu observes the passing crowd without flinching, speaks with quiet inner confidence, mouth closing.\nLIP-SYNC (Hindi): \"कोई नहीं पहचान रहा... नीलू ने वाकई नया जन्म दे दिया मुझे।\"\nAUDIO: Passing bicycle bell, crunch of loose dirt under shoes, ambient murmur of street bazaar. No BGM."
-  },
-  {
-    "id": "E16C2",
-    "hook": "E16C2: घर की ओर",
-    "voice": "बस पाँच मिनट... और इस सारे खेल का सच पुलिस के सामने होगा।",
-    "caption": "बस पाँच मिनट... और इस सारे खेल का सच पुलिस के सामने होगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L6 (Police Station Road)\nSUBJECT: Nilu [N1], hurrying along the station approach road, dark phone clasped firmly in his right palm, eyes locked on the precinct gate.\nATTIRE: Oversized beige t-shirt, dark trousers.\nLOCATION: Station Road [L6], yellow perimeter wall of police post visible ahead, police patrol jeep parked at gate.\nPHYSICS & CAMERA: 50mm front tracking shot running backward ahead of Nilu. Nilu strides with increasing urgency, delivers line under rapid breath, mouth snapping shut.\nLIP-SYNC (Hindi): \"बस पाँच मिनट... और इस सारे खेल का सच पुलिस के सामने होगा।\"\nAUDIO: Rapid heavy shoe strides on paved road, distant police wireless squawk, gust of wind through trees. No BGM."
-  },
-  {
-    "id": "E16C3",
-    "hook": "E16C3: घर की ओर",
-    "voice": "माँ को दूर से एक नज़र देख लूँ, फिर शहर छोड़ दूँगा हमेशा के लिए।",
-    "caption": "माँ को दूर से एक नज़र देख लूँ, फिर शहर छोड़ दूँगा हमेशा के लिए।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L3 (Approach to House Lane)\nSUBJECT: Kalu [K2], pausing beside a shop glass pane, checking his silver hair and beard reflection in the dark tinted glass.\nATTIRE: Black hoodie over black collared shirt, silver chain, silver beard, dark cargo pants.\nLOCATION: House Lane Mouth [L3], corner of narrow alley leading to his mother's home.\nPHYSICS & CAMERA: 50mm medium close-up, profile framed with shop window reflection. Kalu adjusts his hood slightly, a subtle tender smile touching his lips. Delivers line, mouth closing softly.\nLIP-SYNC (Hindi): \"माँ को दूर से एक नज़र देख लूँ, फिर शहर छोड़ दूँगा हमेशा के लिए।\"\nAUDIO: Gentle street ambience, clanging of an iron gate down the alley, distant whistle. No BGM."
-  },
-  {
-    "id": "E16C4",
-    "hook": "E16C4: घर की ओर",
-    "voice": "पुलिस? मेरे घर के बाहर पहरा... माँ अंदर ठीक तो है?",
-    "caption": "पुलिस? मेरे घर के बाहर पहरा... माँ अंदर ठीक तो है?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K2 | L3 (House Lane Corner)\nSUBJECT: Kalu [K2], peeking around the brick corner of the lane, his eyes widening in sudden shock as he spots movement ahead.\nATTIRE: Black hoodie, silver-streaked beard, dark cargo pants.\nLOCATION: House Lane [L3], narrow brick alleyway, neem tree visible 30 meters ahead outside his house.\nPHYSICS & CAMERA: 85mm telephoto shot over Kalu's shoulder focusing sharply on the lane ahead where a police constable stands on watch. Kalu jerks back flat against the wall, speaks in a strained gasp, mouth locking.\nLIP-SYNC (Hindi): \"पुलिस? मेरे घर के बाहर पहरा... माँ अंदर ठीक तो है?\"\nAUDIO: Sudden sharp intake of breath, rustle of brick dust against hoodie shoulder, heavy lathi thud in distance. No BGM."
-  },
-  {
-    "id": "E17C1",
-    "hook": "E17C1: पहरा",
-    "voice": "दरवाज़े पर ताला लटका है... माँ घर पर नहीं है, कहाँ गई होगी?",
-    "caption": "दरवाज़े पर ताला लटका है... माँ घर पर नहीं है, कहाँ गई होगी?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L3 (House Lane Neem Tree)\nSUBJECT: Kalu [K2], concealed behind the thick trunk of the neem tree, peering cautiously through the foliage, silver beard fluttering in breeze.\nATTIRE: Black hoodie over black collared shirt, silver hair and beard, dark cargo pants.\nLOCATION: House Lane [L3], behind rough neem tree bark, teal-blue door visible in background.\nPHYSICS & CAMERA: 50mm medium close-up. Camera looks past rough bark texture into Kalu's tense eyes. Kalu speaks in a low, controlled whisper, mouth resting into neutral stillness.\nLIP-SYNC (Hindi): \"दरवाज़े पर ताला लटका है... माँ घर पर नहीं है, कहाँ गई होगी?\"\nAUDIO: Rustle of neem leaves in breeze, distant dog barking, faint bicycle chain whirring. No BGM."
-  },
-  {
-    "id": "E17C2",
-    "hook": "E17C2: पहरा",
-    "voice": "ए बुज़ुर्ग! वहाँ पेड़ के पीछे क्या कर रहे हो? सीधे रास्ते जाओ!",
-    "caption": "ए बुज़ुर्ग! वहाँ पेड़ के पीछे क्या कर रहे हो? सीधे रास्ते जाओ!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: P2 | L3 (House Lane Guard Post)\nSUBJECT: Constable [P2], 32-year-old lean officer, holding a smooth wooden lathi at his side, leaning against the alley wall.\nATTIRE: Khaki constable uniform, peaked cap, plain brown leather duty belt, lathi resting vertically, no badges.\nLOCATION: House Lane [L3], brick alleyway outside the locked teal door.\nPHYSICS & CAMERA: 50mm medium shot. Constable turns his head sharply toward the neem tree upon hearing a twig snap. Shouts roughly down the alley, lips closing into a stern pout.\nLIP-SYNC (Hindi): \"ए बुज़ुर्ग! वहाँ पेड़ के पीछे क्या कर रहे हो? सीधे रास्ते जाओ!\"\nAUDIO: Heavy clack of wooden lathi tapped on stone, sharp authoritative yell echoing off brick walls. No BGM."
-  },
-  {
-    "id": "E17C3",
-    "hook": "E17C3: पहरा",
-    "voice": "दवा लेने जा रहा हूँ बाबूजी... खाँसी ने दम निकाल रखा है।",
-    "caption": "दवा लेने जा रहा हूँ बाबूजी... खाँसी ने दम निकाल रखा है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L3 (House Lane Pathway)\nSUBJECT: Kalu [K2], stepping out from behind the tree, stooping his shoulders and hunching his spine into an elderly crouch, coughing raspy coughs.\nATTIRE: Black hoodie over black collared shirt, silver wig and beard prominent, dark cargo pants.\nLOCATION: House Lane [L3], cobblestone path, passing three meters from the constable.\nPHYSICS & CAMERA: 50mm medium tracking shot moving with Kalu as he walks with an authentic aged shuffle. He coughs into his sleeve, delivers line in a disguised quavering voice, mouth settling closed.\nLIP-SYNC (Hindi): \"दवा लेने जा रहा हूँ बाबूजी... खाँसी ने दम निकाल रखा है।\"\nAUDIO: Raspy, wheezing dry cough, shuffling scrape of rubber soles on uneven stone, gentle wind. No BGM."
-  },
-  {
-    "id": "E17C4",
-    "hook": "E17C4: पहरा",
-    "voice": "आवाज़ में कुछ अजीब लगा... रुको ज़रा, मुँह दिखाओ इधर!",
-    "caption": "आवाज़ में कुछ अजीब लगा... रुको ज़रा, मुँह दिखाओ इधर!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: P2 | L3 (House Lane Pathway)\nSUBJECT: Constable [P2], standing upright, wooden lathi gripped firmly in right hand, eyes squinting suspiciously at Kalu's receding back.\nATTIRE: Khaki uniform, peaked cap, wooden lathi resting at side, no badges.\nLOCATION: House Lane [L3], center of alley, locked teal door in background.\nPHYSICS & CAMERA: 50mm portrait shot, shallow depth of field. Constable takes one slow, deliberate step forward, cocking head sideways, speaking with rising doubt, lips sealing tight.\nLIP-SYNC (Hindi): \"आवाज़ में कुछ अजीब लगा... रुको ज़रा, मुँह दिखाओ इधर!\"\nAUDIO: Firm boot step on cobblestones, leather belt squeak, tense silence settling in the alley. No BGM."
-  },
-  {
-    "id": "E18C1",
-    "hook": "E18C1: थाना",
-    "voice": "माँ यहाँ क्या कर रही है... और उसके हाथ में वो बैग?",
-    "caption": "माँ यहाँ क्या कर रही है... और उसके हाथ में वो बैग?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L6 (Police Station Exterior Alley)\nSUBJECT: Kalu [K2] (silver wig disguise), ducked low beneath the sill outside the exterior side window of the station, listening through the opening.\nATTIRE: Black hoodie over black collared shirt, silver chain, silver wig and beard, dark cargo pants.\nLOCATION: Exterior Alley [L6], weathered ochre wall, barred side window seen from outside; interior desk scene is a soft warm focus beyond the window opening.\nPHYSICS & CAMERA: 50mm medium close-up on Kalu pressed against wall. Kalu peeks one eye above the sill, delivers line in a trembling whisper, mouth closing. Remains strictly OUTSIDE the room.\nLIP-SYNC (Hindi): \"माँ यहाँ क्या कर रही है... और उसके हाथ में वो बैग?\"\nAUDIO: Distant telephone ringing inside precinct, scrape of brick grit against hoodie shoulder, heavy breathing. No BGM."
-  },
-  {
-    "id": "E18C2",
-    "hook": "E18C2: थाना",
-    "voice": "ये अस्सी लाख रुपये हैं साहब... मेरे बेटे की ज़िंदगी बख़्श दीजिए।",
-    "caption": "ये अस्सी लाख रुपये हैं साहब... मेरे बेटे की ज़िंदगी बख़्श दीजिए।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L6 (Police Station Interior Desk)\nSUBJECT: Shanti [M1], standing with trembling dignity in front of the Inspector's wooden desk, placing the heavy black duffel bag squarely onto the blotter.\nATTIRE: Mustard-yellow cotton salwar suit, off-white crushed dupatta over shoulders.\nLOCATION: Police Station Desk [L6], stacks of bound case files, desk lamp illumination, barred side window visible in deep background.\nPHYSICS & CAMERA: 50mm medium shot. Shanti heaves the bulky black bag onto the desk surface with a heavy, solid thud. Her voice trembles with tearful moral strength, mouth closing softly.\nLIP-SYNC (Hindi): \"ये अस्सी लाख रुपये हैं साहब... मेरे बेटे की ज़िंदगी बख़्श दीजिए।\"\nAUDIO: Heavy, dull thud of 80 lakh cash bag landing on wooden desk, creak of desk legs, maternal sob. No BGM."
-  },
-  {
-    "id": "E18C3",
-    "hook": "E18C3: थाना",
-    "voice": "पैसे लौटाने से जुर्म नहीं मिटता माँ जी, कालू को हाज़िर होना ही पड़ेगा।",
-    "caption": "पैसे लौटाने से जुर्म नहीं मिटता माँ जी, कालू को हाज़िर होना ही पड़ेगा।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior Desk)\nSUBJECT: Inspector [P1], standing up from his chair, unzipping the top corner of the bag, looking down at the packed bundles with steady, measured composure.\nATTIRE: Crisp khaki uniform shirt, shoulder tabs, brass buckle, no badges.\nLOCATION: Police Station Desk [L6], behind desk, fluorescent ceiling lighting reflecting off varnished wood.\nPHYSICS & CAMERA: 50mm medium shot, low angle. Inspector rests fingers on a bundle without lifting it, raises his gaze calmly to Shanti. Delivers line with deliberate gravity, lips settling into an unyielding line.\nLIP-SYNC (Hindi): \"पैसे लौटाने से जुर्म नहीं मिटता माँ जी, कालू को हाज़िर होना ही पड़ेगा।\"\nAUDIO: Smooth zip of canvas duffel bag opening, crisp rustle of currency paper bands, ceiling fan drone. No BGM."
-  },
-  {
-    "id": "E18C4",
-    "hook": "E18C4: थाना",
-    "voice": "मेरी माँ ने मुझे बचाने के लिए अपनी इज़्ज़त दांव पर लगा दी!",
-    "caption": "मेरी माँ ने मुझे बचाने के लिए अपनी इज़्ज़त दांव पर लगा दी!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K2 | L6 (Police Station Exterior Alley)\nSUBJECT: Kalu [K2], sliding down the exterior ochre wall until seated in the dirt lane, head buried in his hands, silver wig trembling.\nATTIRE: Black hoodie over black collared shirt, silver hair and beard, dark cargo pants.\nLOCATION: Exterior Alley [L6], rough ground beside station window, peeling yellow paint on wall behind.\nPHYSICS & CAMERA: 50mm close-up on Kalu's grief-stricken disguised face. Kalu lowers his hands, tears cutting clean paths through dust on his cheeks. Delivers line with agonizing heartbreak, lips sealing.\nLIP-SYNC (Hindi): \"मेरी माँ ने मुझे बचाने के लिए अपनी इज़्ज़त दांव पर लगा दी!\"\nAUDIO: Muffled voices through window glass, choked sob caught in throat, dry leaves scraping on ground. No BGM."
-  },
-  {
-    "id": "E19C1",
-    "hook": "E19C1: कच्चा चिट्ठा",
-    "voice": "इस फ़ोन में कालू का पूरा इक़बाल-ए-जुर्म रिकॉर्ड है इंस्पेक्टर साहब।",
-    "caption": "इस फ़ोन में कालू का पूरा इक़बाल-ए-जुर्म रिकॉर्ड है इंस्पेक्टर साहब।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: N1 | L6 (Police Station Interior Desk)\nSUBJECT: Nilu [N1], standing before the Inspector's desk, placing his dark smartphone face-down on the wooden surface beside the money bag.\nATTIRE: Oversized beige crewneck t-shirt, dark trousers.\nLOCATION: Police Station Desk [L6], ochre walls, paper files, black duffel bag resting on desk, side window in deep background.\nPHYSICS & CAMERA: 50mm medium shot. Nilu's thumb taps the phone's side button once, leaving the device face-down on the wood. He speaks with calm solemnity, chin steady, mouth closing completely.\nLIP-SYNC (Hindi): \"इस फ़ोन में कालू का पूरा इक़बाल-ए-जुर्म रिकॉर्ड है इंस्पेक्टर साहब।\"\nAUDIO: Distinct metallic tap of phone casing placed on oak desk, ambient precinct murmur, slow ticking wall clock. No BGM."
-  },
-  {
-    "id": "E19C2",
-    "hook": "E19C2: कच्चा चिट्ठा",
-    "voice": "नीलू... तू तो उसका भाई जैसा दोस्त था, तूने ही उसकी पीठ में छुरा घोंप दिया?",
-    "caption": "नीलू... तू तो उसका भाई जैसा दोस्त था, तूने ही उसकी पीठ में छुरा घोंप दिया?\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L6 (Police Station Interior Desk)\nSUBJECT: Shanti [M1], turning her face toward Nilu, eyes wide with the piercing sting of betrayal and maternal agony.\nATTIRE: Mustard-yellow cotton suit, off-white crushed dupatta.\nLOCATION: Police Station Desk [L6], standing beside desk, phone and cash bag between them.\nPHYSICS & CAMERA: 50mm medium close-up focusing sharply on Shanti. Shanti's mouth quivers in grief, speaks line with heartbreak, then presses her wrinkled lips tightly together.\nLIP-SYNC (Hindi): \"नीलू... तू तो उसका भाई जैसा दोस्त था, तूने ही उसकी पीठ में छुरा घोंप दिया?\"\nAUDIO: Soft creak of leather shoes on concrete, muffled audio playback hiss from desk phone, heartbroken sigh. No BGM."
-  },
-  {
-    "id": "E19C3",
-    "hook": "E19C3: कच्चा चिट्ठा",
-    "voice": "सब वायरलेस पर अलर्ट भेजो! वो अभी भी इसी इलाके में है, नाकेबंदी करो!",
-    "caption": "सब वायरलेस पर अलर्ट भेजो! वो अभी भी इसी इलाके में है, नाकेबंदी करो!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior Desk)\nSUBJECT: Inspector [P1], standing up abruptly, drawing his plain leather belt tight, pointing his arm urgently toward the open window corridor.\nATTIRE: Pressed khaki uniform, plain service belt, no badges.\nLOCATION: Police Station [L6], behind desk, wooden window frame visible in background.\nPHYSICS & CAMERA: 50mm medium shot. Inspector leans forward with commanding intensity, voice booming with operational authority. Lips snap shut into rigid discipline.\nLIP-SYNC (Hindi): \"सब वायरलेस पर अलर्ट भेजो! वो अभी भी इसी इलाके में है, नाकेबंदी करो!\"\nAUDIO: Sharp squeak of wooden chair legs scraping backwards on floor, crackle of police radio speaker, firm hand slap on holster. No BGM."
-  },
-  {
-    "id": "E19C4",
-    "hook": "E19C4: कच्चा चिट्ठा",
-    "voice": "नीलू ने सारा कच्चा चिट्ठा खोल दिया... अब कोई रास्ता नहीं बचा!",
-    "caption": "नीलू ने सारा कच्चा चिट्ठा खोल दिया... अब कोई रास्ता नहीं बचा!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K2 | L6 (Police Station Exterior Alley)\nSUBJECT: Kalu [K2] (silver wig and beard), taking three rapid backward steps away from the exterior window, eyes wild with shock and betrayal.\nATTIRE: Black hoodie over black collared shirt, silver wig, silver-streaked beard, dark cargo pants.\nLOCATION: Exterior Alley [L6], gravel path, corner leading out toward main road right.\nPHYSICS & CAMERA: 35mm dynamic tracking shot following Kalu as he retreats screen-right. Kalu delivers line with bitter revelation, turns on heel, and sprints out of frame right.\nLIP-SYNC (Hindi): \"नीलू ने सारा कच्चा चिट्ठा खोल दिया... अब कोई रास्ता नहीं बचा!\"\nAUDIO: Sudden crunch of gravel under running boots, distant shrill police whistle blowing inside precinct, wind rush. No BGM."
-  },
-  {
-    "id": "E20C1",
-    "hook": "E20C1: आख़िरी बस",
-    "voice": "जो भी बस सबसे पहले शहर से बाहर जा रही हो, उसका एक टिकट दो!",
-    "caption": "जो भी बस सबसे पहले शहर से बाहर जा रही हो, उसका एक टिकट दो!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L7 (Bus Stand Ticket Counter)\nSUBJECT: Kalu [K2] (silver wig disguise), standing at the concrete booking counter, sliding a small denomination banknote under the iron grill.\nATTIRE: Black hoodie over black collared shirt, silver wig, silver-streaked beard, dark cargo pants.\nLOCATION: Bus Stand [L7], concrete booking wicket, departure board with plain painted numerals, idling diesel buses in bays.\nPHYSICS & CAMERA: 50mm medium shot framed from behind ticket grill. Kalu leans into the counter opening, speaks with breathless urgency, mouth closing sharply upon ticket retrieval.\nLIP-SYNC (Hindi): \"जो भी बस सबसे पहले शहर से बाहर जा रही हो, उसका एक टिकट दो!\"\nAUDIO: Harsh diesel engine idling roar, paper ticket ripped off perforated roll, coin slid across metal counter. No BGM."
-  },
-  {
-    "id": "E20C2",
-    "hook": "E20C2: आख़िरी बस",
-    "voice": "वो रहा सामने! काले हुडी वाला... रोको उस बस को!",
-    "caption": "वो रहा सामने! काले हुडी वाला... रोको उस बस को!\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 2 (8–16s) | ACTIVE SPEAKER: P2 | L7 (Bus Stand Bay Platform)\nSUBJECT: Constable [P2], jogging in parallel along the platform bays, wooden lathi held firmly at his side, scanning the boarding crowds.\nATTIRE: Khaki constable uniform, peaked cap, plain leather duty belt, turned wood lathi at side, no badges.\nLOCATION: Bus Stand Platform [L7], crowded boarding area, luggage carts and buses lined up left-to-right.\nPHYSICS & CAMERA: 50mm tracking shot running at matched speed alongside the constable. Constable blows a short metal whistle, points lathi forward along platform, speaks loudly, mouth snapping shut.\nLIP-SYNC (Hindi): \"वो रहा सामने! काले हुडी वाला... रोको उस बस को!\"\nAUDIO: Piercing blast of metal police whistle, running boot scuffs on concrete platform, roaring bus accelerator rev. No BGM."
-  },
-  {
-    "id": "E20C3",
-    "hook": "E20C3: आख़िरी बस",
-    "voice": "अलविदा माँ... तेरी ये दुआ भी मुझे नहीं बचा पाई।",
-    "caption": "अलविदा माँ... तेरी ये दुआ भी मुझे नहीं बचा पाई।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L7 (Bus Stand Moving Bus)\nSUBJECT: Kalu [K2], standing on the moving rear footboard of a blue intercity bus, holding the steel grab-rail as the vehicle accelerates right.\nATTIRE: Black hoodie over black collared shirt, silver wig fluttering violently in wind stream, silver-streaked beard, dark cargo pants.\nLOCATION: Bus Footboard [L7], bus exterior platform receding from left to right along fixed travel axis.\nPHYSICS & CAMERA: 50mm medium tracking shot moving alongside the bus. Wind buffets Kalu's clothes and hair. Kalu presses his palm against the moving window glass, delivers line, mouth closing with bitter longing.\nLIP-SYNC (Hindi): \"अलविदा माँ... तेरी ये दुआ भी मुझे नहीं बचा पाई।\"\nAUDIO: Deafening rush of wind turbulence, roaring high-RPM diesel engine, hydraulic hiss of bus suspension. No BGM."
-  },
-  {
-    "id": "E20C4",
-    "hook": "E20C4: आख़िरी बस",
-    "voice": "मुखौटा उतर गया... अब जो भी सज़ा मिले, मुझे मंज़ूर है।",
-    "caption": "मुखौटा उतर गया... अब जो भी सज़ा मिले, मुझे मंज़ूर है।\n\n#KachchaChittha #Otowaves #FacelessReels #HindiDrama",
-    "video_prompt": "Clip 4 (24–32s) | ACTIVE SPEAKER: K2 to K3 | L7 (Bus Stand Moving Bus)\nSUBJECT: Kalu [K2 transitioning to K3 visual state], standing on the rear footboard as an aerodynamic gust cleanly catches and blows the silver wig off into the wind stream, exposing his freshly shaved, stubbled scalp while his silver-dyed beard remains intact.\nATTIRE: Black hoodie over black collared shirt, silver chain, bare shaved scalp, silver-dyed beard, dark cargo pants.\nLOCATION: Bus Footboard [L7], open highway visible receding behind the bus, distant twilight horizon.\nPHYSICS & CAMERA: 85mm slow-motion portrait shot (24fps base). The silver wig detaches naturally and tumbles away out of frame left. Kalu does not reach for it; his expression softens into serene, exhausted acceptance. Lips deliver final dialogue smoothly, settling into a calm closed resting state. Steady cut to black on 32.0s.\nLIP-SYNC (Hindi): \"मुखौटा उतर गया... अब जो भी सज़ा मिले, मुझे मंज़ूर है।\"\nAUDIO: Whoosh of high-speed air current tearing wig away, deep steadying exhale, fading diesel roar into complete silence. Cut to pure black. No BGM.\n4. Final Edit & QC Checklist\nHook & Turn Structure: Verified across all 20 episodes. Every clip delivers narrative escalation, ending on an emotional or plot cliffhanger.\nHair & Disguise Continuity:\nEpisodes 01–11: Natural wavy dark hair ([K1]).\nEpisodes 14–20: Fitted silver wig with silver-streaked beard ([K2]).\nEpisode 20 Clip 4: Clean wind-lift revealing shaved scalp with silver-streaked beard ([K2 → K3]).\n₹80 Lakh Financial Marker: Consistent amount referenced across dialogue in Episodes 06, 07, 10, and 18.\nPhone Recording Physics: The smartphone remains face-down on the salon counter beside the mirror in [L1], displaying only a single pinhole red LED recording indicator dot. No readable UI screens, text, or battery percentages appear in any scene.\nShanti's Bag Odyssey: The cash duffel bag follows a strict physical continuum: Bank Transit Van [L2] → Storeroom [L4] → House Lane [L3] → Police Station Desk [L6].\nExterior Station Isolation: In Episodes 18 and 19, Kalu remains strictly OUTSIDE the police station walls in the gravel alleyway, observing through the window aperture without crossing the threshold.\nSingle Active Speaker Lock: Every clip features strictly ONE sharp, in-focus speaking male face with all secondary male figures kept off-screen or rendered as soft, out-of-focus silhouettes.\nAudio Cleanliness: Pure diegetic environmental foley and locked Hindi lip-sync. No generated background music, watermarks, or overlay text.\nCode | Character | Visual Profile | Locked Attire & Props\nK1 | Kalu (Original) | 26-year-old North Indian male, lean angular build, wavy dark-brown hair, sharp restless eyes. |\nK2 | Kalu (Disguised) | Identical facial geometry to K1; fitted silver-grey wig, silver-dyed beard. |\nK3 | Kalu (Shaving) | Identical facial geometry to K1; scalp mid-shave, falling hair tufts, trimmed black beard. |\nN1 | Nilu (Barber) | 28-year-old Indian male, stocky build, round jovial face, thick chevron moustache, skin fade. |\nM1 | Shanti (Mother) | 58-year-old North Indian woman, tired expressive eyes, weathered face, silver hair in neat bun. |\nG1 | Ramesh (Guard) | 52-year-old Indian male, broad barrel-chested build, grey-peppered moustache, furrowed brow. |\nP1 | Inspector | 44-year-old Indian male, authoritative stance, lean squared jawline, clean groomed moustache. |\nP2 | Constable | 32-year-old Indian male, wiry frame, observant suspicious eyes, thin pencil moustache. |\nD1 | Van Driver | 36-year-old Indian male, heavy-set shoulders, square nose, tired dark-circled eyes. |\nCode | Location | Spatial Markers & Axis Locks | Lighting & Ambience\nL1 | Nilu's Salon | Black hydraulic chair, LED backlit vanity mirror, laminate counter left, metal rolling shutter right. | Harsh neon-white mirror light, hum of tube lights, clippers buzz.\nL2 | Bank Street | White armored transit van parked parallel to curb, cracked concrete pavement, disabled CCTV pole. | Blinding direct midday sun, diesel exhaust haze, distant horns.\nL3 | House Lane | Narrow residential brick alleyway, weathered teal-blue wooden door with iron slide latch, leafy neem tree. | Soft morning dappled shade, sun streaks across crumbling masonry.\nL4 | Storeroom (L3) | Windowless crawlspace inside L3, oxidized blue steel trunk, stacked plastic milk crates, single bare bulb. | Dim warm amber 40W tungsten bulb, suspended air dust particles.\nL5 | Tea Stall | Rough teakwood bench, boiling brass kettle on charcoal stove, tea glass rack, street corner. | Overcast neutral daylight, tea kettle hiss, clinking glass cups.\nL6 | Police Station | Ochre-yellow distemper walls, heavy desk with pending files, barred window looking to side lane. | Flat fluorescent tube lighting, ceiling fan shadow, typewriter clatter.\nL7 | Bus Stand | Concrete booking counter with iron grill, diesel bus bay platform, gravel exit road leading right. | Low-angle golden-hour sunset flare, heavy diesel smoke, idling engine hum."
+    "id": "Kachcha_Chittha_20_Episodes:EP020",
+    "hook": "एपिसोड 20: आख़िरी बस",
+    "voice": "आख़िरी बस गोधूलि बेला में बस स्टैंड पर कालू ने सबसे पहले छूटने वाली बस का टिकट खरीदा। पीछे प्लेटफ़ॉर्म पर कॉन्स्टेबल की सीटी गूँज उठी और वर्दी वाले उसकी ओर दौड़े। कालू चलती हुई नीली बस के पिछले पायदान पर लटक गया और रेलिंग मज़बूती से पकड़ ली। बस रफ़्तार पकड़ने लगी और शहर पीछे छूटता चला गया। तभी हवा के एक तेज़ झोंके ने उसके सिर से सिल्वर विग उड़ा दी और उसकी असली मुँडी हुई खोपड़ी सामने आ गई। इस बार कालू ने उसे पकड़ने की कोशिश नहीं की। उसके चेहरे पर अब एक थकी हुई शांति और हर सज़ा को स्वीकार करने का सुकून था।",
+    "caption": "एपिसोड 20: आख़िरी बस\n\n#Otowaves #FacelessReels"
   }
 ]
-=======
-[]
->>>>>>> d8c2717 (Reset old books, queue, and ig_history)
