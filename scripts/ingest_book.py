@@ -2,7 +2,7 @@ cat << 'EOF' > scripts/ingest_book.py
 import json, pathlib, re, sys
 
 try:
-    import docx  # python-docx
+    import docx
 except Exception:
     docx = None
 
@@ -24,6 +24,7 @@ def read_file(p: pathlib.Path) -> str:
     raise RuntimeError(f"Unsupported or missing parser for {p.name}. Upload .txt/.md or install python-docx.")
 
 def main():
+    IN_DIR.mkdir(parents=True, exist_ok=True)
     files = sorted(
         [p for p in IN_DIR.iterdir() if p.is_file() and p.suffix.lower() in {".docx", ".txt", ".md"}],
         key=lambda x: x.stat().st_mtime,
@@ -65,10 +66,11 @@ def main():
             "video_prompt": "\n".join(e["prompt"]),
         })
 
+    JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
     JSON_OUT.write_text(json.dumps(scripts, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Ingested {latest.name} -> {len(scripts)} clips in {JSON_OUT}")
 
 if __name__ == "__main__":
     main()
 EOF
-git add scripts/ingest_book.py && git commit -m "Add ingest_book.py for incoming_books" && git push
+python scripts/ingest_book.py && ls -la queue/ready_v2/ && git add scripts/ingest_book.py queue/my_scripts.json prompts/ && git commit -m "Fix ingest_book.py and ingest Kachcha Chittha" && git push
