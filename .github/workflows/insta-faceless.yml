@@ -2,7 +2,7 @@
 
 on:
   schedule:
-    - cron: "30 13 * * *"   # रोज़ शाम 7:00 PM IST
+    - cron: "30 13 * * *"
   workflow_dispatch:
 
 permissions:
