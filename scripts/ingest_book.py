@@ -1,4 +1,3 @@
-cat << 'EOF' > scripts/ingest_book.py
 import json, pathlib, re, sys
 
 try:
@@ -73,5 +72,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-EOF
-python scripts/ingest_book.py && git add scripts/ingest_book.py queue/my_scripts.json prompts/ && git commit -m "Auto faceless ingest setup" && git push
