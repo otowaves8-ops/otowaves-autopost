@@ -1,28 +1,22 @@
  name: Insta Faceless Daily
-
 on:
   schedule:
     - cron: "30 13 * * *"
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install FFmpeg & TTS
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q edge-tts requests
-
       - name: Build & Post Daily IG Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -31,7 +25,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: python scripts/build_and_post_ig.py
-
       - name: Save History Only
         run: |
           git config user.name "github-actions[bot]"
