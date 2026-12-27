@@ -21,7 +21,7 @@ def read_file(p: pathlib.Path) -> str:
             for row in t.rows:
                 parts.append(" | ".join(c.text.strip() for c in row.cells))
         return "\n".join(parts)
-    raise RuntimeError(f"Unsupported or missing parser for {p.name}. Upload .txt/.md or install python-docx.")
+    raise RuntimeError(f"Unsupported or missing parser for {p.name}")
 
 def main():
     IN_DIR.mkdir(parents=True, exist_ok=True)
@@ -30,8 +30,9 @@ def main():
         key=lambda x: x.stat().st_mtime,
     )
     if not files:
-        print("No book file in incoming_books/")
+        print("No book file in incoming_books/ (keeping existing queue/my_scripts.json)")
         sys.exit(0)
+
     latest = files[-1]
     text = read_file(latest)
     TXT_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -73,4 +74,4 @@ def main():
 if __name__ == "__main__":
     main()
 EOF
-python scripts/ingest_book.py && ls -la queue/ready_v2/ && git add scripts/ingest_book.py queue/my_scripts.json prompts/ && git commit -m "Fix ingest_book.py and ingest Kachcha Chittha" && git push
+python scripts/ingest_book.py && git add scripts/ingest_book.py queue/my_scripts.json prompts/ && git commit -m "Auto faceless ingest setup" && git push
