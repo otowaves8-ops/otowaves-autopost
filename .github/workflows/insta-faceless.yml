@@ -1,22 +1,31 @@
- name: Insta Faceless Daily
+name: Auto Faceless IG Reel
+
 on:
   schedule:
-    - cron: "30 13 * * *"
+    - cron: '0 6 * * *'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build-and-post:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install FFmpeg & TTS
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q edge-tts requests
+          pip install -q edge-tts requests python-docx
+
+      - name: Ingest Latest Book from incoming_books
+        run: python scripts/ingest_book.py
+
       - name: Build & Post Daily IG Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -25,10 +34,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: python scripts/build_and_post_ig.py
-      - name: Save History Only
+
+      - name: Save History & Parsed Scripts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add queue/ig_history.json
-          git diff --cached --quiet || git commit -m "Update daily IG history"
+          git add queue/ig_history.json queue/my_scripts.json prompts/
+          git diff --cached --quiet || git commit -m "Update daily IG history and parsed scripts"
           git push
