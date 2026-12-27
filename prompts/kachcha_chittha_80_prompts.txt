@@ -1,0 +1,638 @@
+कच्चा चिट्ठा (Kachcha Chittha) — 20 Episodes Master Production Guide
+OTOWAVEES | 20 Episodes × 32 Seconds (4 Clips × 8s per Episode) | 80 Policy-Safe & Continuity-Locked Prompts | Vertical 9:16 | Photorealistic Cinematic
+|---|---|---|
+1. Master Continuity, Anti-Morph & Physics Guardrails (Apply to Every Clip)
+Anti-Morph & Speaker Lock (Male-to-Male): Render strictly ONE identifiable male face in sharp optical focus per clip (ACTIVE SPEAKER). Any secondary male character present in the narrative space must remain entirely off-screen or rendered as a soft, out-of-focus back-quarter silhouette or shoulder framing. Explicitly enforce the prompt command: ONLY [CODE] lips move.
+Attire Hard-Lock: Character attire is permanently bound across all scenes:
+[K1] / [K2]: Heavy black fleece zip hoodie worn over a black collared work shirt, fine curb-link silver neck chain, dark charcoal cargo trousers.
+[K3]: Crisp white poly-blend barber cape secured at neck with clip, covering black collared work shirt.
+[N1]: Oversized oatmeal-beige boxy crewneck t-shirt beneath a matte black heavy canvas salon apron with brass rivets.
+[M1]: Mustard-yellow washed cotton salwar suit with an off-white crushed cotton dupatta draped modestly over shoulders and chest.
+[G1]: Faded plain khaki security shirt, matching trousers, stiff peaked service cap, no visible badges or readable emblems.
+[P1]: Crisp pressed khaki state police field shirt with shoulder tabs, no readable nameplates or station seals, collar buttoned.
+[P2]: Plain khaki field uniform, stiff peaked cap, polished plain brown leather duty belt, turned smooth-wood lathi held vertically at side, no badges.
+[D1]: Slate-grey industrial work shirt, roll-tab short sleeves, dark round wireless earbuds secured in both ears.
+Hair & Disguise Progression Linearity (K1 → K3 → K2):
+Episodes 01–11: [K1] retains natural medium-length wavy dark-brown hair with soft natural curls falling over brow and nape, plus natural trimmed dark stubble.
+Episode 13: [K3] shows active barbering transition inside salon cape, revealing bare pale skin strips, trimmer teeth vibration, and falling dark clippings.
+Episodes 14–20: [K2] wears an impeccably fitted natural-hairline silver-grey lace-front wig paired with a silver-powdered trimmed beard.
+Episode 20 (Clip 4): Aerodynamic gust lifts the silver wig cleanly away, unveiling the smooth buzz-cut scalp beneath while preserving the silver-dyed beard.
+Prop & Indicator Continuity: The smartphone in salon [L1] is placed face-down on the wooden counter beside the LED-ring mirror. Only its dark matte shell and a pinhole red pulsing LED recording dot are visible. Under no circumstances should readable screen typography, waveforms, percentage counters, or OS widgets be displayed.
+Door & Barrier Physics: Physical access points must obey explicit axial vectors. Salon metal shutters slide vertically down and lock with an audible floor clatter; wooden doors swing inward on steel hinges away from the entering subject; barred precinct windows keep all detainees or external observers strictly separated across physical thresholds.
+Spatial Tracking & Escape Vectors: Chase, flee, and travel sequences must maintain left-to-right screen-direction continuity. Camera follows subjects with matched-velocity rear-quarter dollies or holds stable static wide-angle frames as the escaping figure recedes down the locked lane axis.
+Safety & Lip-Sync Standards: Zero exposure to bladed weapons cutting skin, explicit violence, readable currency serial numbers, readable badge insignia, or prison bars framing human faces. Dialogue is limited to a single Hindi sentence delivered naturally between 0.5s and 6.5s of the 8-second window, opening cleanly and settling to a fully closed mouth.
+2. Character & Location Master Locks
+Character Master Profiles
+Location Master Profiles
+3. Complete 20-Episode Shooting Guide (80 Locked Prompts)
+Episode 01: No Exit
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L6 (Police Station Exterior Alley)
+SUBJECT: Kalu [K1], 26-year-old Indian male, wavy dark-brown hair, sharp restless eyes, sweating slightly, pressing back flat against a damp brick wall outside the station window.
+ATTIRE: Heavy black zip hoodie over black collared shirt, silver curb chain resting on collarbone, dark charcoal cargo pants.
+LOCATION: Exterior gravel lane beside the Police Station [L6], weathered ochre outer wall, frosted glass window with vertical iron security bars seen from outside; interior police activity is a soft warm blur.
+PHYSICS & CAMERA: 50mm portrait lens, eye-level close-up, handheld micro-jitter. Kalu glances sideways with rapid darting pupils, mouth opens slightly on 0.8s, speaks, and closes mouth firmly at 6.0s. No physical interaction with bars.
+LIP-SYNC (Hindi): "पूरा शहर नाकेबंदी पर है, अब यहाँ से निकलना नामुमकिन है।"
+AUDIO: Distant police wireless static, dry crunch of gravel under boots, heavy ragged breathing. No background music.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], 28-year-old stocky Indian barber, round face, chevron moustache, wiping sweat from forehead with the back of a wrist, looking anxiously toward the front door.
+ATTIRE: Oversized beige crewneck t-shirt, heavy black canvas salon apron with brass rivets.
+LOCATION: Nilu's Salon [L1], black hydraulic styling chair in center, wide vanity mirror with white LED perimeter glow, metal rolling shutter visible at frame edge.
+PHYSICS & CAMERA: 35mm medium shot, stable tripod. Nilu reaches down and pulls the corrugated metal rolling shutter down with a sharp vertical pull until it meets the concrete threshold with a heavy clatter. Nilu turns to camera, speaks, mouth closes cleanly.
+LIP-SYNC (Hindi): "तू पागल हो गया है कालू, पुलिस हर गली छान रही है!"
+AUDIO: Metallic grinding scrape of shutter, heavy thud against concrete floor, oscillating wall fan. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1], seated tensely on the edge of the black faux-leather barber chair, fingers gripping the armrests, single sharp focus.
+ATTIRE: Black hoodie over black collared shirt, silver neck chain catching LED reflection, dark charcoal cargo pants.
+LOCATION: Nilu's Salon [L1], reflection of Kalu's sharp silhouette in the LED mirror; Nilu remains an out-of-focus beige shoulder blur at the frame margin.
+PHYSICS & CAMERA: 85mm tight close-up, low-angle looking slightly upward. K1 leans forward into key light, lips articulate with tension, chin settles into rigid stillness after final syllable.
+LIP-SYNC (Hindi): "सिर्फ़ तू ही मुझे बचा सकता है नीलू, मेरा हुलिया बदल दे।"
+AUDIO: Low electrical buzz of neon mirror strip, distant muffled police siren passing in the lane outside. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], standing beside the laminate workstation, jaw tight, looking down at his counter with subtle conflict, ONLY N1 lips move.
+ATTIRE: Oversized beige crewneck t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], laminate counter surface beside mirror; a smartphone sits strictly face-down on the laminate with a microscopic red LED dot blinking on its upper edge.
+PHYSICS & CAMERA: 50mm medium close-up, smooth slow push-in. Nilu casually sets his palm near the face-down phone without covering the red pinhole indicator, delivers his dialogue, and swallows dryly.
+LIP-SYNC (Hindi): "चेहरा तो बदल दूँगा, पर इस गुनाह का क्या करेगा?"
+AUDIO: Subtle metallic ping of scissors placed on laminate counter, slow ticking of a cheap wall clock. No BGM.
+Episode 02: पहचान बदलनी है
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1], wavy hair disheveled, leaning over the white porcelain washbasin, gripping the ceramic rim with white knuckles.
+ATTIRE: Black hoodie over black collared shirt, silver chain dangling forward over ceramic basin, dark cargo pants.
+LOCATION: Nilu's Salon [L1], washing station area, white tiled wall with lime-water stains, mirror reflection showing back of head.
+PHYSICS & CAMERA: 35mm wide angle, medium-profile tracking shot. Kalu splashes water onto his face with real fluid droplet dispersion, raises his dripping chin, looks straight into lens, speaks, mouth closes.
+LIP-SYNC (Hindi): "पहचान मिटानी होगी, ऐसी कि मेरी अपनी माँ भी ना पहचाने।"
+AUDIO: Water splashing into ceramic basin, tap valve squeaking shut, rhythmic dripping. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], standing rigid, holding a chrome-plated barber scissor and black comb, staring intently at Kalu's hairline.
+ATTIRE: Beige oversized t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], counter surface visible with the dark phone positioned face-down, zero screen interface visible.
+PHYSICS & CAMERA: 50mm over-the-shoulder shot (Kalu's out-of-focus black hoodie shoulder in foreground). Nilu snaps the scissor blades twice in air with clean metallic snips, speaks with furrowed brow, mouth seals.
+LIP-SYNC (Hindi): "बाल कट जाएंगे, दाढ़ी छंट जाएगी, पर ये डर कैसे छुपाएगा?"
+AUDIO: Sharp double snip of barber shears, ambient hum of fluorescent ballast. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1], seated erect in the hydraulic chair, eyes burning with desperate intensity, throat muscles contracting.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Nilu's Salon [L1], centered against the mirror backplate, phone visible face-down on side shelf.
+PHYSICS & CAMERA: 85mm macro close-up focused strictly on Kalu's eyes and mouth. Camera pushes in steadily at 10cm/sec. Lips move distinctly, stopping on hard consonant closure at 6.2s.
+LIP-SYNC (Hindi): "डर सिर्फ़ पकड़े जाने का है, और मैं पकड़ा नहीं जाऊँगा।"
+AUDIO: Deep resonant breath, hum of transformer in the ceiling fixture. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], lifting an electric hair clipper from the hook, his thumb resting near the power switch, eyes darting toward the floor.
+ATTIRE: Beige oversized t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], workstation counter, dark phone resting face-down beside talcum powder bottle.
+PHYSICS & CAMERA: 50mm medium shot. Camera pans slowly from the face-down phone to Nilu's conflicted expression. Nilu delivers the line, then flicks the clipper toggle on at exactly 7.0s.
+LIP-SYNC (Hindi): "तो फिर बैठ चुपचाप, जैसा कहता हूँ वैसा कर।"
+AUDIO: Distinct mechanical click of plastic switch followed by steady 50Hz hum of electric clipper motor. No BGM.
+Episode 03: वो दोपहर
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon - Flashback Setup)
+SUBJECT: Kalu [K1], looking into the middle distance, pupils dilated as memory takes over, wavy hair casting thin shadows on forehead.
+ATTIRE: Black hoodie over black collared shirt, silver curb chain, dark cargo pants.
+LOCATION: Nilu's Salon [L1], dim salon interior background, blurred counter outline.
+PHYSICS & CAMERA: 50mm close-up, static shot with slow rack focus from the silver chain to Kalu's lips. Speech flows with rhythmic pacing, settling to neutral resting face.
+LIP-SYNC (Hindi): "उस दोपहर दो बजे बैंक के सामने कोई परिंदा भी नहीं था।"
+AUDIO: Room tone fades slightly, subtle audio dissolve introducing distant street rumble. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L2 (Bank Street - Flashback)
+SUBJECT: Ramesh [G1], 52-year-old broad-shouldered security guard, grey-peppered moustache, standing casually beside the van door.
+ATTIRE: Plain khaki security uniform without readable badges, stiff peaked cap, plain leather belt.
+LOCATION: Bank Street [L2], exterior facade of branch with dark tinted plate glass windows, white cash van parked parallel along curb.
+PHYSICS & CAMERA: 50mm medium shot, direct blinding sunlight casting sharp downward shadows. Guard wipes collar with handkerchief, speaks with relaxed negligence, mouth locks shut.
+LIP-SYNC (Hindi): "ड्राइवर भाई, दो मिनट में चाय पीकर आता हूँ, ज़रा देखना।"
+AUDIO: Harsh outdoor ambient noise, distant honk of e-rickshaw, clatter of tea glasses across street. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: D1 | L2 (Bank Street - Flashback)
+SUBJECT: Driver [D1], 36-year-old stocky man, resting elbow on open driver window sill of the cash van.
+ATTIRE: Slate-grey work shirt, round black wireless earbuds visible in both ears.
+LOCATION: Cash Van Cab [L2], steering wheel and dashboard visible with no digital displays or instruments in focus.
+PHYSICS & CAMERA: 50mm close-up through open vehicle window frame. Driver taps steering wheel to earbud beat, speaks dismissively, then turns gaze straight ahead.
+LIP-SYNC (Hindi): "जल्दी आना, कैश का बक्सा अंदर खुला पड़ा है।"
+AUDIO: Low engine idle rumble, metallic vibration of van door, faint tinny audio leak from earbud. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L2 (Bank Street - Flashback)
+SUBJECT: Kalu [K1], standing by an electric utility pole 15 meters away, observing the parked van through narrowed eyes.
+ATTIRE: Black hoodie over black collared shirt, silver chain tucked partially into collar, dark cargo pants.
+LOCATION: Bank Street [L2], broken concrete sidewalk, broken CCTV camera dome on pole angled uselessly at the sky.
+PHYSICS & CAMERA: 85mm telephoto shot compressing distance. Kalu pulls hoodie drawstrings tight, mutters under breath with crisp lip movements, and steps off the curb moving screen-left to screen-right.
+LIP-SYNC (Hindi): "दरवाज़ा खुला था, और क़िस्मत ने मुझे इशारा कर दिया।"
+AUDIO: Passing motorcycle exhaust roar, dry wind rustling street litter, quick intake of breath. No BGM.
+Episode 04: खुला दरवाज़ा
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)
+SUBJECT: Kalu [K1], walking along the vehicle flank with hurried, calculated steps, eyes glued to the open van hatch.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Bank Street [L2], side of the white armored vehicle, sunlight glaring off white painted panels.
+PHYSICS & CAMERA: 35mm tracking shot moving alongside Kalu from left to right. Kalu turns head toward camera, speaks during continuous stride, mouth closes firmly at step completion.
+LIP-SYNC (Hindi): "तीन क़दम... सिर्फ़ तीन क़दम की दूरी थी मेरे और उस वैन के बीच।"
+AUDIO: Rhythmic rubber sole scuffs on gritty asphalt, heavy truck passing in background. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)
+SUBJECT: Kalu [K1], torso leaning into the rear cavity of the armored cash van, hands reaching inward.
+ATTIRE: Black hoodie over black collared shirt, silver chain swings outward under gravity, dark cargo pants.
+LOCATION: Armored Van Interior [L2], steel ribbed flooring, dark heavy-duty canvas duffel bag sitting upright with brass padlock clasp.
+PHYSICS & CAMERA: 50mm interior medium shot looking out at Kalu. Kalu's hands grasp the heavy webbed straps of the duffel bag, veins bulging on forearms. He whispers under strain, mouth finishes cleanly.
+LIP-SYNC (Hindi): "हाथ काँप रहे थे, पर मैंने बैग उठा ही लिया।"
+AUDIO: Heavy canvas rustle, dull metallic clunk of bag lifted off corrugated floor plates. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: D1 | L2 (Bank Street)
+SUBJECT: Driver [D1], seated in the driver's cabin, adjusting his rearview mirror with right hand, suddenly freezing.
+ATTIRE: Slate-grey work shirt, round wireless earbuds in ears.
+LOCATION: Cash Van Cab [L2], sun visor pulled down, plain glass windscreen.
+PHYSICS & CAMERA: 50mm close-up framed from passenger side. Driver's eyes widen in mirror reflection, he rips out one earbud with a snap, shouts out the open window, lips snap shut.
+LIP-SYNC (Hindi): "अरे कौन है पीछे? ओए, बैग छोड़!"
+AUDIO: Plastic snap of earbud removal, sudden yell cutting through diesel drone, gear lever rattle. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)
+SUBJECT: Kalu [K1], spinning around on his heels, hefting the heavy black duffel against his chest, eyes wide with adrenaline.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Bank Street [L2], rear corner of armored van, pedestrian sidewalk behind him.
+PHYSICS & CAMERA: 35mm low-angle Dutch tilt. Kalu pushes off the back bumper with his boot, sprints forward toward the camera, speaking on the move before breaking past lens frame right.
+LIP-SYNC (Hindi): "अब मुड़कर देखने का वक़्त नहीं था, बस भागना था।"
+AUDIO: Sudden violent burst of running footsteps on asphalt, tire squeal down the block. No BGM.
+Episode 05: भाग
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L2 (Bank Street)
+SUBJECT: Kalu [K1], sprinting along the sidewalk with the bulky black duffel bag hoisted on his right shoulder, muscles straining under momentum.
+ATTIRE: Black hoodie billowing behind, black collared shirt, silver chain bouncing rhythmically, dark cargo pants.
+LOCATION: Bank Street [L2], market frontage, shuttered shop fronts rushing past in background blur.
+PHYSICS & CAMERA: 35mm dynamic front tracking shot running backward at matching speed ahead of Kalu. Kalu pants heavily between words, completing sentence before cutting stride.
+LIP-SYNC (Hindi): "हर आँख मुझे देख रही थी, हर रास्ता बंद लग रहा था।"
+AUDIO: Hard footfalls slamming concrete, rapid breathless panting, ambient market clamor. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L2 (Bank Street)
+SUBJECT: Ramesh [G1], spilling a small paper cup of tea on the curb, eyes bulging with shock, running clumsily forward.
+ATTIRE: Khaki guard uniform, peaked cap askew on head, plain leather belt.
+LOCATION: Bank Street [L2], roadside tea stall corner, spilled milky tea splashing across pavement stones.
+PHYSICS & CAMERA: 50mm tracking shot from behind guard, showing Kalu escaping in the deep distance. Guard stumbles forward, cupping hand around mouth to shout, lips seal abruptly.
+LIP-SYNC (Hindi): "चोर... पकड़ो उसे! कोई रोको उसको!"
+AUDIO: Spilling liquid sizzle on hot pavement, frantic breathless shouting, distant crowd commotion. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L2 to L3 (Transit)
+SUBJECT: Kalu [K1], leaping onto the back footboard of a green-and-yellow passenger e-rickshaw, pulling himself onto the bench seat.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Moving E-Rickshaw [L2], cheap vinyl seat upholstery, blurred street passing rapidly out the rear opening.
+PHYSICS & CAMERA: 50mm medium close-up inside the moving rickshaw cabin. Rickshaw vibrates on uneven road. Kalu leans toward the driver partition, speaks urgently, lips settle.
+LIP-SYNC (Hindi): "तेज़ चला भाई, बाज़ार की तरफ़ मोड़ ले!"
+AUDIO: High-pitched whine of electric rickshaw motor, vibration of thin sheet metal roof, horn beeps. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L4 (Storeroom Inside L3)
+SUBJECT: Kalu [K1], slamming a heavy wooden interior door shut and throwing a sliding iron deadbolt into place with a sharp clank.
+ATTIRE: Black hoodie drenched in sweat, black collared shirt, silver chain, dark cargo pants.
+LOCATION: Storeroom [L4], windowless dim space, single bare 40W bulb swaying overhead, blue steel trunk in corner.
+PHYSICS & CAMERA: 35mm wide shot. Kalu leans his entire back against the secured inward-swinging door, sliding down until seated on the raw concrete floor, delivering line with exhausted relief.
+LIP-SYNC (Hindi): "यहाँ तक कोई नहीं आ सकता... फ़िलहाल बच गया।"
+AUDIO: Heavy slam of solid wood door, harsh metallic slide and click of iron bolt, deep gasping exhale. No BGM.
+Episode 06: माँ की आवाज़
+Clip 1 (0–8s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)
+SUBJECT: Shanti [M1], 58-year-old elderly woman, silver hair pulled into a neat low bun, weathered face lined with worry, standing outside in the narrow alley.
+ATTIRE: Mustard-yellow cotton salwar suit, off-white crushed cotton dupatta draped over shoulders.
+LOCATION: House Lane [L3], narrow exterior alleyway, exterior of teal-blue painted wooden door, overhanging leafy neem branch.
+PHYSICS & CAMERA: 50mm portrait shot, eye level. Shanti raises her right hand and taps gently with knuckles against the teal wooden door planks. Speaks with gentle maternal tremor, lips settle softly.
+LIP-SYNC (Hindi): "कालू... दरवाज़ा खोल बेटा, दोपहर से अंदर क्यों बंद है?"
+AUDIO: Three soft knuckle raps on weathered timber, rustling leaves of neem tree in breeze. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: K1 | L4 (Storeroom Interior)
+SUBJECT: Kalu [K1], frozen on the floor beside the blue steel trunk, holding his breath, eyes fixed on the door crack.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Storeroom [L4], dim amber interior lit by single filament bulb, heavy black duffel bag hidden under rough jute sacking.
+PHYSICS & CAMERA: 50mm close-up, low-angle. Kalu places a flat trembling palm against his chest to suppress breathing, speaks in a strained whisper toward the locked door, mouth closing tight.
+LIP-SYNC (Hindi): "माँ, सिर में बहुत दर्द है... थोड़ी देर सोने दे मुझे।"
+AUDIO: Muffled exterior street murmur, creak of floorboard beneath Kalu's shift of weight. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)
+SUBJECT: Shanti [M1], resting her wrinkled forehead against the cool painted wood of the locked door, brow creased in deep concern.
+ATTIRE: Mustard-yellow cotton suit, off-white dupatta.
+LOCATION: House Lane [L3], exterior teal-blue door with heavy iron slide latch visibly secured from inside.
+PHYSICS & CAMERA: 85mm intimate profile close-up. Natural diffused daylight across her weathered profile. She speaks with maternal tenderness, pauses, and lets her lips rest together.
+LIP-SYNC (Hindi): "तेरे लिए रोटी बनाकर रखी है, तबीयत ज़्यादा ख़राब है क्या?"
+AUDIO: Distant call of a street vendor, soft sigh of elderly woman, gentle breeze. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L4 (Storeroom Interior)
+SUBJECT: Kalu [K1], pulling back the corner of the jute sacking to expose the heavy black nylon duffel bag, eyes wide with conflicting emotion.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Storeroom [L4], dusty concrete floor, oxidized steel trunk corner.
+PHYSICS & CAMERA: 50mm medium shot. Camera tracks downward following Kalu's hand as it gently caresses the cold nylon surface of the bag. He looks up toward the ceiling bulb, delivers line, mouth firms.
+LIP-SYNC (Hindi): "इस बैग में अस्सी लाख हैं माँ... तेरी हर बीमारी का इलाज है इसमें।"
+AUDIO: Dull abrasive sound of coarse burlap dragged over canvas, low hum of the bare light bulb. No BGM.
+Episode 07: Breaking News
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L5 (Tea Stall)
+SUBJECT: Kalu [K1], seated on the far edge of a weathered wooden bench, hoodie pulled low over brow, sipping black tea from a plain glass.
+ATTIRE: Black hoodie with hood up, black collared shirt visible at throat, silver chain tucked inside, dark cargo pants.
+LOCATION: Tea Stall [L5], roadside stall, wooden benches, steaming brass kettle on coal furnace in deep background.
+PHYSICS & CAMERA: 50mm medium shot, eye level. Kalu lowers the small glass tumbler to the rough plank bench, glances sideways with watchful eyes, articulates line, mouth snaps shut.
+LIP-SYNC (Hindi): "चाय वाले के रेडियो पर वही ख़बर बार-बार दोहराई जा रही थी।"
+AUDIO: Boiling water bubbling in brass kettle, clinking glass tumblers, scratchy low-volume radio static. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L5 (Tea Stall)
+SUBJECT: Nilu [N1], standing near the stall counter waiting for tea, eyes fixed on an old transistor radio hanging from a wooden post.
+ATTIRE: Oversized beige crewneck t-shirt, black canvas apron worn under light windbreaker.
+LOCATION: Tea Stall [L5], stall awning casting light shadow, steam swirling in air.
+PHYSICS & CAMERA: 50mm medium close-up, sharp focus on Nilu. Nilu shakes his head slowly from side to side in disbelief, speaks, and presses lips together firmly.
+LIP-SYNC (Hindi): "बैंक वैन से अस्सी लाख ग़ायब... गार्ड को हिरासत में ले लिया पुलिस ने।"
+AUDIO: Crackle of analog AM radio tuning, bubbling tea kettle, distant bicycle bell. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L5 (Tea Stall)
+SUBJECT: Kalu [K1], flinching visibly, his hand trembling so the glass tumbler rattles slightly against the bench wood.
+ATTIRE: Black hoodie over black collared shirt, dark cargo pants.
+LOCATION: Tea Stall [L5], end of wooden bench, street lane receding into background.
+PHYSICS & CAMERA: 85mm tight close-up on Kalu's jaw and eyes. Kalu swallows hard, his larynx bobbing up and down. Speaks in a low, raspy undertone, jaw locking.
+LIP-SYNC (Hindi): "बेक़सूर रमेश काका फँस गए... ये मैंने क्या कर दिया!"
+AUDIO: Subtle glass chink against wood, intake of breath through nostrils, passing scooter drone. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L5 (Tea Stall)
+SUBJECT: Nilu [N1], turning around slowly to look in Kalu's direction, eyes scanning the seated figure's posture with rising suspicion.
+ATTIRE: Beige oversized t-shirt, light windbreaker over apron.
+LOCATION: Tea Stall [L5], roadside edge with dirt curb and passing pedestrian silhouettes out of focus.
+PHYSICS & CAMERA: 50mm medium shot. Camera tracks Nilu's deliberate step forward. Nilu halts, speaks with lowered voice, resting chin into neutral position.
+LIP-SYNC (Hindi): "पुलिस कह रही है कि चोर नज़दीक ही छुपा है, ज़्यादा दूर नहीं जा सकता।"
+AUDIO: Dry crunch of dirt under sports shoe, heavy bus horn in far distance. No BGM.
+Episode 08: निलंबित
+Clip 1 (0–8s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior)
+SUBJECT: Inspector [P1], 44-year-old stern Indian police officer, sharp square jaw, neatly trimmed moustache, sitting upright behind heavy oak desk.
+ATTIRE: Crisp khaki uniform shirt, shoulder tabs, plain brass belt buckle, no readable nameplates or badges.
+LOCATION: Police Station [L6], yellow distemper walls, stacks of bound paper case files, frosted window visible in background.
+PHYSICS & CAMERA: 50mm medium shot, formal low angle. Inspector brings his palm down flat on the desk surface with a sharp, controlled slap. Delivers line with cold authority, jaw clamping shut.
+LIP-SYNC (Hindi): "वैन का दरवाज़ा खुला छोड़कर चाय पीने गए थे? ये लापरवाही नहीं, साज़िश है!"
+AUDIO: Sharp palm slap on wood desk, creak of wooden swivel chair, whirring of old three-blade ceiling fan. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L6 (Police Station Interior)
+SUBJECT: Ramesh [G1], standing before the desk, hands clasped together humbly in front of his belt, head bowed low, voice shaking.
+ATTIRE: Plain khaki guard shirt and trousers, peaked service cap held in trembling hands at waist level, no badges.
+LOCATION: Police Station [L6], center floor before wooden desk, plain distemper wall backdrop.
+PHYSICS & CAMERA: 50mm eye-level portrait shot. Guard's shoulders hunch in defeat, chin lifts slightly to speak toward desk, then drops back to chest, lips trembling shut.
+LIP-SYNC (Hindi): "साहब, तीस साल की नौकरी में कभी एक रुपया नहीं चुराया... मैं बेक़सूर हूँ।"
+AUDIO: Muffled desk-fan drone, shuffling of paper files off-camera, quiet sniffle. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior)
+SUBJECT: Inspector [P1], standing up from his chair, leaning forward with knuckles pressed on the desk blotter, eyes bore into the guard.
+ATTIRE: Crisp khaki police shirt, brown leather service belt, no badges.
+LOCATION: Police Station [L6], behind desk, iron-barred side window visible in deep background to the left.
+PHYSICS & CAMERA: 50mm medium close-up, upward angle highlighting dominant authority. Inspector articulates final verdict with icy precision, standing motionless at cut.
+LIP-SYNC (Hindi): "जब तक असली चोर नहीं मिलता, तुम सस्पेंड रहोगे और शहर छोड़कर नहीं जाओगे।"
+AUDIO: Creak of leather belt under movement, dull thud of heavy official stamp set onto paper pad. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L6 (Police Station Exterior Alley)
+SUBJECT: Kalu [K1], standing outside the barred window in the gravel lane, pressed against the exterior wall, watching the interrogation from safety.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Exterior Lane [L6], rough brick wall, barred window frame seen from outside; interior police figures remain soft blurred silhouettes.
+PHYSICS & CAMERA: 85mm close-up on Kalu's grief-stricken face. Tear wells up in corner of eye but does not spill. Kalu speaks with gut-wrenching guilt, teeth clinching behind lips.
+LIP-SYNC (Hindi): "मेरी लालच की सज़ा उस बुज़ुर्ग को मिल रही है... ये पाप कैसे धोऊँगा?"
+AUDIO: Distant telephone ring inside precinct, gust of dry wind swirling dust in alley, ragged breath. No BGM.
+Episode 09: फ़रार
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L7 (Bus Stand)
+SUBJECT: Kalu [K1], standing by a concrete pillar near the departure bays, holding a plain white plastic bus pass card in trembling fingers.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Bus Stand [L7], weathered concrete platform, large green passenger bus idling in bay 3, exhaust smoke curling.
+PHYSICS & CAMERA: 50mm close-up on hands and face. Kalu snaps the plain plastic card in two with a sharp snap between thumb and fingers, looks up at bus, speaks, mouth seals.
+LIP-SYNC (Hindi): "पुरानी ज़िंदगी ख़त्म... अब बस इस शहर से दूर निकलना है।"
+AUDIO: Sharp plastic snap of card breaking, throbbing diesel engine idle, gravel crunch. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)
+SUBJECT: Shanti [M1], standing by the open doorway of her lane house, holding a folded cotton hand-towel, looking down the empty alleyway.
+ATTIRE: Mustard-yellow cotton salwar suit, off-white crushed dupatta over head.
+LOCATION: House Lane [L3], narrow brick path, teal-blue door open inward behind her, morning sun cutting across cobblestones.
+PHYSICS & CAMERA: 50mm medium portrait shot. Shanti steps forward by one pace, clutching the towel to her chest, calling out down the lane with deep yearning, lips resting softly.
+LIP-SYNC (Hindi): "कालू बिना बताए कहाँ चला गया... कभी ऐसा तो नहीं करता था वो।"
+AUDIO: Gentle cooing of pigeons on brick wall, distant temple bell chime, soft breeze through neem leaves. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L7 (Bus Stand - Bus Interior)
+SUBJECT: Kalu [K1], seated on a cracked vinyl window seat inside the bus, ducking his head low as two khaki uniforms walk past outside.
+ATTIRE: Black hoodie pulled far forward over wavy dark hair, dark cargo pants.
+LOCATION: Bus Interior [L7], steel window frame with scratched safety glass, outside platform visible through glass.
+PHYSICS & CAMERA: 50mm interior medium close-up. Camera holds steady as two blurry khaki silhouettes walk past on the platform outside. Kalu whispers against the glass panel, mouth settling closed.
+LIP-SYNC (Hindi): "पुलिस हर बस की तलाशी ले रही है... यहाँ बैठना मौत को दावत देना है।"
+AUDIO: Heavy rhythmic rattle of idling bus chassis, metallic clatter of ticket conductor's punch outside. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K1 | L7 (Bus Stand - Departure Lane)
+SUBJECT: Kalu [K1], stepping rapidly down the rubber-lined bus exit steps, dropping onto the platform and striding back toward the city axis.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Bus Stand Exit [L7], concrete apron, diesel exhaust haze backlighting the figure.
+PHYSICS & CAMERA: 35mm tracking shot moving backward ahead of Kalu as he walks with rapid, determined stride. He delivers line directly to camera, lips locking tight.
+LIP-SYNC (Hindi): "भागने से काम नहीं चलेगा... पहले अपना चेहरा बदलना ही होगा।"
+AUDIO: Hydraulic hiss of bus doors closing, screech of air brakes, rapid rubber-soled footsteps. No BGM.
+Episode 10: सच या झूठ
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1], standing inside the locked salon, chest heaving, staring Nilu straight in the eyes.
+ATTIRE: Black hoodie over black collared shirt, silver chain gleaming under fluorescent lamp, dark cargo pants.
+LOCATION: Nilu's Salon [L1], metal shutter lowered completely, warm yellow side-lamp casting long shadows.
+PHYSICS & CAMERA: 50mm medium shot. Kalu steps forward, closing distance, fists clenched at his sides. Lips articulate each syllable with unyielding honesty, snapping shut.
+LIP-SYNC (Hindi): "हाँ, मैंने ही लूटी है वो वैन... अस्सी लाख रुपये हैं मेरे पास!"
+AUDIO: Heavy metallic clang of locked shutter bolt, muffled hum of street traffic outside, ragged breathing. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], freezing mid-motion while holding a white towel, jaw dropping in absolute shock, eyes widening in disbelief.
+ATTIRE: Oversized beige t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], standing beside the workstation counter; dark smartphone rests face-down beside mirror.
+PHYSICS & CAMERA: 50mm close-up, smooth push-in onto Nilu's stunned features. Nilu lowers the towel slowly to the counter, speaks with rising panic, mouth closes.
+LIP-SYNC (Hindi): "तू होश में तो है? अस्सी लाख? पुलिस तुझे ज़िंदा नहीं छोड़ेगी!"
+AUDIO: Dull thud of towel dropping onto laminate surface, sound of dry swallow, high-pitched ringing tone. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1], stepping aggressively close to the mirror, slapping his own reflection on the glass with an open palm.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Nilu's Salon [L1], large vanity mirror reflecting Kalu's strained face, hair hanging over eyebrows.
+PHYSICS & CAMERA: 35mm medium shot framing Kalu and his sharp glass reflection. Hand slaps mirror glass producing a solid vibration. Delivers dialogue with ferocious intensity, lips sealing.
+LIP-SYNC (Hindi): "मुझे कोई नहीं पकड़ सकता, अगर तू मेरी मदद करे... आधा हिस्सा तेरा होगा!"
+AUDIO: Sharp flat crack of palm against thick mirror glass, vibration of glass panel in wooden frame. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], turning his head slightly toward the counter where the face-down phone sits with its red LED dot pulsing faintly.
+ATTIRE: Beige oversized t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], workstation counter, dark smartphone face-down on wood grain laminate, no readable text.
+PHYSICS & CAMERA: 50mm medium close-up. Nilu's eyes drop to the face-down device for a split second, then rise back up to Kalu. Nilu speaks with heavy internal conflict, jaw setting.
+LIP-SYNC (Hindi): "पैसा नहीं चाहिए मुझे... बस तू यहाँ से सही-सलामत निकल जा।"
+AUDIO: Low hum of ceiling strip lights, slow ticking of wall clock, subtle creak of salon chair. No BGM.
+Episode 11: नया चेहरा
+Clip 1 (0–8s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1] (original appearance with long wavy dark-brown hair), reaching into his hoodie pouch and pulling out a silver-grey wig.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Nilu's Salon [L1], black hydraulic chair, bright LED mirror illumination.
+PHYSICS & CAMERA: 50mm medium shot. Kalu sets the neatly dressed silver-grey wig onto the counter glass next to a jar of styling wax. Speaks with decisive resolve, mouth closing completely.
+LIP-SYNC (Hindi): "ये विग देख... मुझे पूरी तरह से साठ साल का बूढ़ा बना दे।"
+AUDIO: Soft rustle of synthetic hair fibers on glass counter, rustle of fleece hoodie pocket. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], looking at the silver wig on the counter, shaking his head with visceral reluctance, hands gesturing in protest.
+ATTIRE: Oversized beige t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], workstation counter, dark phone resting face-down beside the wig.
+PHYSICS & CAMERA: 50mm medium shot, eye level. Nilu backs up half a step, palms raised in refusal. Speaks with urgent cadence, then lips press into a thin line.
+LIP-SYNC (Hindi): "तेरे ये घने काले बाल काटने में मेरा हाथ काँप जाएगा कालू, ये पागलपन है!"
+AUDIO: Shuffling of rubber-soled shoes on smooth salon floor tiles, hum of the overhead mirror ballast. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K1 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K1], grabbing Nilu's canvas apron strap with one hand, forcing Nilu to maintain eye contact, jaw set like iron.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants.
+LOCATION: Nilu's Salon [L1], hydraulic chair area, bright mirror reflection.
+PHYSICS & CAMERA: 50mm tight two-shot framing, strictly Kalu in sharp optical focus; Nilu's beige shoulder soft out-of-focus. Kalu articulates with fierce determination, chin holding firm.
+LIP-SYNC (Hindi): "बाल दोबारा उग आएँगे भाई, पर अगर जेल गया तो ज़िंदगी वहीं सड़ जाएगी!"
+AUDIO: Straining canvas fabric of apron under tension, rapid sharp intake of breath. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], taking a deep resigned breath, unhooking the heavy chrome electric hair clipper from the wall mount.
+ATTIRE: Oversized beige t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], black chair backdrop, white poly barber cape folded on armrest.
+PHYSICS & CAMERA: 50mm medium shot. Nilu shakes out the crisp white barber cape with a loud snap of polyester fabric. Delivers dialogue, then snaps clipper switch into ON position.
+LIP-SYNC (Hindi): "ठीक है, बैठ कुर्सी पर... आज के बाद तू कालू नहीं रहेगा।"
+AUDIO: Loud crisp whip-snap of polyester cape fabric, mechanical click of switch, steady hum of clipper motor. No BGM.
+Episode 12: Store Room
+Clip 1 (0–8s) | ACTIVE SPEAKER: M1 | L4 (Storeroom Inside L3)
+SUBJECT: Shanti [M1], holding a traditional grass broom, sweeping the dusty concrete floor of the dim back storeroom.
+ATTIRE: Mustard-yellow cotton salwar suit, off-white crushed dupatta tied securely around waist.
+LOCATION: Storeroom [L4], dim amber tungsten light, stacks of plastic milk crates, oxidized blue steel trunk in corner.
+PHYSICS & CAMERA: 35mm wide shot, low-angle. Broom bristles push dust piles across floor until the broom head catches on the corner of the hidden jute sack. Shanti pauses, looks down, speaks softly, lips closing.
+LIP-SYNC (Hindi): "यहाँ इतना कबाड़ क्यों जमा कर रखा है इस लड़के ने?"
+AUDIO: Rhythmic coarse scraping of grass broom on concrete, rustle of cotton fabric, distant crow call. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L4 (Storeroom Inside L3)
+SUBJECT: Shanti [M1], kneeling on the concrete, pulling the rough jute burlap away to reveal the heavy black nylon duffel bag with its metal zip.
+ATTIRE: Mustard-yellow cotton suit, off-white dupatta.
+LOCATION: Storeroom [L4], beside the blue steel trunk, single bare bulb hanging above.
+PHYSICS & CAMERA: 50mm close-up tracking her trembling wrinkled hands as she pulls the heavy nylon zipper open by six inches, exposing neat stacks of currency. Her breath catches, speaks in shock, mouth closing.
+LIP-SYNC (Hindi): "हे भगवान! इतना सारा रुपया... कालू ये तूने क्या अनर्थ कर दिया!"
+AUDIO: Coarse metallic rattle of heavy nylon zipper opening, sharp gasp of elderly woman, heart-thump ambient pulse. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: M1 | L4 (Storeroom Inside L3)
+SUBJECT: Shanti [M1], collapsing back against the steel trunk, clutching a framed childhood photograph of Kalu against her chest, tears streaming.
+ATTIRE: Mustard-yellow cotton suit, off-white dupatta.
+LOCATION: Storeroom [L4], dusty floor, corner of blue trunk, dim golden bulb overhead.
+PHYSICS & CAMERA: 85mm intimate portrait shot. Real tears glisten on wrinkled cheeks. She rocks slightly back and forth, clutching the framed photo, speaks through heartbreak, mouth settling closed.
+LIP-SYNC (Hindi): "गरीबी में पाल-पोसकर बड़ा किया था, पर कभी किसी का हक़ मारना नहीं सिखाया।"
+AUDIO: Soft maternal weeping, creak of oxidized steel trunk lid under shifting weight, floorboard tick. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: M1 | L3 (House Lane Exterior)
+SUBJECT: Shanti [M1], emerging through the front doorway, clutching the heavy black duffel bag against her chest with both arms, locking the teal door.
+ATTIRE: Mustard-yellow cotton suit, off-white dupatta wrapped securely over the bag to disguise its shape.
+LOCATION: House Lane [L3], exterior brick wall, weathered teal-blue wooden door, iron padlock.
+PHYSICS & CAMERA: 35mm medium tracking shot. Shanti clicks an iron padlock onto the door latch with a firm snap, turns her body toward the street axis, speaks with resolute moral clarity, mouth firm.
+LIP-SYNC (Hindi): "ये पाप का पैसा मेरे घर में एक पल भी नहीं रहेगा।"
+AUDIO: Solid metallic click of padlock snapping shut, rustle of heavy cotton fabric, firm deliberate footstep on cobblestone. No BGM.
+Episode 13: लाल बत्ती
+Clip 1 (0–8s) | ACTIVE SPEAKER: K3 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K3] (active shave transition), scalp partially shaved down to pale skin, dark hair clippings resting on cape, trimmed black beard.
+ATTIRE: White poly barber cape clipped tightly around neck, covering black collared shirt completely.
+LOCATION: Nilu's Salon [L1], black hydraulic chair, mirror reflections showing shaved scalp strip, laminate counter left.
+PHYSICS & CAMERA: 50mm medium close-up, high detail. Camera focuses on the sharp contrast between dark wavy hair and freshly shaved scalp. Kalu winces slightly as trimmer passes, delivers line, mouth closing cleanly.
+LIP-SYNC (Hindi): "जल्दी चला हाथ नीलू, मुझे यहाँ बैठे-बैठे दम घुट रहा है।"
+AUDIO: Continuous buzzing drone of electric hair clipper teeth, soft snip of loose hair falling onto cape fabric. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], standing behind the chair, guiding the electric clipper along Kalu's scalp, eyes darting nervously toward the counter.
+ATTIRE: Oversized beige t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], workstation counter surface beside chair, dark smartphone sitting face-down on wood.
+PHYSICS & CAMERA: 50mm over-the-shoulder shot (K3's shaved nape in soft focus). Nilu slows the clipper movement deliberately, stalling for time. Speaks with forced composure, jaw relaxing to neutral.
+LIP-SYNC (Hindi): "सफ़ाई से काम करने दे भाई, ज़रा सी चूक हुई तो सारा भंडा फूट जाएगा।"
+AUDIO: Steady hum of hair clipper motor, scrape of plastic guard against scalp skin. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K3 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K3], eyes narrowing in the mirror reflection, catching sight of the workstation counter surface.
+ATTIRE: White poly barber cape with scattered hair clippings, black collared shirt visible at throat band.
+LOCATION: Nilu's Salon [L1], vanity mirror angle reflecting the phone resting face-down with its tiny red LED indicator dot pulsing.
+PHYSICS & CAMERA: 85mm macro focus shifting from Kalu's sharp reflective gaze to the tiny blinking red LED dot on the dark phone rim. Kalu's head turns slightly, eyebrow twitching, articulates line, mouth locks.
+LIP-SYNC (Hindi): "नीलू... तेरे फ़ोन की ये लाल बत्ती किसलिए जल रही है?"
+AUDIO: Subtle electrical whine of LED circuit, clipper motor slowing down slightly as hand pauses. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], body tensing instantly, smoothly sliding his left palm over the phone casing to shield the red dot while keeping clipper running.
+ATTIRE: Beige oversized t-shirt, black canvas apron.
+LOCATION: Nilu's Salon [L1], workstation counter, dark phone casing hidden beneath palm, no screen visible.
+PHYSICS & CAMERA: 50mm close-up on Nilu's face as he maintains an impassive, steady expression without panic. Delivers serious quick cover excuse smoothly, jaw setting into place.
+LIP-SYNC (Hindi): "नया सॉफ़्टवेयर अपडेट हो रहा है, तू सामने देख और सिर सीधा रख।"
+AUDIO: Clipper resumes full-speed buzz against hair, subtle slide of palm over laminate wood, calm breath. No BGM.
+Episode 14: अजनबी
+Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K2] (full disguise completed), impeccably fitted silver-grey lace wig, silver-streaked dyed beard, 60-year-old elder appearance.
+ATTIRE: Black hoodie over black collared shirt, silver chain resting outside collar, dark charcoal cargo pants.
+LOCATION: Nilu's Salon [L1], standing upright before the LED vanity mirror, admiring the transformed reflection.
+PHYSICS & CAMERA: 50mm medium profile turning toward mirror. Kalu gently strokes his silver beard with fingertips, eyes reflecting deep astonishment. Delivers line, mouth closing naturally.
+LIP-SYNC (Hindi): "कमाल कर दिया तूने नीलू... आईने में मुझे कोई और ही नज़र आ रहा है।"
+AUDIO: Soft rustle of fingers stroking beard whiskers, gentle hum of neon mirror lights. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], untying the rear straps of his black canvas apron with deliberate, tired motions, leaning against the counter edge.
+ATTIRE: Oversized beige t-shirt, black canvas apron being removed.
+LOCATION: Nilu's Salon [L1], workstation counter, dark phone resting face-down beside folded cape.
+PHYSICS & CAMERA: 50mm medium shot. Nilu folds the apron over a chair back, looking at Kalu with an unreadable, solemn expression. Speaks with quiet finality, mouth setting firm.
+LIP-SYNC (Hindi): "चलने का अंदाज़ भी बदल लेना, वरना ये रूप तुझे ज़्यादा देर नहीं बचाएगा।"
+AUDIO: Soft snap of apron ties, rustle of canvas, slow tick of the wall clock. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L1 (Nilu's Salon)
+SUBJECT: Kalu [K2], pulling the black hood loosely over the silver wig, stepping toward the metal exit shutter.
+ATTIRE: Black hoodie over black collared shirt, silver wig visible at front hairline, silver-streaked beard, dark cargo pants.
+LOCATION: Nilu's Salon [L1], doorway threshold, corrugated metal shutter slightly elevated at the bottom.
+PHYSICS & CAMERA: 35mm wide shot looking toward shutter. Kalu ducks his head under the partially raised shutter, glances back one last time, delivers line, then stoops and exits out of frame.
+LIP-SYNC (Hindi): "तेरा ये अहसान मैं कभी नहीं भूलूँगा, ध्यान रखना अपना।"
+AUDIO: Metallic creak of shutter edge resting on stoppers, rubber shoe scuffing concrete, street wind gust. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], standing alone in the empty salon, walking to the counter and picking up the dark smartphone with both hands.
+ATTIRE: Oversized beige t-shirt without apron.
+LOCATION: Nilu's Salon [L1], workstation counter, quiet salon interior with fallen hair clippings swept into a neat pile.
+PHYSICS & CAMERA: 50mm close-up on Nilu's face as his thumb taps the side button of the dark device once. No screen UI or readable text shown to camera. He whispers with heavy resolve, mouth closing.
+LIP-SYNC (Hindi): "माफ़ करना दोस्त, पर बेक़सूर रमेश काका को मैं जेल नहीं जाने दे सकता।"
+AUDIO: Subtle mechanical click of phone side button, solitary heavy sigh, sweep of wind under shutter base. No BGM.
+Episode 15: दोस्ती या फ़र्ज़
+Clip 1 (0–8s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], sitting on the hydraulic styling chair, elbows on knees, holding the dark phone between clasped fingers, staring at floor.
+ATTIRE: Oversized beige t-shirt, dark work trousers.
+LOCATION: Nilu's Salon [L1], swept tile floor, dim overhead tube light buzzing.
+PHYSICS & CAMERA: 50mm medium close-up, low-angle. Nilu's brow furrows with deep internal torment. Lips articulate line with slow emotional weight, sealing shut.
+LIP-SYNC (Hindi): "एक तरफ़ बचपन का यार है, और दूसरी तरफ़ एक ईमानदार बुज़ुर्ग की ज़िंदगी।"
+AUDIO: Electrical buzz of failing fluorescent tube, slow measured breathing, distant dog bark. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: G1 | L5 (Tea Stall)
+SUBJECT: Ramesh [G1], sitting alone on the edge of the tea bench, counting out small brass coins from an open palm to pay the vendor.
+ATTIRE: Faded plain khaki uniform shirt without badges, peaked cap resting on the wooden bench beside him.
+LOCATION: Tea Stall [L5], roadside bench, kettle steam billowing softly in the background.
+PHYSICS & CAMERA: 50mm medium shot. Guard counts coins with trembling fingers, looking down at his palm. Speaks with shattered dignity, lips settling into a sad downward curve.
+LIP-SYNC (Hindi): "पेंशन भी रोक दी साहब ने... अब इस बुढ़ापे में कोर्ट-कचहरी के चक्कर कैसे काटूँगा?"
+AUDIO: Tiny metallic clinks of coins sliding on skin, bubbling water in kettle, rumble of passing truck. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: N1 | L1 (Nilu's Salon)
+SUBJECT: Nilu [N1], standing up abruptly from the barber chair, posture stiffening with decisive clarity.
+ATTIRE: Oversized beige t-shirt, dark work trousers.
+LOCATION: Nilu's Salon [L1], salon center, mirror reflecting his resolute profile.
+PHYSICS & CAMERA: 35mm medium shot. Camera tracks upward as Nilu rises. He turns toward the mirror, gazes directly into his own reflection, speaks firmly, mouth closing like a vault.
+LIP-SYNC (Hindi): "दोस्ती अपनी जगह है, पर किसी बेक़सूर का घर उजड़ते नहीं देख सकता।"
+AUDIO: Sudden squeak of hydraulic chair piston releasing, resolute intake of air, cloth rustle. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: N1 | L1 to L6 (Transit)
+SUBJECT: Nilu [N1], slipping the dark phone deep into his front trouser pocket, stepping out through the salon doorway into the sun.
+ATTIRE: Oversized beige t-shirt, dark trousers.
+LOCATION: Salon Exterior Threshold [L1], dusty concrete step, bright daylight outside.
+PHYSICS & CAMERA: 35mm tracking shot moving alongside Nilu from left to right as he walks with rapid, purposeful strides down the street axis. Delivers line on the move, lips set.
+LIP-SYNC (Hindi): "मुझे जो करना है, अब वही करूँगा... चाहे अंजाम कुछ भी हो।"
+AUDIO: Footsteps striking gravel on concrete, sudden rush of city traffic ambience, sharp horn. No BGM.
+Episode 16: घर की ओर
+Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L5 (Tea Stall Approach)
+SUBJECT: Kalu [K2] (silver wig and beard disguise), walking with a slightly stooped, measured gait, hands tucked inside hoodie pockets.
+ATTIRE: Black hoodie over black collared shirt, silver chain, dark cargo pants, silver hair showing beneath hood.
+LOCATION: Tea Stall Road [L5], roadside dirt verge, pedestrian traffic walking in opposite direction.
+PHYSICS & CAMERA: 50mm medium tracking shot moving backward ahead of Kalu. Kalu observes the passing crowd without flinching, speaks with quiet inner confidence, mouth closing.
+LIP-SYNC (Hindi): "कोई नहीं पहचान रहा... नीलू ने वाकई नया जन्म दे दिया मुझे।"
+AUDIO: Passing bicycle bell, crunch of loose dirt under shoes, ambient murmur of street bazaar. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: N1 | L6 (Police Station Road)
+SUBJECT: Nilu [N1], hurrying along the station approach road, dark phone clasped firmly in his right palm, eyes locked on the precinct gate.
+ATTIRE: Oversized beige t-shirt, dark trousers.
+LOCATION: Station Road [L6], yellow perimeter wall of police post visible ahead, police patrol jeep parked at gate.
+PHYSICS & CAMERA: 50mm front tracking shot running backward ahead of Nilu. Nilu strides with increasing urgency, delivers line under rapid breath, mouth snapping shut.
+LIP-SYNC (Hindi): "बस पाँच मिनट... और इस सारे खेल का सच पुलिस के सामने होगा।"
+AUDIO: Rapid heavy shoe strides on paved road, distant police wireless squawk, gust of wind through trees. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L3 (Approach to House Lane)
+SUBJECT: Kalu [K2], pausing beside a shop glass pane, checking his silver hair and beard reflection in the dark tinted glass.
+ATTIRE: Black hoodie over black collared shirt, silver chain, silver beard, dark cargo pants.
+LOCATION: House Lane Mouth [L3], corner of narrow alley leading to his mother's home.
+PHYSICS & CAMERA: 50mm medium close-up, profile framed with shop window reflection. Kalu adjusts his hood slightly, a subtle tender smile touching his lips. Delivers line, mouth closing softly.
+LIP-SYNC (Hindi): "माँ को दूर से एक नज़र देख लूँ, फिर शहर छोड़ दूँगा हमेशा के लिए।"
+AUDIO: Gentle street ambience, clanging of an iron gate down the alley, distant whistle. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K2 | L3 (House Lane Corner)
+SUBJECT: Kalu [K2], peeking around the brick corner of the lane, his eyes widening in sudden shock as he spots movement ahead.
+ATTIRE: Black hoodie, silver-streaked beard, dark cargo pants.
+LOCATION: House Lane [L3], narrow brick alleyway, neem tree visible 30 meters ahead outside his house.
+PHYSICS & CAMERA: 85mm telephoto shot over Kalu's shoulder focusing sharply on the lane ahead where a police constable stands on watch. Kalu jerks back flat against the wall, speaks in a strained gasp, mouth locking.
+LIP-SYNC (Hindi): "पुलिस? मेरे घर के बाहर पहरा... माँ अंदर ठीक तो है?"
+AUDIO: Sudden sharp intake of breath, rustle of brick dust against hoodie shoulder, heavy lathi thud in distance. No BGM.
+Episode 17: पहरा
+Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L3 (House Lane Neem Tree)
+SUBJECT: Kalu [K2], concealed behind the thick trunk of the neem tree, peering cautiously through the foliage, silver beard fluttering in breeze.
+ATTIRE: Black hoodie over black collared shirt, silver hair and beard, dark cargo pants.
+LOCATION: House Lane [L3], behind rough neem tree bark, teal-blue door visible in background.
+PHYSICS & CAMERA: 50mm medium close-up. Camera looks past rough bark texture into Kalu's tense eyes. Kalu speaks in a low, controlled whisper, mouth resting into neutral stillness.
+LIP-SYNC (Hindi): "दरवाज़े पर ताला लटका है... माँ घर पर नहीं है, कहाँ गई होगी?"
+AUDIO: Rustle of neem leaves in breeze, distant dog barking, faint bicycle chain whirring. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: P2 | L3 (House Lane Guard Post)
+SUBJECT: Constable [P2], 32-year-old lean officer, holding a smooth wooden lathi at his side, leaning against the alley wall.
+ATTIRE: Khaki constable uniform, peaked cap, plain brown leather duty belt, lathi resting vertically, no badges.
+LOCATION: House Lane [L3], brick alleyway outside the locked teal door.
+PHYSICS & CAMERA: 50mm medium shot. Constable turns his head sharply toward the neem tree upon hearing a twig snap. Shouts roughly down the alley, lips closing into a stern pout.
+LIP-SYNC (Hindi): "ए बुज़ुर्ग! वहाँ पेड़ के पीछे क्या कर रहे हो? सीधे रास्ते जाओ!"
+AUDIO: Heavy clack of wooden lathi tapped on stone, sharp authoritative yell echoing off brick walls. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L3 (House Lane Pathway)
+SUBJECT: Kalu [K2], stepping out from behind the tree, stooping his shoulders and hunching his spine into an elderly crouch, coughing raspy coughs.
+ATTIRE: Black hoodie over black collared shirt, silver wig and beard prominent, dark cargo pants.
+LOCATION: House Lane [L3], cobblestone path, passing three meters from the constable.
+PHYSICS & CAMERA: 50mm medium tracking shot moving with Kalu as he walks with an authentic aged shuffle. He coughs into his sleeve, delivers line in a disguised quavering voice, mouth settling closed.
+LIP-SYNC (Hindi): "दवा लेने जा रहा हूँ बाबूजी... खाँसी ने दम निकाल रखा है।"
+AUDIO: Raspy, wheezing dry cough, shuffling scrape of rubber soles on uneven stone, gentle wind. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: P2 | L3 (House Lane Pathway)
+SUBJECT: Constable [P2], standing upright, wooden lathi gripped firmly in right hand, eyes squinting suspiciously at Kalu's receding back.
+ATTIRE: Khaki uniform, peaked cap, wooden lathi resting at side, no badges.
+LOCATION: House Lane [L3], center of alley, locked teal door in background.
+PHYSICS & CAMERA: 50mm portrait shot, shallow depth of field. Constable takes one slow, deliberate step forward, cocking head sideways, speaking with rising doubt, lips sealing tight.
+LIP-SYNC (Hindi): "आवाज़ में कुछ अजीब लगा... रुको ज़रा, मुँह दिखाओ इधर!"
+AUDIO: Firm boot step on cobblestones, leather belt squeak, tense silence settling in the alley. No BGM.
+Episode 18: थाना
+Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L6 (Police Station Exterior Alley)
+SUBJECT: Kalu [K2] (silver wig disguise), ducked low beneath the sill outside the exterior side window of the station, listening through the opening.
+ATTIRE: Black hoodie over black collared shirt, silver chain, silver wig and beard, dark cargo pants.
+LOCATION: Exterior Alley [L6], weathered ochre wall, barred side window seen from outside; interior desk scene is a soft warm focus beyond the window opening.
+PHYSICS & CAMERA: 50mm medium close-up on Kalu pressed against wall. Kalu peeks one eye above the sill, delivers line in a trembling whisper, mouth closing. Remains strictly OUTSIDE the room.
+LIP-SYNC (Hindi): "माँ यहाँ क्या कर रही है... और उसके हाथ में वो बैग?"
+AUDIO: Distant telephone ringing inside precinct, scrape of brick grit against hoodie shoulder, heavy breathing. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L6 (Police Station Interior Desk)
+SUBJECT: Shanti [M1], standing with trembling dignity in front of the Inspector's wooden desk, placing the heavy black duffel bag squarely onto the blotter.
+ATTIRE: Mustard-yellow cotton salwar suit, off-white crushed dupatta over shoulders.
+LOCATION: Police Station Desk [L6], stacks of bound case files, desk lamp illumination, barred side window visible in deep background.
+PHYSICS & CAMERA: 50mm medium shot. Shanti heaves the bulky black bag onto the desk surface with a heavy, solid thud. Her voice trembles with tearful moral strength, mouth closing softly.
+LIP-SYNC (Hindi): "ये अस्सी लाख रुपये हैं साहब... मेरे बेटे की ज़िंदगी बख़्श दीजिए।"
+AUDIO: Heavy, dull thud of 80 lakh cash bag landing on wooden desk, creak of desk legs, maternal sob. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior Desk)
+SUBJECT: Inspector [P1], standing up from his chair, unzipping the top corner of the bag, looking down at the packed bundles with steady, measured composure.
+ATTIRE: Crisp khaki uniform shirt, shoulder tabs, brass buckle, no badges.
+LOCATION: Police Station Desk [L6], behind desk, fluorescent ceiling lighting reflecting off varnished wood.
+PHYSICS & CAMERA: 50mm medium shot, low angle. Inspector rests fingers on a bundle without lifting it, raises his gaze calmly to Shanti. Delivers line with deliberate gravity, lips settling into an unyielding line.
+LIP-SYNC (Hindi): "पैसे लौटाने से जुर्म नहीं मिटता माँ जी, कालू को हाज़िर होना ही पड़ेगा।"
+AUDIO: Smooth zip of canvas duffel bag opening, crisp rustle of currency paper bands, ceiling fan drone. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K2 | L6 (Police Station Exterior Alley)
+SUBJECT: Kalu [K2], sliding down the exterior ochre wall until seated in the dirt lane, head buried in his hands, silver wig trembling.
+ATTIRE: Black hoodie over black collared shirt, silver hair and beard, dark cargo pants.
+LOCATION: Exterior Alley [L6], rough ground beside station window, peeling yellow paint on wall behind.
+PHYSICS & CAMERA: 50mm close-up on Kalu's grief-stricken disguised face. Kalu lowers his hands, tears cutting clean paths through dust on his cheeks. Delivers line with agonizing heartbreak, lips sealing.
+LIP-SYNC (Hindi): "मेरी माँ ने मुझे बचाने के लिए अपनी इज़्ज़त दांव पर लगा दी!"
+AUDIO: Muffled voices through window glass, choked sob caught in throat, dry leaves scraping on ground. No BGM.
+Episode 19: कच्चा चिट्ठा
+Clip 1 (0–8s) | ACTIVE SPEAKER: N1 | L6 (Police Station Interior Desk)
+SUBJECT: Nilu [N1], standing before the Inspector's desk, placing his dark smartphone face-down on the wooden surface beside the money bag.
+ATTIRE: Oversized beige crewneck t-shirt, dark trousers.
+LOCATION: Police Station Desk [L6], ochre walls, paper files, black duffel bag resting on desk, side window in deep background.
+PHYSICS & CAMERA: 50mm medium shot. Nilu's thumb taps the phone's side button once, leaving the device face-down on the wood. He speaks with calm solemnity, chin steady, mouth closing completely.
+LIP-SYNC (Hindi): "इस फ़ोन में कालू का पूरा इक़बाल-ए-जुर्म रिकॉर्ड है इंस्पेक्टर साहब।"
+AUDIO: Distinct metallic tap of phone casing placed on oak desk, ambient precinct murmur, slow ticking wall clock. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: M1 | L6 (Police Station Interior Desk)
+SUBJECT: Shanti [M1], turning her face toward Nilu, eyes wide with the piercing sting of betrayal and maternal agony.
+ATTIRE: Mustard-yellow cotton suit, off-white crushed dupatta.
+LOCATION: Police Station Desk [L6], standing beside desk, phone and cash bag between them.
+PHYSICS & CAMERA: 50mm medium close-up focusing sharply on Shanti. Shanti's mouth quivers in grief, speaks line with heartbreak, then presses her wrinkled lips tightly together.
+LIP-SYNC (Hindi): "नीलू... तू तो उसका भाई जैसा दोस्त था, तूने ही उसकी पीठ में छुरा घोंप दिया?"
+AUDIO: Soft creak of leather shoes on concrete, muffled audio playback hiss from desk phone, heartbroken sigh. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: P1 | L6 (Police Station Interior Desk)
+SUBJECT: Inspector [P1], standing up abruptly, drawing his plain leather belt tight, pointing his arm urgently toward the open window corridor.
+ATTIRE: Pressed khaki uniform, plain service belt, no badges.
+LOCATION: Police Station [L6], behind desk, wooden window frame visible in background.
+PHYSICS & CAMERA: 50mm medium shot. Inspector leans forward with commanding intensity, voice booming with operational authority. Lips snap shut into rigid discipline.
+LIP-SYNC (Hindi): "सब वायरलेस पर अलर्ट भेजो! वो अभी भी इसी इलाके में है, नाकेबंदी करो!"
+AUDIO: Sharp squeak of wooden chair legs scraping backwards on floor, crackle of police radio speaker, firm hand slap on holster. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K2 | L6 (Police Station Exterior Alley)
+SUBJECT: Kalu [K2] (silver wig and beard), taking three rapid backward steps away from the exterior window, eyes wild with shock and betrayal.
+ATTIRE: Black hoodie over black collared shirt, silver wig, silver-streaked beard, dark cargo pants.
+LOCATION: Exterior Alley [L6], gravel path, corner leading out toward main road right.
+PHYSICS & CAMERA: 35mm dynamic tracking shot following Kalu as he retreats screen-right. Kalu delivers line with bitter revelation, turns on heel, and sprints out of frame right.
+LIP-SYNC (Hindi): "नीलू ने सारा कच्चा चिट्ठा खोल दिया... अब कोई रास्ता नहीं बचा!"
+AUDIO: Sudden crunch of gravel under running boots, distant shrill police whistle blowing inside precinct, wind rush. No BGM.
+Episode 20: आख़िरी बस
+Clip 1 (0–8s) | ACTIVE SPEAKER: K2 | L7 (Bus Stand Ticket Counter)
+SUBJECT: Kalu [K2] (silver wig disguise), standing at the concrete booking counter, sliding a small denomination banknote under the iron grill.
+ATTIRE: Black hoodie over black collared shirt, silver wig, silver-streaked beard, dark cargo pants.
+LOCATION: Bus Stand [L7], concrete booking wicket, departure board with plain painted numerals, idling diesel buses in bays.
+PHYSICS & CAMERA: 50mm medium shot framed from behind ticket grill. Kalu leans into the counter opening, speaks with breathless urgency, mouth closing sharply upon ticket retrieval.
+LIP-SYNC (Hindi): "जो भी बस सबसे पहले शहर से बाहर जा रही हो, उसका एक टिकट दो!"
+AUDIO: Harsh diesel engine idling roar, paper ticket ripped off perforated roll, coin slid across metal counter. No BGM.
+Clip 2 (8–16s) | ACTIVE SPEAKER: P2 | L7 (Bus Stand Bay Platform)
+SUBJECT: Constable [P2], jogging in parallel along the platform bays, wooden lathi held firmly at his side, scanning the boarding crowds.
+ATTIRE: Khaki constable uniform, peaked cap, plain leather duty belt, turned wood lathi at side, no badges.
+LOCATION: Bus Stand Platform [L7], crowded boarding area, luggage carts and buses lined up left-to-right.
+PHYSICS & CAMERA: 50mm tracking shot running at matched speed alongside the constable. Constable blows a short metal whistle, points lathi forward along platform, speaks loudly, mouth snapping shut.
+LIP-SYNC (Hindi): "वो रहा सामने! काले हुडी वाला... रोको उस बस को!"
+AUDIO: Piercing blast of metal police whistle, running boot scuffs on concrete platform, roaring bus accelerator rev. No BGM.
+Clip 3 (16–24s) | ACTIVE SPEAKER: K2 | L7 (Bus Stand Moving Bus)
+SUBJECT: Kalu [K2], standing on the moving rear footboard of a blue intercity bus, holding the steel grab-rail as the vehicle accelerates right.
+ATTIRE: Black hoodie over black collared shirt, silver wig fluttering violently in wind stream, silver-streaked beard, dark cargo pants.
+LOCATION: Bus Footboard [L7], bus exterior platform receding from left to right along fixed travel axis.
+PHYSICS & CAMERA: 50mm medium tracking shot moving alongside the bus. Wind buffets Kalu's clothes and hair. Kalu presses his palm against the moving window glass, delivers line, mouth closing with bitter longing.
+LIP-SYNC (Hindi): "अलविदा माँ... तेरी ये दुआ भी मुझे नहीं बचा पाई।"
+AUDIO: Deafening rush of wind turbulence, roaring high-RPM diesel engine, hydraulic hiss of bus suspension. No BGM.
+Clip 4 (24–32s) | ACTIVE SPEAKER: K2 to K3 | L7 (Bus Stand Moving Bus)
+SUBJECT: Kalu [K2 transitioning to K3 visual state], standing on the rear footboard as an aerodynamic gust cleanly catches and blows the silver wig off into the wind stream, exposing his freshly shaved, stubbled scalp while his silver-dyed beard remains intact.
+ATTIRE: Black hoodie over black collared shirt, silver chain, bare shaved scalp, silver-dyed beard, dark cargo pants.
+LOCATION: Bus Footboard [L7], open highway visible receding behind the bus, distant twilight horizon.
+PHYSICS & CAMERA: 85mm slow-motion portrait shot (24fps base). The silver wig detaches naturally and tumbles away out of frame left. Kalu does not reach for it; his expression softens into serene, exhausted acceptance. Lips deliver final dialogue smoothly, settling into a calm closed resting state. Steady cut to black on 32.0s.
+LIP-SYNC (Hindi): "मुखौटा उतर गया... अब जो भी सज़ा मिले, मुझे मंज़ूर है।"
+AUDIO: Whoosh of high-speed air current tearing wig away, deep steadying exhale, fading diesel roar into complete silence. Cut to pure black. No BGM.
+4. Final Edit & QC Checklist
+Hook & Turn Structure: Verified across all 20 episodes. Every clip delivers narrative escalation, ending on an emotional or plot cliffhanger.
+Hair & Disguise Continuity:
+Episodes 01–11: Natural wavy dark hair ([K1]).
+Episode 13: Active shaving pass under white cape with falling clippings ([K3]).
+Episodes 14–20: Fitted silver wig with silver-streaked beard ([K2]).
+Episode 20 Clip 4: Clean wind-lift revealing shaved scalp with silver-streaked beard ([K2 → K3]).
+₹80 Lakh Financial Marker: Consistent amount referenced across dialogue in Episodes 06, 07, 10, and 18.
+Phone Recording Physics: The smartphone remains face-down on the salon counter beside the mirror in [L1], displaying only a single pinhole red LED recording indicator dot. No readable UI screens, text, or battery percentages appear in any scene.
+Shanti's Bag Odyssey: The cash duffel bag follows a strict physical continuum: Bank Transit Van [L2] → Storeroom [L4] → House Lane [L3] → Police Station Desk [L6].
+Exterior Station Isolation: In Episodes 18 and 19, Kalu remains strictly OUTSIDE the police station walls in the gravel alleyway, observing through the window aperture without crossing the threshold.
+Single Active Speaker Lock: Every clip features strictly ONE sharp, in-focus speaking male face with all secondary male figures kept off-screen or rendered as soft, out-of-focus silhouettes.
+Audio Cleanliness: Pure diegetic environmental foley and locked Hindi lip-sync. No generated background music, watermarks, or overlay text.
+Code | Character | Visual Profile | Locked Attire & Props
+K1 | Kalu (Original) | 26-year-old North Indian male, lean angular build, wavy dark-brown hair, sharp restless eyes. | 
+K2 | Kalu (Disguised) | Identical facial geometry to K1; fitted silver-grey wig, silver-dyed beard. | 
+K3 | Kalu (Shaving) | Identical facial geometry to K1; scalp mid-shave, falling hair tufts, trimmed black beard. | 
+N1 | Nilu (Barber) | 28-year-old Indian male, stocky build, round jovial face, thick chevron moustache, skin fade. | 
+M1 | Shanti (Mother) | 58-year-old North Indian woman, tired expressive eyes, weathered face, silver hair in neat bun. | 
+G1 | Ramesh (Guard) | 52-year-old Indian male, broad barrel-chested build, grey-peppered moustache, furrowed brow. | 
+P1 | Inspector | 44-year-old Indian male, authoritative stance, lean squared jawline, clean groomed moustache. | 
+P2 | Constable | 32-year-old Indian male, wiry frame, observant suspicious eyes, thin pencil moustache. | 
+D1 | Van Driver | 36-year-old Indian male, heavy-set shoulders, square nose, tired dark-circled eyes. | 
+Code | Location | Spatial Markers & Axis Locks | Lighting & Ambience
+L1 | Nilu's Salon | Black hydraulic chair, LED backlit vanity mirror, laminate counter left, metal rolling shutter right. | Harsh neon-white mirror light, hum of tube lights, clippers buzz.
+L2 | Bank Street | White armored transit van parked parallel to curb, cracked concrete pavement, disabled CCTV pole. | Blinding direct midday sun, diesel exhaust haze, distant horns.
+L3 | House Lane | Narrow residential brick alleyway, weathered teal-blue wooden door with iron slide latch, leafy neem tree. | Soft morning dappled shade, sun streaks across crumbling masonry.
+L4 | Storeroom (L3) | Windowless crawlspace inside L3, oxidized blue steel trunk, stacked plastic milk crates, single bare bulb. | Dim warm amber 40W tungsten bulb, suspended air dust particles.
+L5 | Tea Stall | Rough teakwood bench, boiling brass kettle on charcoal stove, tea glass rack, street corner. | Overcast neutral daylight, tea kettle hiss, clinking glass cups.
+L6 | Police Station | Ochre-yellow distemper walls, heavy desk with pending files, barred window looking to side lane. | Flat fluorescent tube lighting, ceiling fan shadow, typewriter clatter.
+L7 | Bus Stand | Concrete booking counter with iron grill, diesel bus bay platform, gravel exit road leading right. | Low-angle golden-hour sunset flare, heavy diesel smoke, idling engine hum.
