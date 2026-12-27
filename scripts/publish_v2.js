@@ -26,7 +26,7 @@ function saveQueue(queue) {
 }
 
 async function graphPost(endpoint, payload) {
-  const url = `https://graph.facebook.com/v21.0/${endpoint}`;
+  const url = `https://graph.facebook.com/v27.0/${endpoint}`;
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -41,7 +41,7 @@ async function graphPost(endpoint, payload) {
 
 async function waitForContainerReady(creationId) {
   for (let i = 0; i < 24; i += 1) {
-    const url = `https://graph.facebook.com/v21.0/${creationId}?fields=status_code,status&access_token=${encodeURIComponent(TOKEN)}`;
+    const url = `https://graph.facebook.com/v27.0/${creationId}?fields=status_code,status&access_token=${encodeURIComponent(TOKEN)}`;
     const res = await fetch(url);
     const data = await res.json();
     if (data.status_code === 'FINISHED') return;
