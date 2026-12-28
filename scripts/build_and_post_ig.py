@@ -136,7 +136,7 @@ pub = requests.post(
 )
 pub.raise_for_status()
 
-history["used_hooks"].append(data["hook"])
+history.setdefault('used_hooks', []).append(data["hook"])
 with open(HISTORY_PATH, "w", encoding="utf-8") as f:
     json.dump(history, f, ensure_ascii=False, indent=2)
 
