@@ -83,8 +83,21 @@ def publish_to_instagram(video_path: Path, caption: str) -> dict:
         print("PUBLISH_TO_IG is not 'true' — skipping Instagram upload for safety.")
         return {"hook": caption[:60], "skipped": True}
 
-    # यहाँ अपना existing Graph API v21.0 media / media_publish call रखें
-    raise RuntimeError("Attach Graph API media/media_publish call or set PUBLISH_TO_IG=false")
+    env = os.environ.copy()
+    env["REEL_VIDEO_PATH"] = str(video_path)
+    env["REEL_CAPTION"] = caption
+
+    res = subprocess.run(
+        ["node", "scripts/publish.js"],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    out = (res.stdout or "").strip()
+    if out:
+        print(out)
+    return {"hook": caption[:60], "published": True, "stdout": out[-300:]}
 
 
 def main() -> None:
