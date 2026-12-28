@@ -99,7 +99,6 @@ def publish_to_instagram(video_path: Path, caption: str) -> dict:
         print(out)
     return {"hook": caption[:60], "published": True, "stdout": out[-300:]}
 
-
 def main() -> None:
     history = load_history()
     item = pick_next_item()
