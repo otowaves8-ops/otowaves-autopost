@@ -64,7 +64,7 @@ def render_clean_video(item: dict) -> Path:
         "scripts/render_reel.py",
         "--out",
         str(OUT_VIDEO),
-        "--hook",
+        "--title",
         str(item.get("hook", "")),
         "--duration",
         "12",
