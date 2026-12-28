@@ -5,7 +5,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Bold.ttf",
@@ -19,13 +18,13 @@ def find_font() -> str | None:
     env_font = os.environ.get("REEL_FONT_PATH", "").strip()
     if env_font and Path(env_font).exists():
         return env_font
-    for f in FONT_CANDIDATES:
-        if Path(f).exists():
-            return f
+    for path in FONT_CANDIDATES:
+        if Path(path).exists():
+            return path
     return None
 
 
-def escape_drawtext(text: str) -> str:
+def esc(text: str) -> str:
     return (
         text.replace("\\", "\\\\")
         .replace(":", "\\:")
@@ -36,152 +35,174 @@ def escape_drawtext(text: str) -> str:
     )
 
 
-def build_silent_audio(out_wav: Path, duration: float) -> None:
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-f",
-        "lavfi",
-        "-i",
-        "anullsrc=r=44100:cl=stereo",
-        "-t",
-        f"{duration:.2f}",
-        "-c:a",
-        "pcm_s16le",
-        str(out_wav),
-    ]
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-
-def probe_duration(media_path: Path) -> float:
-    cmd = [
-        "ffprobe",
-        "-v",
-        "error",
-        "-show_entries",
-        "format=duration",
-        "-of",
-        "default=noprint_wrappers=1:nokey=1",
-        str(media_path),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+def probe_duration(path: Path, fallback: float = 12.0) -> float:
+    res = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+    )
     try:
         val = float((res.stdout or "").strip())
-        return val if val > 0 else 12.0
+        return val if val > 0 else fallback
     except ValueError:
-        return 12.0
+        return fallback
 
 
 def render_reel(
     out_mp4: Path,
-    audio_path: Path | None = None,
-    bg_image: Path | None = None,
-    hook_text: str = "",
-    duration: float = 12.0,
-    enable_text: bool = False,
+    title: str,
+    words: str,
+    images: list[Path],
+    audio_path: Path | None,
+    duration: float,
+    enable_text: bool,
 ) -> None:
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    tmp_audio = out_mp4.parent / "_reel_audio.wav"
-
-    if audio_path and audio_path.exists():
-        dur = probe_duration(audio_path)
-        audio_input = str(audio_path)
-    else:
-        dur = duration
-        build_silent_audio(tmp_audio, dur)
-        audio_input = str(tmp_audio)
-
-    # Full-bleed 9:16 canvas (no letterbox/pillarbox bars)
-    if bg_image and bg_image.exists():
-        vf_parts = [
-            "scale=1080:1920:force_original_aspect_ratio=increase",
-            "crop=1080:1920",
-            "setsar=1",
-            "format=yuv420p",
-        ]
-        video_inputs = ["-loop", "1", "-i", str(bg_image)]
-    else:
-        vf_parts = [
-            "color=c=#111318:s=1080x1920:r=30",
-            "format=yuv420p",
-        ]
-        video_inputs = []
-
-    # Text overlay OFF by default to prevent tofu/boxes; only enable when a verified font exists
-    font_path = find_font()
-    if enable_text and hook_text.strip() and font_path:
-        safe_txt = escape_drawtext(hook_text[:90])
-        vf_parts.insert(
-            -1,
-            f"drawtext=fontfile='{font_path}':text='{safe_txt}':"
-            "fontcolor=white:fontsize=54:x=(w-text_w)/2:y=h*0.78:"
-            "box=0:shadowcolor=black@0.85:shadowx=2:shadowy=2",
-        )
-
-    vf_expr = ",".join(vf_parts)
+    font = find_font()
+    valid_imgs = [p for p in images if p.exists()]
 
     cmd = ["ffmpeg", "-y"]
-    if video_inputs:
-        cmd.extend(video_inputs)
+    inputs_count = 0
+
+    if valid_imgs:
+        seg = max(2.0, duration / len(valid_imgs))
+        for img in valid_imgs:
+            cmd.extend(["-loop", "1", "-t", f"{seg:.2f}", "-i", str(img)])
+            inputs_count += 1
     else:
-        cmd.extend(["-f", "lavfi", "-i", f"color=c=#111318:s=1080x1920:r=30:d={dur:.2f}"])
+        cmd.extend(["-f", "lavfi", "-t", f"{duration:.2f}", "-i", "color=c=#0e1015:s=1080x1920:r=30"])
+        inputs_count += 1
 
-    cmd.extend(["-i", audio_input])
+    # Animated gold wave overlay stream (no rectangle box)
+    wave_idx = inputs_count
+    cmd.extend(
+        [
+            "-f",
+            "lavfi",
+            "-t",
+            f"{duration:.2f}",
+            "-i",
+            "color=c=black@0.0:s=1080x360:r=30,format=rgba,"
+            "geq=r='245':g='195':b='70':"
+            "a='if(lt(abs(Y-(180+55*sin(2*PI*(X/540+T*1.6)))),10),210,0)'",
+        ]
+    )
+    inputs_count += 1
 
-    if bg_image and bg_image.exists():
-        cmd.extend(["-t", f"{dur:.2f}"])
+    has_audio = bool(audio_path and audio_path.exists())
+    audio_idx = inputs_count
+    if has_audio:
+        cmd.extend(["-i", str(audio_path)])
+    else:
+        cmd.extend(["-f", "lavfi", "-t", f"{duration:.2f}", "-i", "anullsrc=r=44100:cl=stereo"])
+
+    # Build filter_complex
+    fc = []
+    if valid_imgs:
+        prep_labels = []
+        for i in range(len(valid_imgs)):
+            lbl = f"v{i}"
+            fc.append(
+                f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+                f"crop=1080:1920,setsar=1,format=rgba[{lbl}]"
+            )
+            prep_labels.append(f"[{lbl}]")
+        fc.append(f"{''.join(prep_labels)}concat=n={len(valid_imgs)}:v=1:a=0,format=rgba[bg]")
+    else:
+        fc.append("[0:v]format=rgba[bg]")
+
+    fc.append(f"[bg][{wave_idx}:v]overlay=0:1240:shortest=1[cur]")
+
+    if enable_text and font:
+        t_esc = esc(title[:60])
+        w_esc = esc(words[:110])
+        if t_esc:
+            fc.append(
+                f"[cur]drawtext=fontfile='{font}':text='{t_esc}':"
+                "fontcolor=#FFD86B:fontsize=56:x=(w-text_w)/2:y=170:"
+                "box=0:shadowcolor=black@0.85:shadowx=2:shadowy=2[cur2]"
+            )
+            cur_lbl = "cur2"
+        else:
+            cur_lbl = "cur"
+
+        if w_esc:
+            fc.append(
+                f"[{cur_lbl}]drawtext=fontfile='{font}':text='{w_esc}':"
+                "fontcolor=white:fontsize=46:x=(w-text_w)/2:y=1560:"
+                "box=0:shadowcolor=black@0.9:shadowx=2:shadowy=2[outv]"
+            )
+        else:
+            fc.append(f"[{cur_lbl}]copy[outv]")
+    else:
+        fc.append("[cur]copy[outv]")
+
+    fc.append("[outv]format=yuv420p[vfinal]")
 
     cmd.extend(
         [
-            "-vf",
-            vf_expr,
+            "-filter_complex",
+            ";".join(fc),
+            "-map",
+            "[vfinal]",
+            "-map",
+            f"{audio_idx}:a",
             "-c:v",
             "libx264",
             "-preset",
             "medium",
             "-crf",
             "20",
-            "-pix_fmt",
-            "yuv420p",
             "-c:a",
             "aac",
             "-b:a",
             "192k",
             "-movflags",
             "+faststart",
-            "-shortest",
+            "-t",
+            f"{duration:.2f}",
             str(out_mp4),
         ]
     )
-
     subprocess.run(cmd, check=True)
-    if tmp_audio.exists():
-        tmp_audio.unlink()
 
 
 def main() -> None:
     if not shutil.which("ffmpeg"):
-        print("ERROR: ffmpeg not found in PATH", file=sys.stderr)
+        print("ERROR: ffmpeg not found", file=sys.stderr)
         sys.exit(1)
 
-    parser = argparse.ArgumentParser(description="Clean 1080x1920 reel renderer without boxes")
-    parser.add_argument("--out", required=True, help="Output MP4 path")
-    parser.add_argument("--audio", default="", help="Optional input audio file")
-    parser.add_argument("--bg", default="", help="Optional background image")
-    parser.add_argument("--hook", default="", help="Optional hook text")
-    parser.add_argument("--duration", type=float, default=12.0)
-    parser.add_argument("--enable-text", action="store_true", help="Draw text if font exists")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="test_ep1.mp4")
+    ap.add_argument("--title", default="काला चिट्ठा — Ep 1")
+    ap.add_argument("--words", default="")
+    ap.add_argument("--images", nargs="*", default=[])
+    ap.add_argument("--audio", default="")
+    ap.add_argument("--duration", type=float, default=12.0)
+    ap.add_argument("--enable-text", action="store_true")
+    args = ap.parse_args()
 
+    audio_p = Path(args.audio) if args.audio else None
+    dur = probe_duration(audio_p, args.duration) if (audio_p and audio_p.exists()) else args.duration
     render_reel(
         out_mp4=Path(args.out),
-        audio_path=Path(args.audio) if args.audio else None,
-        bg_image=Path(args.bg) if args.bg else None,
-        hook_text=args.hook,
-        duration=args.duration,
+        title=args.title,
+        words=args.words,
+        images=[Path(x) for x in args.images],
+        audio_path=audio_p,
+        duration=dur,
         enable_text=args.enable_text,
     )
-    print(f"Rendered clean reel: {args.out}")
+    print(f"Done: {args.out}")
 
 
 if __name__ == "__main__":
