@@ -1,3 +1,17 @@
+def _load_history(path_str='queue/ig_history.json'):
+    import json, pathlib
+    hp = pathlib.Path(path_str)
+    if not hp.exists():
+        return {'posted': []}
+    raw = hp.read_text(encoding='utf-8').strip()
+    if not raw:
+        return {'posted': []}
+    try:
+        data = json.loads(raw)
+        return data if isinstance(data, (dict, list)) else {'posted': []}
+    except Exception:
+        return {'posted': []}
+
 import json, os, subprocess, time, uuid, requests
 
 SCRIPTS_PATH = "queue/my_scripts.json"
@@ -9,7 +23,7 @@ if not os.path.exists(HISTORY_PATH):
         json.dump({"used_hooks": []}, f)
 
 with open(HISTORY_PATH, encoding="utf-8") as f:
-    history = json.load(f)
+    history = _load_history('queue/ig_history.json')
 used = set(history.get("used_hooks", []))
 
 def pick_from_user_scripts():
