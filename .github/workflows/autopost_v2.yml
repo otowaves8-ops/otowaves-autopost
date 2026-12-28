@@ -2,7 +2,7 @@ name: Auto Faceless IG Reel
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '30 5 * * *'
   workflow_dispatch:
 
 permissions:
