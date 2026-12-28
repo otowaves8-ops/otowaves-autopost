@@ -1,4 +1,5 @@
 import json
+import shutil
 import os
 import subprocess
 import sys
@@ -86,6 +87,14 @@ def publish_to_instagram(video_path: Path, caption: str) -> dict:
     env = os.environ.copy()
     env["REEL_VIDEO_PATH"] = str(video_path)
     env["REEL_CAPTION"] = caption
+
+    ready_dir = Path("queue/ready")
+    ready_dir.mkdir(parents=True, exist_ok=True)
+    for old_mp4 in ready_dir.glob("*.mp4"):
+        old_mp4.unlink()
+    staged_video = ready_dir / Path(video_path).name
+    shutil.copy2(video_path, staged_video)
+    env["REEL_VIDEO_PATH"] = str(staged_video)
 
     res = subprocess.run(
         ["node", "scripts/publish.js"],
