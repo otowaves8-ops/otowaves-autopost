@@ -18,10 +18,10 @@ def _ensure_local_cuts(base_candidates, out_dir="/tmp/scene_cuts"):
 
     out_path.mkdir(parents=True, exist_ok=True)
     specs = [
-        ("cut0.jpg", "scale=1280:2280:force_original_aspect_ratio=increase,crop=1080:1920:100:180,eq=brightness=0.08:contrast=1.15:saturation=1.12"),
-        ("cut1.jpg", "scale=1600:2840:force_original_aspect_ratio=increase,crop=1080:1920:360:320,eq=brightness=0.10:contrast=1.18:saturation=1.15"),
-        ("cut2.jpg", "scale=1450:2580:force_original_aspect_ratio=increase,crop=1080:1920:40:520,hflip,eq=brightness=0.06:contrast=1.16:saturation=1.12"),
-        ("cut3.jpg", "scale=1700:3020:force_original_aspect_ratio=increase,crop=1080:1920:480:120,eq=brightness=0.09:contrast=1.20:saturation=1.14"),
+        ("cut0.jpg", "scale=1280:2280:force_original_aspect_ratio=increase,crop=1080:1920:100:180,eq=brightness=0.14:contrast=1.15:saturation=1.12"),
+        ("cut1.jpg", "scale=1600:2840:force_original_aspect_ratio=increase,crop=1080:1920:360:320,eq=brightness=0.15:contrast=1.18:saturation=1.15"),
+        ("cut2.jpg", "scale=1450:2580:force_original_aspect_ratio=increase,crop=1080:1920:40:520,hflip,eq=brightness=0.12:contrast=1.16:saturation=1.12"),
+        ("cut3.jpg", "scale=1700:3020:force_original_aspect_ratio=increase,crop=1080:1920:480:120,eq=brightness=0.14:contrast=1.20:saturation=1.14"),
     ]
     cuts = []
     for name, vf in specs:
