@@ -1,292 +1,183 @@
-import hashlib
+import asyncio
 import json
-import math
-import os
 import pathlib
 import re
 import subprocess
-import tempfile
-import textwrap
-import urllib.parse
-import urllib.request
+import edge_tts
 
 
-FONT_CANDIDATES = [
-    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
-    "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Bold.ttf",
-    "/usr/share/fonts/opentype/noto/NotoSansDevanagari-Regular.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Bold.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Regular.ttf",
-    "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
-]
+def _ensure_local_cuts(base_candidates, out_dir="/tmp/scene_cuts"):
+    out_path = pathlib.Path(out_dir)
+    existing = sorted(out_path.glob("cut*.jpg"))
+    if existing:
+        return [str(p) for p in existing]
 
-CACHE_DIR = pathlib.Path("/tmp/otowaves_scene_cache")
+    base = next((p for p in base_candidates if pathlib.Path(p).exists()), None)
+    if not base:
+        return []
 
-
-def find_hindi_font() -> str:
-    env_font = os.environ.get("REEL_FONT_PATH", "").strip()
-    if env_font and pathlib.Path(env_font).exists():
-        return env_font
-
-    for p in FONT_CANDIDATES:
-        if pathlib.Path(p).exists():
-            return p
-
-    try:
-        out = subprocess.check_output(
-            ["fc-list", ":lang=hi", "file"],
-            text=True,
+    out_path.mkdir(parents=True, exist_ok=True)
+    specs = [
+        ("cut0.jpg", "scale=1280:2280:force_original_aspect_ratio=increase,crop=1080:1920:100:180,eq=brightness=0.08:contrast=1.15:saturation=1.12"),
+        ("cut1.jpg", "scale=1600:2840:force_original_aspect_ratio=increase,crop=1080:1920:360:320,eq=brightness=0.10:contrast=1.18:saturation=1.15"),
+        ("cut2.jpg", "scale=1450:2580:force_original_aspect_ratio=increase,crop=1080:1920:40:520,hflip,eq=brightness=0.06:contrast=1.16:saturation=1.12"),
+        ("cut3.jpg", "scale=1700:3020:force_original_aspect_ratio=increase,crop=1080:1920:480:120,eq=brightness=0.09:contrast=1.20:saturation=1.14"),
+    ]
+    cuts = []
+    for name, vf in specs:
+        dst = out_path / name
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", base, "-vf", vf, "-frames:v", "1", "-update", "1", str(dst)],
+            stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            check=True,
         )
-        paths = [line.split(":", 1)[0].strip() for line in out.splitlines()]
-        paths = [p for p in paths if p and pathlib.Path(p).exists()]
-        for pref in ("NotoSansDevanagari", "NotoSerifDevanagari", "Devanagari", "Lohit"):
-            for p in paths:
-                if pref.lower() in p.lower():
-                    return p
-        if paths:
-            return paths[0]
-    except Exception:
-        pass
-
-    return "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        cuts.append(str(dst))
+    return cuts
 
 
-def build_scene_prompt(hook: str, text: str) -> str:
-    blob = f"{hook} {text}"
-    if any(w in blob for w in ["सैलून", "नीलू", "ट्रिमर", "शीशे", "विग"]):
-        scene = "gritty Indian barber salon at night, mirror reflection, dramatic warm amber rim light"
-    elif any(w in blob for w in ["थाना", "पुलिस", "इंस्पेक्टर", "नाकेबंदी"]):
-        scene = "old Indian police station corridor at night, moody desk lamp, noir shadows"
-    elif any(w in blob for w in ["वैन", "बैंक", "डफ़ल", "गार्ड"]):
-        scene = "armored cash van on a rain-slicked Indian street at night, amber headlights"
-    elif any(w in blob for w in ["माँ", "शांति", "स्टोररूम", "बोरी"]):
-        scene = "dimly lit storeroom with burlap sacks, dusty bulb glow, suspenseful noir"
-    elif any(w in blob for w in ["बस", "स्टैंड", "टिकट"]):
-        scene = "crowded Indian bus stand at dusk, neon signs, motion blur"
-    else:
-        scene = "man in dark hooded jacket walking down a narrow Indian alley at night, noir cinematography"
+async def _tts_with_words(text: str, audio_path: str, voice: str = "hi-IN-MadhurNeural"):
+    comm = edge_tts.Communicate(text, voice)
+    words = []
+    with open(audio_path, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                t0 = chunk["offset"] / 1e7
+                t1 = t0 + (chunk["duration"] / 1e7)
+                tok = chunk["text"].strip()
+                if tok:
+                    words.append((t0, t1, tok))
+    return words
 
-    return (
-        f"{scene}, vertical 9:16 framing, film grain, 35mm lens, "
-        f"no text, no watermark, no logos, high contrast dark noir"
+
+def _esc_ff(s: str) -> str:
+    return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+
+
+def render_final_reel(
+    episode: dict,
+    out_mp4: str,
+    hi_font: str,
+    use_api_images: bool = False,
+    voice: str = "hi-IN-MadhurNeural",
+):
+    out_path = pathlib.Path(out_mp4)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    hook_txt = re.sub(r"\s+", " ", episode.get("hook", "")).strip()
+    voice_txt = re.sub(r"\s+", " ", episode.get("voice", "")).strip()
+
+    audio_path = f"/tmp/{out_path.stem}_tts.mp3"
+    words = asyncio.run(_tts_with_words(voice_txt, audio_path, voice=voice))
+
+    dur_raw = subprocess.check_output(
+        [
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", audio_path,
+        ],
+        text=True,
+    ).strip()
+    dur = max(6.0, float(dur_raw or "15.0"))
+
+    chunks = []
+    for i in range(0, len(words), 3):
+        grp = words[i:i + 3]
+        chunks.append((grp[0][0], grp[-1][1] + 0.12, " ".join(w[2] for w in grp)))
+
+    if not chunks:
+        toks = voice_txt.split() or [hook_txt]
+        step = dur / max(1, (len(toks) + 2) // 3)
+        for i in range(0, len(toks), 3):
+            t0 = (i // 3) * step
+            chunks.append((t0, t0 + step, " ".join(toks[i:i + 3])))
+
+    scene_imgs = []
+    if use_api_images and "generate_scene_image" in globals():
+        num_scenes = min(4, max(2, int(dur // 7) + 1))
+        for s_idx in range(num_scenes):
+            a = int(s_idx * len(voice_txt) / num_scenes)
+            b = int((s_idx + 1) * len(voice_txt) / num_scenes)
+            seg = voice_txt[a:b].strip() or voice_txt[:120]
+            try:
+                img = generate_scene_image(f"{hook_txt} | shot {s_idx + 1}", f"{seg} [scene_{s_idx}]")
+                if img and pathlib.Path(img).exists():
+                    scene_imgs.append(img)
+            except Exception:
+                scene_imgs = []
+                break
+
+    if not scene_imgs:
+        scene_imgs = _ensure_local_cuts([
+            "/tmp/scene_e66b22470682ce45.jpg",
+            "/tmp/scene_d8d7ac0e2eda4d66.jpg",
+            "/tmp/scene_1b456d3c08dc97f1.jpg",
+        ])
+    if not scene_imgs:
+        raise RuntimeError("No scene images available for final render")
+
+    seg_dur = dur / len(scene_imgs)
+    inputs = ["-i", audio_path]
+    bg_parts, concat_tags = [], []
+    for idx, img in enumerate(scene_imgs):
+        inputs.extend(["-loop", "1", "-t", f"{seg_dur:.2f}", "-i", img])
+        bg_parts.append(
+            f"[{idx + 1}:v]scale=1280:2280:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920:(iw-1080)/2+sin(t*0.35+{idx})*45:(ih-1920)/2+cos(t*0.25+{idx})*35,"
+            f"eq=brightness=0.08:contrast=1.15:saturation=1.12,setsar=1[s{idx}];"
+        )
+        concat_tags.append(f"[s{idx}]")
+
+    bg_chain = (
+        "".join(bg_parts)
+        + f"{''.join(concat_tags)}concat=n={len(scene_imgs)}:v=1:a=0,trim=duration={dur:.2f},setpts=PTS-STARTPTS[bg];"
     )
 
+    latin_font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    if not pathlib.Path(latin_font).exists():
+        latin_font = hi_font
 
-def generate_scene_image(hook: str, text: str) -> pathlib.Path | None:
-    if os.environ.get("DISABLE_TEXT_TO_IMAGE", "").strip() == "1":
-        return None
+    hook_file = pathlib.Path(f"/tmp/{out_path.stem}_hook.txt")
+    hook_file.write_text(hook_txt, encoding="utf-8")
 
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    prompt = build_scene_prompt(hook, text)
-    key = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16]
-    out_img = CACHE_DIR / f"scene_{key}.jpg"
-
-    if out_img.exists() and out_img.stat().st_size > 2048:
-        return out_img
-
-    # 1) Optional OpenAI Images API (if OPENAI_API_KEY is set)
-    openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if openai_key:
-        try:
-            import base64
-
-            req = urllib.request.Request(
-                "https://api.openai.com/v1/images/generations",
-                data=json.dumps({
-                    "model": "gpt-image-1",
-                    "prompt": prompt,
-                    "size": "1024x1536",
-                }).encode("utf-8"),
-                headers={
-                    "Authorization": f"Bearer {openai_key}",
-                    "Content-Type": "application/json",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                b64 = data["data"][0]["b64_json"]
-                out_img.write_bytes(base64.b64decode(b64))
-                return out_img
-        except Exception:
-            pass
-
-    # 2) Free fallback: Pollinations text-to-image
-    encoded = urllib.parse.quote(prompt)
-    seed = int(key[:8], 16) % 100000
-    url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&seed={seed}&nologo=true"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            img_bytes = resp.read()
-            if len(img_bytes) > 2048:
-                out_img.write_bytes(img_bytes)
-                return out_img
-    except Exception:
-        pass
-
-    return None
-
-
-def _escape_drawtext(text: str) -> str:
-    cleaned = text.replace("\r\n", "\n").replace("\r", "\n")
-    cleaned = cleaned.replace("\\", "\\\\")
-    cleaned = cleaned.replace(":", "\\:")
-    cleaned = cleaned.replace("'", "\\'")
-    cleaned = cleaned.replace("%", "\\%")
-    return cleaned
-
-
-def _wrap_lines(text: str, width: int = 28, max_lines: int = 8) -> str:
-    normalized = re.sub(r"\s+", " ", (text or "")).strip()
-    if not normalized:
-        return ""
-    lines = textwrap.wrap(normalized, width=width)
-    if len(lines) > max_lines:
-        lines = lines[:max_lines]
-        lines[-1] = lines[-1].rstrip(" .") + "..."
-    return "\n".join(lines)
-
-
-def _get_audio_duration(audio_path: str) -> float:
-    try:
-        out = subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                audio_path,
-            ],
-            text=True,
-            stderr=subprocess.DEVNULL,
-        ).strip()
-        dur = float(out)
-        if math.isfinite(dur) and dur > 0.5:
-            return dur
-    except Exception:
-        pass
-    return 15.0
-
-
-def build_graphic_reel(
-    audio_path: str,
-    out_mp4: str,
-    hook: str = "OTOWAVES",
-    text: str = "",
-    brand: str = "OTOWAVES",
-) -> str:
-    audio_file = pathlib.Path(audio_path)
-    if not audio_file.exists():
-        raise FileNotFoundError(f"Audio file not found: {audio_path}")
-
-    out_file = pathlib.Path(out_mp4)
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-
-    duration = _get_audio_duration(str(audio_file))
-    total_frames = max(30, int(math.ceil(duration * 30)))
-    font_path = find_hindi_font()
-    font_esc = _escape_drawtext(font_path)
-
-    brand_esc = _escape_drawtext((brand or "OTOWAVES").strip()[:30])
-    hook_wrapped = _wrap_lines(hook or "EPISODE", width=26, max_lines=2)
-    body_wrapped = _wrap_lines(text or "", width=28, max_lines=7)
-
-    scene_img = generate_scene_image(hook, text)
-
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp = pathlib.Path(tmpdir)
-        hook_txt = tmp / "hook.txt"
-        body_txt = tmp / "body.txt"
-        hook_txt.write_text(hook_wrapped, encoding="utf-8")
-        body_txt.write_text(body_wrapped, encoding="utf-8")
-
-        hook_path_esc = _escape_drawtext(str(hook_txt))
-        body_path_esc = _escape_drawtext(str(body_txt))
-
-        inputs = ["-i", str(audio_file)]
-
-        if scene_img is not None:
-            inputs.extend(["-loop", "1", "-i", str(scene_img)])
-            motion_stage = (
-                f"[1:v]scale=1600:-1,zoompan=z='min(zoom+0.0008,1.18)':"
-                f"x='iw/2-(iw/zoom/2)+sin(on/25)*35':"
-                f"y='ih/2-(ih/zoom/2)+cos(on/35)*20':"
-                f"d={total_frames}:s=1080x1920:fps=30,"
-                f"eq=brightness=-0.08:contrast=1.12[bg];"
-            )
-        else:
-            motion_stage = (
-                f"color=c=#0b0e14:s=1080x1920:r=30:d={duration:.2f}[bg];"
-            )
-
-        filter_complex = (
-            f"{motion_stage}"
-            f"[bg]drawbox=x=0:y=0:w=1080:h=16:color=#f5b942@1.0:t=fill[bar];"
-            f"[bar]drawbox=x=90:y=155:w=900:h=3:color=#f5b942@0.65:t=fill[rule];"
-            f"[rule]drawtext=fontfile='{font_esc}':text='{brand_esc}':"
-            f"fontcolor=#f5b942:fontsize=34:x=90:y=86[btxt];"
-            f"[btxt]drawtext=fontfile='{font_esc}':textfile='{hook_path_esc}':reload=0:"
-            f"fontcolor=#ffffff:fontsize=54:line_spacing=12:x=90:y=200[htxt];"
-            f"[0:a]aformat=channel_layouts=mono,aresample=24000,"
-            f"showwaves=s=920x240:mode=cline:colors=#f5b942|#ffd166:scale=sqrt:rate=30[wave];"
-            f"[htxt][wave]overlay=x=80:y=880:shortest=1[withwave];"
-            f"[withwave]drawbox=x=70:y=1215:w=940:h=560:color=#000000@0.68:t=fill[box];"
-            f"[box]drawtext=fontfile='{font_esc}':textfile='{body_path_esc}':reload=0:"
-            f"fontcolor=#f3f4f6:fontsize=44:line_spacing=18:x=110:y=1265[vout]"
+    chunk_dir = pathlib.Path(f"/tmp/{out_path.stem}_chunks")
+    chunk_dir.mkdir(parents=True, exist_ok=True)
+    sync_filters = []
+    for idx, (t0, t1, phrase) in enumerate(chunks[:120]):
+        cf = chunk_dir / f"c_{idx:03d}.txt"
+        cf.write_text(phrase, encoding="utf-8")
+        sync_filters.append(
+            f"drawtext=fontfile='{_esc_ff(hi_font)}':textfile='{_esc_ff(str(cf))}':reload=0:"
+            f"fontcolor=#ffd166:fontsize=54:x=95:y=1360:enable='between(t,{t0:.2f},{t1:.2f})'"
         )
 
-        cmd = [
-            "ffmpeg",
-            "-y",
-            *inputs,
-            "-filter_complex",
-            filter_complex,
-            "-map",
-            "[vout]",
-            "-map",
-            "0:a:0",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "23",
-            "-pix_fmt",
-            "yuv420p",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-shortest",
-            str(out_file),
-        ]
+    fc = (
+        bg_chain
+        + "[bg]drawbox=x=0:y=0:w=1080:h=14:color=#f5b942@1.0:t=fill,"
+          "drawbox=x=65:y=62:w=310:h=68:color=#000000@0.72:t=fill,"
+          f"drawtext=fontfile='{_esc_ff(latin_font)}':text='OTOWAVES':fontcolor=#f5b942:fontsize=38:x=85:y=76,"
+          "drawbox=x=65:y=155:w=950:h=115:color=#000000@0.60:t=fill,"
+          f"drawtext=fontfile='{_esc_ff(hi_font)}':textfile='{_esc_ff(str(hook_file))}':reload=0:fontcolor=#ffffff:fontsize=48:x=85:y=185[top];"
+        + "[0:a]aformat=channel_layouts=mono,aresample=24000,volume=6.0,"
+          "showwaves=s=940x200:mode=cline:colors=white:scale=sqrt:rate=25,"
+          "format=rgba,colorchannelmixer=rr=1.0:gg=0.82:bb=0.40[wave];"
+        + "[top]drawbox=x=65:y=890:w=950:h=220:color=#000000@0.56:t=fill[band];"
+          "[band][wave]overlay=x=70:y=900:shortest=1[mid];"
+        + "[mid]drawbox=x=65:y=1240:w=950:h=520:color=#000000@0.70:t=fill,"
+        + ",".join(sync_filters)
+        + "[vout]"
+    )
 
-        subprocess.run(cmd, check=True)
-
-    return str(out_file)
-
-
-def main():
-    scripts_path = pathlib.Path("queue/my_scripts.json")
-    if not scripts_path.exists():
-        print("queue/my_scripts.json not found.")
-        return
-
-    items = json.loads(scripts_path.read_text(encoding="utf-8"))
-    if not items:
-        print("No scripts in queue/my_scripts.json.")
-        return
-
-    print(f"Using Hindi font: {find_hindi_font()}")
-    print(f"Scene cache: {CACHE_DIR.resolve()}")
-    print(f"Loaded {len(items)} script entries.")
-
-
-if __name__ == "__main__":
-    main()
+    subprocess.run(
+        [
+            "ffmpeg", "-y", *inputs, "-filter_complex", fc,
+            "-map", "[vout]", "-map", "0:a:0",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out_path),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    return str(out_path)
