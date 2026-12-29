@@ -88,6 +88,13 @@ def publish_to_instagram(video_path: Path, caption: str) -> dict:
     env["REEL_VIDEO_PATH"] = str(video_path)
     env["REEL_CAPTION"] = caption
 
+    ready_dir = Path("queue/ready_v2")
+    ready_dir.mkdir(parents=True, exist_ok=True)
+    for old_f in ready_dir.glob("*.mp4"):
+        old_f.unlink()
+    staged = ready_dir / "reel.mp4"
+    shutil.copy2(video_path, staged)
+
     res = subprocess.run(
         ["node", "scripts/publish_v2.js"],
         env=env,
