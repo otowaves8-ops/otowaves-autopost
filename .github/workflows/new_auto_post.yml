@@ -1,0 +1,189 @@
+name: New Auto Post
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  new-auto-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          python3 -m pip install --upgrade pip -q
+          pip install -q pillow gTTS requests
+
+      - name: Generate script, colored visual, voiceover and reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p queue/ready_new build_new
+          python3 - << 'EOF'
+          import json, math, os, re, subprocess, textwrap, urllib.request
+          from PIL import Image, ImageDraw, ImageFilter
+          from gtts import gTTS
+
+          os.makedirs("queue/ready_new", exist_ok=True)
+          os.makedirs("build_new", exist_ok=True)
+
+          # 1. Fresh Script (optional Gemini if key present, else instant fallback)
+          script_text = (
+              "Sachchai hamesha shor nahi karti. "
+              "Waqt ke saath har mehnat apna rang dikhati hai. "
+              "Aaj ka ek kadam kal ki pehchan banega."
+          )
+          api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          if api_key:
+              try:
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+                  payload = json.dumps({
+                      "contents": [{
+                          "parts": [{
+                              "text": "Write a powerful 3-sentence Hindi/Hinglish motivational reel script (max 32 words, no emojis, no hashtags)."
+                          }]
+                      }]
+                  }).encode("utf-8")
+                  req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      cand = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                      if cand:
+                          script_text = re.sub(r"\s+", " ", cand)
+              except Exception as e:
+                  print("Gemini fallback:", e)
+
+          print("SCRIPT:", script_text)
+
+          # 2. Voiceover audio
+          mp3_path = "build_new/voice.mp3"
+          wav_path = "build_new/voice.wav"
+          try:
+              gTTS(text=script_text, lang="hi", slow=False).save(mp3_path)
+              subprocess.run(["ffmpeg", "-y", "-i", mp3_path, "-ar", "44100", "-ac", "1", wav_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          except Exception as e:
+              print("TTS fallback tone:", e)
+              subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=220:duration=8", "-ar", "44100", "-ac", "1", wav_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+          # Get duration
+          probe = subprocess.run(
+              ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", wav_path],
+              capture_output=True, text=True, check=True
+          )
+          duration = max(4.0, float(probe.stdout.strip() or "8.0"))
+
+          # 3. Vibrant Colored Image (1080x1920)
+          W, H = 1080, 1920
+          img = Image.new("RGB", (W, H), (18, 10, 36))
+          draw = ImageDraw.Draw(img, "RGBA")
+          for y in range(H):
+              t = y / H
+              r = int(28 + 165 * (t ** 1.2))
+              g = int(16 + 72 * math.sin(t * math.pi))
+              b = int(68 + 140 * (1 - t * 0.6))
+              draw.line([(0, y), (W, y)], fill=(min(r,255), min(g,255), min(b,255)))
+
+          # Glowing colored orbs for rich depth
+          orbs = [
+              (240, 980, 340, (255, 70, 140, 95)),
+              (840, 1180, 380, (0, 210, 255, 85)),
+              (540, 1480, 420, (255, 195, 35, 75)),
+          ]
+          overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+          od = ImageDraw.Draw(overlay)
+          for cx, cy, rad, col in orbs:
+              od.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=col)
+          overlay = overlay.filter(ImageFilter.GaussianBlur(110))
+          img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+          bg_path = "build_new/colored_bg.png"
+          img.save(bg_path)
+
+          # 4. Word-by-word ASS subtitles (centered lower-middle, clean & bold)
+          words = script_text.split()
+          step = duration / max(len(words), 1)
+          def fmt_ass(t):
+              h = int(t // 3600)
+              m = int((t % 3600) // 60)
+              s = t % 60
+              return f"{h}:{m:02d}:{s:05.2f}"
+
+          ass_lines = [
+              "[Script Info]",
+              "ScriptType: v4.00+",
+              f"PlayResX: {W}",
+              f"PlayResY: {H}",
+              "",
+              "[V4+ Styles]",
+              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+              "Style: Default,Noto Sans,84,&H00FFD700,&H00FFFFFF,&H00120824,&H88000000,-1,0,0,0,100,100,2,0,1,6,4,2,60,60,420,1",
+              "",
+              "[Events]",
+              "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+          ]
+          for i, w in enumerate(words):
+              start = i * step
+              end = (i + 1) * step if i < len(words) - 1 else duration
+              safe_w = w.replace("{", "").replace("}", "")
+              ass_lines.append(f"Dialogue: 0,{fmt_ass(start)},{fmt_ass(end)},Default,,0,0,0,,{{\\fad(60,60)\\t(0,120,\\fscx112\\fscy112)}}{safe_w}")
+
+          ass_path = "build_new/words.ass"
+          with open(ass_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(ass_lines))
+
+          # 5. Render video: subtle animated colored image + MAXIMIZED animated gold wave at top + word-by-word text
+          out_mp4 = "queue/ready_new/reel.mp4"
+          fps = 30
+          total_frames = int(math.ceil(duration * fps))
+          filter_complex = (
+              f"[0:v]scale=1220:2168,zoompan=z='1.0+0.08*on/{max(total_frames,1)}':x='iw/2-(iw/zoom/2)+35*sin(on/25)':y='ih/2-(ih/zoom/2)+25*cos(on/30)':d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
+              f"[1:a]showwaves=s=1040x460:mode=cline:colors=0xFFD700|0xFFB300:scale=sqrt:rate={fps}[wave_raw];"
+              f"[wave_raw]gblur=sigma=2,format=rgba[wave_glow];"
+              f"[wave_raw][wave_glow]blend=all_mode=screen[wave];"
+              f"[bg][wave]overlay=20:130:shortest=1[v1];"
+              f"[v1]ass={ass_path},format=yuv420p[vout]"
+          )
+          cmd = [
+              "ffmpeg", "-y",
+              "-loop", "1", "-i", bg_path,
+              "-i", wav_path,
+              "-filter_complex", filter_complex,
+              "-map", "[vout]", "-map", "1:a",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+              "-c:a", "aac", "-b:a", "192k",
+              "-movflags", "+faststart",
+              "-t", f"{duration:.2f}",
+              out_mp4
+          ]
+          subprocess.run(cmd, check=True)
+
+          with open("queue/ready_new/script.txt", "w", encoding="utf-8") as f:
+              f.write(script_text + "\n")
+          print("RENDERED:", out_mp4)
+          EOF
+
+      - name: Publish to Instagram Reels (only when enabled)
+        if: env.PUBLISH_TO_IG == 'true'
+        env:
+          PUBLISH_TO_IG: 'false'
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          echo "Publishing skipped until secrets & media host are verified."
+
+      - name: Save outputs
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f queue/ready_new/reel.mp4 queue/ready_new/script.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "New Auto Post: rendered reel"
+          git pull --rebase origin main || true
+          git push origin main || true
