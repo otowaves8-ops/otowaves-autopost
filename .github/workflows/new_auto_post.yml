@@ -18,27 +18,28 @@ jobs:
       - name: Install FFmpeg and Python packages
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra
           python3 -m pip install --upgrade pip -q
           pip install -q pillow gTTS requests
 
-      - name: Generate script, colored visual, voiceover and reel
+      - name: Generate script, visual, voiceover and reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          mkdir -p queue/ready_new build_new
+          mkdir -p queue/ready_new build_new assets/backgrounds
           python3 - << 'EOF'
-          import json, math, os, re, subprocess, urllib.request
-          from PIL import Image, ImageDraw, ImageFilter
+          import glob, json, math, os, re, subprocess, urllib.request
+          from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
           from gtts import gTTS
 
           os.makedirs("queue/ready_new", exist_ok=True)
           os.makedirs("build_new", exist_ok=True)
 
+          # 1. Devanagari Hindi script so gTTS 'hi' sounds natural
           script_text = (
-              "Sachchai hamesha shor nahi karti. "
-              "Waqt ke saath har mehnat apna rang dikhati hai. "
-              "Aaj ka ek kadam kal ki pehchan banega."
+              "सच्चाई हमेशा शोर नहीं करती। "
+              "वक़्त के साथ हर मेहनत अपना रंग दिखाती है। "
+              "आज का एक क़दम कल की पहचान बनेगा।"
           )
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
           if api_key:
@@ -47,7 +48,7 @@ jobs:
                   payload = json.dumps({
                       "contents": [{
                           "parts": [{
-                              "text": "Write a powerful 3-sentence Hindi/Hinglish motivational reel script (max 32 words, no emojis, no hashtags)."
+                              "text": "Write a powerful 3-sentence Hindi motivational reel script in Devanagari (max 30 words, no emojis, no hashtags)."
                           }]
                       }]
                   }).encode("utf-8")
@@ -55,18 +56,23 @@ jobs:
                   with urllib.request.urlopen(req, timeout=15) as resp:
                       data = json.loads(resp.read().decode("utf-8"))
                       cand = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                      if cand:
+                      if cand and re.search(r"[\u0900-\u097F]", cand):
                           script_text = re.sub(r"\s+", " ", cand)
               except Exception as e:
                   print("Gemini fallback:", e)
 
+          # 2. Voiceover (clean 44.1kHz mono, no harsh pitch shift)
           mp3_path = "build_new/voice.mp3"
           wav_path = "build_new/voice.wav"
           try:
-              gTTS(text=script_text, lang="hi", slow=False).save(mp3_path)
-              subprocess.run(["ffmpeg", "-y", "-i", mp3_path, "-ar", "44100", "-ac", "1", wav_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+              gTTS(text=script_text, lang="hi", tld="co.in", slow=False).save(mp3_path)
+              subprocess.run([
+                  "ffmpeg", "-y", "-i", mp3_path,
+                  "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                  "-ar", "44100", "-ac", "1", wav_path
+              ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
           except Exception as e:
-              print("TTS fallback tone:", e)
+              print("TTS fallback:", e)
               subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=220:duration=8", "-ar", "44100", "-ac", "1", wav_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
           probe = subprocess.run(
@@ -75,7 +81,14 @@ jobs:
           )
           duration = max(4.0, float(probe.stdout.strip() or "8.0"))
 
+          # 3. Colored visual: use real image from assets/backgrounds if present, else rich graphic card + gradient
           W, H = 1080, 1920
+          bg_candidates = sorted(
+              glob.glob("assets/backgrounds/*.png")
+              + glob.glob("assets/backgrounds/*.jpg")
+              + glob.glob("assets/backgrounds/*.jpeg")
+          )
+
           img = Image.new("RGB", (W, H), (18, 10, 36))
           draw = ImageDraw.Draw(img, "RGBA")
           for y in range(H):
@@ -85,20 +98,38 @@ jobs:
               b = int(68 + 140 * (1 - t * 0.6))
               draw.line([(0, y), (W, y)], fill=(min(r,255), min(g,255), min(b,255)))
 
-          orbs = [
-              (240, 980, 340, (255, 70, 140, 95)),
-              (840, 1180, 380, (0, 210, 255, 85)),
-              (540, 1480, 420, (255, 195, 35, 75)),
-          ]
+          if bg_candidates:
+              src = Image.open(bg_candidates[0]).convert("RGB")
+              scale = max(W / src.width, H / src.height)
+              nw, nh = int(src.width * scale), int(src.height * scale)
+              src = src.resize((nw, nh), Image.Resampling.LANCZOS)
+              left = (nw - W) // 2
+              top = (nh - H) // 2
+              src = src.crop((left, top, left + W, top + H))
+              src = ImageEnhance.Color(src).enhance(1.25)
+              src = ImageEnhance.Contrast(src).enhance(1.1)
+              img = Image.blend(img, src, 0.78)
+
+          # Glowing orbs + subtle center graphic frame so it never looks flat
           overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
           od = ImageDraw.Draw(overlay)
-          for cx, cy, rad, col in orbs:
+          for cx, cy, rad, col in [
+              (240, 980, 340, (255, 70, 140, 85)),
+              (840, 1180, 380, (0, 210, 255, 75)),
+              (540, 1480, 420, (255, 195, 35, 70)),
+          ]:
               od.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=col)
           overlay = overlay.filter(ImageFilter.GaussianBlur(110))
-          img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
-          bg_path = "build_new/colored_bg.png"
-          img.save(bg_path)
+          img = Image.alpha_composite(img.convert("RGBA"), overlay)
 
+          # Decorative gold border frame in lower-mid area
+          fd = ImageDraw.Draw(img)
+          fd.rounded_rectangle([70, 1180, W - 70, 1680], radius=36, outline=(255, 215, 0, 140), width=4)
+
+          bg_path = "build_new/colored_bg.png"
+          img.convert("RGB").save(bg_path)
+
+          # 4. Word-by-word ASS captions
           words = script_text.split()
           step = duration / max(len(words), 1)
           def fmt_ass(t):
@@ -115,7 +146,7 @@ jobs:
               "",
               "[V4+ Styles]",
               "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-              "Style: Default,Noto Sans,84,&H00FFD700,&H00FFFFFF,&H00120824,&H88000000,-1,0,0,0,100,100,2,0,1,6,4,2,60,60,420,1",
+              "Style: Default,Noto Sans Devanagari,82,&H00FFD700,&H00FFFFFF,&H00120824,&H88000000,-1,0,0,0,100,100,2,0,1,6,4,2,60,60,420,1",
               "",
               "[Events]",
               "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -124,17 +155,18 @@ jobs:
               start = i * step
               end = (i + 1) * step if i < len(words) - 1 else duration
               safe_w = w.replace("{", "").replace("}", "")
-              ass_lines.append(f"Dialogue: 0,{fmt_ass(start)},{fmt_ass(end)},Default,,0,0,0,,{{\\fad(60,60)\\t(0,120,\\fscx112\\fscy112)}}{safe_w}")
+              ass_lines.append(f"Dialogue: 0,{fmt_ass(start)},{fmt_ass(end)},Default,,0,0,0,,{{\\fad(50,50)}}{safe_w}")
 
           ass_path = "build_new/words.ass"
           with open(ass_path, "w", encoding="utf-8") as f:
               f.write("\n".join(ass_lines))
 
+          # 5. Render video: animated visual + maximized gold wave at top + word-by-word captions
           out_mp4 = "queue/ready_new/reel.mp4"
           fps = 30
           total_frames = int(math.ceil(duration * fps))
           filter_complex = (
-              f"[0:v]scale=1220:2168,zoompan=z='1.0+0.08*on/{max(total_frames,1)}':x='iw/2-(iw/zoom/2)+35*sin(on/25)':y='ih/2-(ih/zoom/2)+25*cos(on/30)':d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
+              f"[0:v]scale=1220:2168,zoompan=z='1.0+0.06*on/{max(total_frames,1)}':x='iw/2-(iw/zoom/2)+25*sin(on/30)':y='ih/2-(ih/zoom/2)+20*cos(on/35)':d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
               f"[1:a]showwaves=s=1040x460:mode=cline:colors=0xFFD700|0xFFB300:scale=sqrt:rate={fps},format=rgba[wave_raw];"
               f"[wave_raw]split[w1][w2];"
               f"[w2]gblur=sigma=12[wave_glow];"
@@ -159,15 +191,6 @@ jobs:
           with open("queue/ready_new/script.txt", "w", encoding="utf-8") as f:
               f.write(script_text + "\n")
           EOF
-
-      - name: Publish to Instagram Reels (only when enabled)
-        if: env.PUBLISH_TO_IG == 'true'
-        env:
-          PUBLISH_TO_IG: 'false'
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: |
-          echo "Publishing skipped until secrets & media host are verified."
 
       - name: Save outputs
         if: always()
