@@ -135,9 +135,10 @@ jobs:
           total_frames = int(math.ceil(duration * fps))
           filter_complex = (
               f"[0:v]scale=1220:2168,zoompan=z='1.0+0.08*on/{max(total_frames,1)}':x='iw/2-(iw/zoom/2)+35*sin(on/25)':y='ih/2-(ih/zoom/2)+25*cos(on/30)':d={total_frames}:s=1080x1920:fps={fps},format=rgba[bg];"
-              f"[1:a]showwaves=s=1040x460:mode=cline:colors=0xFFD700|0xFFB300:scale=sqrt:rate={fps}[wave_raw];"
-              f"[wave_raw]gblur=sigma=2,format=rgba[wave_glow];"
-              f"[wave_raw][wave_glow]blend=all_mode=screen[wave];"
+              f"[1:a]showwaves=s=1040x460:mode=cline:colors=0xFFD700|0xFFB300:scale=sqrt:rate={fps},format=rgba[wave_raw];"
+              f"[wave_raw]split[w1][w2];"
+              f"[w2]gblur=sigma=12[wave_glow];"
+              f"[w1][wave_glow]blend=all_mode=screen[wave];"
               f"[bg][wave]overlay=20:130:shortest=1[v1];"
               f"[v1]ass={ass_path},format=yuv420p[vout]"
           )
