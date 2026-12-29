@@ -22,13 +22,14 @@ jobs:
           python3 -m pip install --upgrade pip -q
           pip install -q pillow gTTS requests
 
-      - name: Generate line-by-line T2I, Hindi voiceover and English captions
+      - name: Generate line-by-line visuals, Hindi voiceover and English captions
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           mkdir -p queue/ready_new build_new/lines
           python3 - << 'EOF'
-          import base64, io, json, math, os, re, subprocess, time, urllib.parse, urllib.request
+          import base64, io, json, math, os, re, subprocess, urllib.request
           from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
           from gtts import gTTS
 
@@ -36,21 +37,14 @@ jobs:
           os.makedirs("build_new/lines", exist_ok=True)
 
           items = [
-              {
-                  "hi": "सच्चाई कभी शोर नहीं करती।",
-                  "en": "Sachchai kabhi shor nahi karti."
-              },
-              {
-                  "hi": "वक़्त के साथ हर मेहनत रंग लाती है।",
-                  "en": "Waqt ke saath har mehnat rang laati hai."
-              },
-              {
-                  "hi": "आज का एक क़दम कल बदल देगा।",
-                  "en": "Aaj ka ek kadam kal badal dega."
-              }
+              {"hi": "सच्चाई कभी शोर नहीं करती।", "en": "Sachchai kabhi shor nahi karti."},
+              {"hi": "वक़्त के साथ हर मेहनत रंग लाती है।", "en": "Waqt ke saath har mehnat rang laati hai."},
+              {"hi": "आज का एक क़दम कल बदल देगा।", "en": "Aaj ka ek kadam kal badal dega."}
           ]
 
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          hf_token = os.environ.get("HF_TOKEN", "").strip()
+
           if api_key:
               try:
                   url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
@@ -81,8 +75,8 @@ jobs:
 
           W, H = 1080, 1920
           palettes = [
-              ((24, 12, 48), (255, 70, 140), (0, 210, 255)),
-              ((10, 34, 46), (255, 165, 30), (140, 80, 255)),
+              ((22, 12, 46), (255, 70, 140), (0, 210, 255)),
+              ((10, 34, 48), (255, 165, 30), (140, 80, 255)),
               ((36, 14, 24), (255, 210, 45), (45, 220, 165)),
           ]
 
@@ -96,42 +90,71 @@ jobs:
               im = ImageEnhance.Contrast(im).enhance(1.12)
               im.save(out_file)
 
-          def try_pollinations(prompt_text, out_file):
-              seed = abs(hash(prompt_text)) % 100000
-              q = urllib.parse.quote(f"cinematic vertical 9:16 {prompt_text}, dramatic lighting, no text")
-              img_url = f"https://image.pollinations.ai/prompt/{q}?width=1080&height=1920&seed={seed}&nologo=true"
-              for attempt in range(2):
-                  try:
-                      req = urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"})
-                      with urllib.request.urlopen(req, timeout=25) as resp:
-                          data = resp.read()
-                      im = Image.open(io.BytesIO(data))
-                      save_cover_crop(im, out_file)
-                      return True
-                  except Exception as e:
-                      print(f"Pollinations attempt {attempt+1} failed:", e)
-                      time.sleep(2)
-              return False
-
-          def try_gemini_imagen(prompt_text, out_file):
+          def try_gemini_image(prompt_text, out_file):
               if not api_key:
                   return False
-              try:
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
-                  payload = json.dumps({
-                      "instances": [{"prompt": f"cinematic vertical 9:16 scene for: {prompt_text}, no text"}],
-                      "parameters": {"sampleCount": 1, "aspectRatio": "9:16"}
-                  }).encode("utf-8")
-                  req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-                  with urllib.request.urlopen(req, timeout=25) as resp:
-                      data = json.loads(resp.read().decode("utf-8"))
-                  b64 = data["predictions"][0]["bytesBase64Encoded"]
-                  im = Image.open(io.BytesIO(base64.b64decode(b64)))
-                  save_cover_crop(im, out_file)
-                  return True
-              except Exception as e:
-                  print("Gemini Imagen fallback:", e)
+              for model in ["gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"]:
+                  try:
+                      url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                      payload = json.dumps({
+                          "contents": [{"parts": [{"text": f"Cinematic vertical 9:16 scene for: {prompt_text}, rich colors, dramatic lighting, no text"}]}],
+                          "generationConfig": {"responseModalities": ["IMAGE"]}
+                      }).encode("utf-8")
+                      req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+                      with urllib.request.urlopen(req, timeout=30) as resp:
+                          data = json.loads(resp.read().decode("utf-8"))
+                      parts = data["candidates"][0]["content"]["parts"]
+                      for p in parts:
+                          inline = p.get("inlineData") or p.get("inline_data")
+                          if inline and inline.get("data"):
+                              im = Image.open(io.BytesIO(base64.b64decode(inline["data"])))
+                              save_cover_crop(im, out_file)
+                              print(f"T2I SOURCE=gemini:{model}")
+                              return True
+                  except Exception as e:
+                      print(f"Gemini image ({model}) failed:", e)
+              return False
+
+          def try_hf_image(prompt_text, out_file):
+              if not hf_token:
                   return False
+              try:
+                  url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+                  payload = json.dumps({
+                      "inputs": f"cinematic vertical 9:16 {prompt_text}, vibrant lighting, no text",
+                      "parameters": {"width": 768, "height": 1344}
+                  }).encode("utf-8")
+                  req = urllib.request.Request(
+                      url,
+                      data=payload,
+                      headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"}
+                  )
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      im = Image.open(io.BytesIO(resp.read()))
+                      save_cover_crop(im, out_file)
+                      print("T2I SOURCE=hf-flux")
+                      return True
+              except Exception as e:
+                  print("HF image failed:", e)
+              return False
+
+          def build_rich_graphic(idx, out_file):
+              base_c, c1, c2 = palettes[idx % len(palettes)]
+              im = Image.new("RGB", (W, H), base_c)
+              ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+              od = ImageDraw.Draw(ov)
+              # Diagonal light rays + glowing orbs
+              for k in range(-2, 6):
+                  x0 = k * 240 + idx * 70
+                  od.polygon([(x0, 0), (x0 + 110, 0), (x0 + 420, H), (x0 + 310, H)], fill=(*c1, 28))
+              od.ellipse([40 + idx * 120, 620, 740 + idx * 100, 1320], fill=(*c1, 125))
+              od.ellipse([240 - idx * 70, 1060, 1020, 1820], fill=(*c2, 110))
+              ov = ov.filter(ImageFilter.GaussianBlur(95))
+              im = Image.alpha_composite(im.convert("RGBA"), ov)
+              fd = ImageDraw.Draw(im)
+              fd.rounded_rectangle([70, 1180, W - 70, 1680], radius=36, outline=(255, 215, 0, 180), width=5)
+              im.convert("RGB").save(out_file)
+              print(f"T2I SOURCE=rich-graphic line {idx}")
 
           def fmt_ass(t):
               h = int(t // 3600)
@@ -152,7 +175,6 @@ jobs:
               l_img = f"build_new/lines/scene_{idx}.png"
               l_clip = f"build_new/lines/clip_{idx}.mp4"
 
-              # Hindi voice + faster tempo
               try:
                   gTTS(text=hi_line, lang="hi", tld="co.in", slow=False).save(l_mp3)
                   subprocess.run([
@@ -173,26 +195,9 @@ jobs:
               )
               dur = max(1.6, float(probe.stdout.strip() or "2.5"))
 
-              # Text-to-image chain
-              if try_pollinations(en_line, l_img):
-                  print(f"T2I SOURCE=pollinations line {idx}")
-              elif try_gemini_imagen(en_line, l_img):
-                  print(f"T2I SOURCE=gemini-imagen line {idx}")
-              else:
-                  print(f"T2I SOURCE=fallback-graphic line {idx}")
-                  base_c, c1, c2 = palettes[idx % len(palettes)]
-                  im = Image.new("RGB", (W, H), base_c)
-                  ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                  od = ImageDraw.Draw(ov)
-                  od.ellipse([60 + idx * 140, 620, 720 + idx * 120, 1280], fill=(*c1, 120))
-                  od.ellipse([260 - idx * 80, 1080, 980, 1780], fill=(*c2, 105))
-                  ov = ov.filter(ImageFilter.GaussianBlur(120))
-                  im = Image.alpha_composite(im.convert("RGBA"), ov)
-                  fd = ImageDraw.Draw(im)
-                  fd.rounded_rectangle([70, 1180, W - 70, 1680], radius=36, outline=(255, 215, 0, 170), width=5)
-                  im.convert("RGB").save(l_img)
+              if not (try_gemini_image(en_line, l_img) or try_hf_image(en_line, l_img)):
+                  build_rich_graphic(idx, l_img)
 
-              # Word-by-word English/Roman captions synced to Hindi audio
               words = en_line.split()
               w_step = dur / max(len(words), 1)
               for w_i, w in enumerate(words):
@@ -275,6 +280,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f queue/ready_new/reel.mp4 queue/ready_new/script.txt 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "New Auto Post: Hindi voice + English captions + T2I chain"
+          git diff --cached --quiet || git commit -m "New Auto Post: Gemini image + rich per-line visuals"
           git pull --rebase origin main || true
           git push origin main || true
