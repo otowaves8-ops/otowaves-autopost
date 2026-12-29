@@ -47,7 +47,7 @@ jobs:
 
           if api_key:
               try:
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
                   prompt = (
                       "Return ONLY a JSON array of 3 objects for a motivational reel. "
                       "Each object must have 'hi' (short Hindi sentence in Devanagari, max 7 words) "
@@ -118,25 +118,31 @@ jobs:
           def try_hf_image(prompt_text, out_file):
               if not hf_token:
                   return False
+              url = "https://router.huggingface.co/v1/images/generations"
+              payload = json.dumps({
+                  "model": "black-forest-labs/FLUX.1-schnell",
+                  "prompt": f"cinematic vertical 9:16 {prompt_text}, vibrant lighting, no text",
+                  "size": "768x1344"
+              }).encode("utf-8")
               try:
-                  url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
-                  payload = json.dumps({
-                      "inputs": f"cinematic vertical 9:16 {prompt_text}, vibrant lighting, no text",
-                      "parameters": {"width": 768, "height": 1344}
-                  }).encode("utf-8")
                   req = urllib.request.Request(
                       url,
                       data=payload,
-                      headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"}
+                      headers={
+                          "Authorization": f"Bearer {hf_token}",
+                          "Content-Type": "application/json"
+                      }
                   )
-                  with urllib.request.urlopen(req, timeout=45) as resp:
-                      im = Image.open(io.BytesIO(resp.read()))
-                      save_cover_crop(im, out_file)
-                      print("T2I SOURCE=hf-flux")
-                      return True
+                  with urllib.request.urlopen(req, timeout=60) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  b64 = data["data"][0]["b64_json"]
+                  im = Image.open(io.BytesIO(base64.b64decode(b64)))
+                  save_cover_crop(im, out_file)
+                  print("T2I SOURCE=hf-router-v1")
+                  return True
               except Exception as e:
                   print("HF image failed:", e)
-              return False
+                  return False
 
           def build_rich_graphic(idx, out_file):
               base_c, c1, c2 = palettes[idx % len(palettes)]
