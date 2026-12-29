@@ -93,8 +93,12 @@ def publish_to_instagram(video_path: Path, caption: str) -> dict:
         env=env,
         capture_output=True,
         text=True,
-        check=True,
+        check=False,
     )
+    if res.stderr:
+        print(res.stderr, file=sys.stderr)
+    if res.returncode != 0:
+        raise RuntimeError(f"publish_v2.js failed ({res.returncode}): {res.stderr[-500:]}")
     out = (res.stdout or "").strip()
     if out:
         print(out)
