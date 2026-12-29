@@ -28,14 +28,13 @@ jobs:
         run: |
           mkdir -p queue/ready_new build_new
           python3 - << 'EOF'
-          import json, math, os, re, subprocess, textwrap, urllib.request
+          import json, math, os, re, subprocess, urllib.request
           from PIL import Image, ImageDraw, ImageFilter
           from gtts import gTTS
 
           os.makedirs("queue/ready_new", exist_ok=True)
           os.makedirs("build_new", exist_ok=True)
 
-          # 1. Fresh Script (optional Gemini if key present, else instant fallback)
           script_text = (
               "Sachchai hamesha shor nahi karti. "
               "Waqt ke saath har mehnat apna rang dikhati hai. "
@@ -61,9 +60,6 @@ jobs:
               except Exception as e:
                   print("Gemini fallback:", e)
 
-          print("SCRIPT:", script_text)
-
-          # 2. Voiceover audio
           mp3_path = "build_new/voice.mp3"
           wav_path = "build_new/voice.wav"
           try:
@@ -73,14 +69,12 @@ jobs:
               print("TTS fallback tone:", e)
               subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=220:duration=8", "-ar", "44100", "-ac", "1", wav_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-          # Get duration
           probe = subprocess.run(
               ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", wav_path],
               capture_output=True, text=True, check=True
           )
           duration = max(4.0, float(probe.stdout.strip() or "8.0"))
 
-          # 3. Vibrant Colored Image (1080x1920)
           W, H = 1080, 1920
           img = Image.new("RGB", (W, H), (18, 10, 36))
           draw = ImageDraw.Draw(img, "RGBA")
@@ -91,7 +85,6 @@ jobs:
               b = int(68 + 140 * (1 - t * 0.6))
               draw.line([(0, y), (W, y)], fill=(min(r,255), min(g,255), min(b,255)))
 
-          # Glowing colored orbs for rich depth
           orbs = [
               (240, 980, 340, (255, 70, 140, 95)),
               (840, 1180, 380, (0, 210, 255, 85)),
@@ -106,7 +99,6 @@ jobs:
           bg_path = "build_new/colored_bg.png"
           img.save(bg_path)
 
-          # 4. Word-by-word ASS subtitles (centered lower-middle, clean & bold)
           words = script_text.split()
           step = duration / max(len(words), 1)
           def fmt_ass(t):
@@ -138,7 +130,6 @@ jobs:
           with open(ass_path, "w", encoding="utf-8") as f:
               f.write("\n".join(ass_lines))
 
-          # 5. Render video: subtle animated colored image + MAXIMIZED animated gold wave at top + word-by-word text
           out_mp4 = "queue/ready_new/reel.mp4"
           fps = 30
           total_frames = int(math.ceil(duration * fps))
@@ -166,7 +157,6 @@ jobs:
 
           with open("queue/ready_new/script.txt", "w", encoding="utf-8") as f:
               f.write(script_text + "\n")
-          print("RENDERED:", out_mp4)
           EOF
 
       - name: Publish to Instagram Reels (only when enabled)
