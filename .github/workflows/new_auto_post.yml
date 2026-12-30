@@ -22,6 +22,9 @@ jobs:
           python3 -m pip install --upgrade pip -q
           pip install -q pillow gTTS requests
 
+      - name: Pick next book episode
+        run: python3 scripts/next_book_episode.py
+
       - name: Generate line-by-line visuals, Hindi voiceover and English captions
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -298,7 +301,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f queue/ready_new/reel.mp4 queue/ready_new/script.txt 2>/dev/null || true
+          git add -f queue/ready_new/reel.mp4 queue/ready_new/script.txt queue/ready_new/caption.txt queue/ready_v2/caption.txt queue/book_state.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "New Auto Post: Gemini image + rich per-line visuals"
           git pull --rebase origin main || true
           git push origin main || true
