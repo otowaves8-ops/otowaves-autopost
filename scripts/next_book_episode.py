@@ -73,6 +73,17 @@ def main():
 
     print(f"BOOK={book_title} | EPISODE={ep_num}/{len(episodes)} | PRODUCTION={PRODUCTION} | DIRECTOR={DIRECTOR}")
 
+
+    overlay_path = OUT_SCRIPT.parent.parent / "ready_v2" / "overlay.json"
+    overlay_path.write_text(json.dumps({
+        "episode": f"Episode {ep_num}",
+        "title": book_title,
+        "left_title": PRODUCTION.upper(),
+        "left_sub": "PRODUCTION",
+        "right_title": DIRECTOR.upper(),
+        "right_sub": "DIRECTOR",
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     state["index"] += 1
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

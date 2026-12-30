@@ -306,6 +306,15 @@ jobs:
           git pull --rebase origin main || true
           git push origin main || true
 
+      - name: Apply episode, title & credits overlay
+        run: |
+          if [ -f queue/ready_new/reel.mp4 ]; then
+            python3 scripts/apply_credits_overlay.py queue/ready_new/reel.mp4 queue/ready_new/reel_branded.mp4 && mv -f queue/ready_new/reel_branded.mp4 queue/ready_new/reel.mp4
+          fi
+          if [ -f queue/ready_v2/reel.mp4 ]; then
+            python3 scripts/apply_credits_overlay.py queue/ready_v2/reel.mp4 queue/ready_v2/reel_branded.mp4 && mv -f queue/ready_v2/reel_branded.mp4 queue/ready_v2/reel.mp4
+          fi
+
       - name: Stage reel into queue/ready_v2
         run: |
           mkdir -p queue/ready_v2
