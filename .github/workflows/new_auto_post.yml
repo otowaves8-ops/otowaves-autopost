@@ -317,6 +317,13 @@ jobs:
           git pull --rebase origin main || true
           git push origin main || true
 
+      - name: Ensure queue/ready_v2 exists before publish
+        run: |
+          pwd
+          mkdir -p queue/ready_v2
+          cp -f queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 || true
+          ls -la queue/ready_v2
+
       - name: Publish to Instagram
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
