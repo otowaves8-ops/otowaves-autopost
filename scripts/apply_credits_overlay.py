@@ -45,7 +45,7 @@ def main():
         # Episode 1 - Yellow Bold
         f"drawtext=text='{esc(meta['episode'])}'{font_opt}:fontcolor=#FFD400:fontsize=56:borderw=4:bordercolor=black@0.9:x=(w-text_w)/2:y=140",
         # Title - Bold Highlighted Box
-        f"drawbox=x=(w-860)/2:y=225:w=860:h=96:color=#FFD400@0.95:t=fill",
+        f"drawbox=x=60:y=225:w=iw-120:h=96:color=#FFD400@0.95:t=fill",
         f"drawtext=text='{esc(meta['title'])}'{font_opt}:fontcolor=#111111:fontsize=46:x=(w-text_w)/2:y=250",
         # Bottom-Left: OTOWAVES + PRODUCTION subtitle
         f"drawtext=text='{esc(meta['left_title'])}'{font_opt}:fontcolor=white:fontsize=34:borderw=3:bordercolor=black@0.85:x=48:y=h-145",
