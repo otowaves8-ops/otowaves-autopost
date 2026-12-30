@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = process.cwd();
-const READY_DIR = path.join(ROOT_DIR, 'queue', 'ready');
+const READY_DIR = path.join(ROOT_DIR, 'queue', 'ready_v2');
 const POSTED_DIR = path.join(ROOT_DIR, 'queue', 'posted');
 const QUEUE_FILE = path.join(ROOT_DIR, 'queue', 'queue.json');
 
