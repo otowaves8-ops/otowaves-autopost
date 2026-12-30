@@ -326,8 +326,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git rebase --abort 2>/dev/null || true
           git merge --abort 2>/dev/null || true
-          git checkout --theirs -- queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 2>/dev/null || true
-          git add -f queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 queue/ready_new/script.txt 2>/dev/null || true
+          # kept local staged ready_v2 reel
+          git add -f queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 queue/ready_v2/caption.txt queue/ready_v2/reel.txt queue/ready_v2/overlay.json queue/ready_new/script.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Stage ready_v2 reel"
           git pull --rebase -X theirs origin main || { git rebase --abort || true; git pull --no-rebase -X theirs origin main || true; }
           git push origin main || true
@@ -335,7 +335,7 @@ jobs:
         run: |
           pwd
           mkdir -p queue/ready_v2
-          cp -f queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 || true
+          test -f queue/ready_v2/reel.mp4 || cp -f queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4
           ls -la queue/ready_v2
 
       - name: Publish to Instagram
