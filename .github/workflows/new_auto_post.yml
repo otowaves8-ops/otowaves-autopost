@@ -201,8 +201,21 @@ jobs:
               )
               dur = max(1.6, float(probe.stdout.strip() or "2.5"))
 
-              if not (try_gemini_image(en_line, l_img) or try_hf_image(en_line, l_img)):
-                  build_rich_graphic(idx, l_img)
+              run_seed = int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 100 + idx
+              local_bg = f"assets/backgrounds/bg_{idx}.jpg"
+              if os.path.exists(local_bg):
+                  from PIL import Image
+                  save_cover_crop(Image.open(local_bg), l_img)
+                  print(f"T2I SOURCE=local-bg line {idx}")
+              else:
+                  try:
+                      from scripts.procedural_bg import generate_procedural_bg
+                      generate_procedural_bg(l_img, seed=run_seed, mode="hybrid")
+                      print(f"T2I SOURCE=procedural-bg line {idx}")
+                  except Exception as exc:
+                      print(f"PROCEDURAL FALLBACK ERR line {idx}: {exc}")
+                      if not (try_gemini_image(en_line, l_img) or try_hf_image(en_line, l_img)):
+                          build_rich_graphic(idx, l_img)
 
               words = en_line.split()
               w_step = dur / max(len(words), 1)
