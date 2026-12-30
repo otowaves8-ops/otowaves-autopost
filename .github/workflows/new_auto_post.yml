@@ -302,3 +302,15 @@ jobs:
           git diff --cached --quiet || git commit -m "New Auto Post: Gemini image + rich per-line visuals"
           git pull --rebase origin main || true
           git push origin main || true
+
+      - name: Stage reel into queue/ready_v2
+        run: |
+          mkdir -p queue/ready_v2
+          cp queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4
+
+      - name: Publish to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DRY_RUN: "false"
+        run: node scripts/publish_v2.js
