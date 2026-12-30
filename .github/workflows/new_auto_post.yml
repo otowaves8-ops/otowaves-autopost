@@ -312,11 +312,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f queue/ready_v2/reel.mp4
+          git rebase --abort 2>/dev/null || true
+          git merge --abort 2>/dev/null || true
+          git checkout --theirs -- queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 2>/dev/null || true
+          git add -f queue/ready_new/reel.mp4 queue/ready_v2/reel.mp4 queue/ready_new/script.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Stage ready_v2 reel"
-          git pull --rebase origin main || true
+          git pull --rebase -X theirs origin main || { git rebase --abort || true; git pull --no-rebase -X theirs origin main || true; }
           git push origin main || true
-
       - name: Ensure queue/ready_v2 exists before publish
         run: |
           pwd
