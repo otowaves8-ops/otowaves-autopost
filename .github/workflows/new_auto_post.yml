@@ -31,17 +31,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           mkdir -p queue/ready_new build_new/lines
-          python3 - << 'EOF'
-          import base64, io, json, math, os, re, subprocess, urllib.request
-          from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
-          from gtts import gTTS
-
-          os.makedirs("queue/ready_new", exist_ok=True)
-          os.makedirs("build_new/lines", exist_ok=True)
-
           python3 scripts/book_episode_engine.py --advance
-
-
       - name: Save outputs
         if: always()
         run: |
