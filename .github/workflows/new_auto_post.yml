@@ -52,7 +52,7 @@ jobs:
               try:
                   url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
                   prompt = (
-                      "Return ONLY a JSON array of 3 objects for a motivational reel. "
+                      "Return ONLY a JSON array of 3 objects for Episode 1 of the Hindi book Kachcha Chittha (Otowaves, Director Paarth Wadhwa), starting with a sharp 0-second hook. "
                       "Each object must have 'hi' (short Hindi sentence in Devanagari, max 7 words) "
                       "and 'en' (same meaning in clean Roman Hinglish/English ASCII, max 7 words, no emojis)."
                   )
