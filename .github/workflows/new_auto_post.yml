@@ -50,7 +50,7 @@ jobs:
 
           if api_key:
               try:
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+                  url = f"https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key={api_key}"
                   prompt = (
                       "Return ONLY a JSON array of 3 objects for Episode 1 of the Hindi book Kachcha Chittha (Otowaves, Director Paarth Wadhwa), starting with a sharp 0-second hook. "
                       "Each object must have 'hi' (short Hindi sentence in Devanagari, max 7 words) "
@@ -308,11 +308,32 @@ jobs:
 
       - name: Apply episode, title & credits overlay
         run: |
+          python3 - << 'PY'
+import json, pathlib, re
+cap = pathlib.Path("queue/ready_v2/caption.txt")
+ov = pathlib.Path("queue/ready_v2/overlay.json")
+meta = json.loads(ov.read_text(encoding="utf-8")) if ov.exists() else {}
+if cap.exists():
+    m = re.search(r"Episode:\s*([^\n]+)", cap.read_text(encoding="utf-8"))
+    if m:
+        mn = re.search(r"(\d+)", m.group(1))
+        if mn:
+            meta["episode"] = f"Episode {int(mn.group(1))}"
+meta.setdefault("title", "Kachcha Chittha")
+meta.setdefault("left_title", "OTOWAVES")
+meta.setdefault("left_sub", "PRODUCTION")
+meta.setdefault("right_title", "PAARTH WADHWA")
+meta.setdefault("right_sub", "DIRECTOR")
+ov.parent.mkdir(parents=True, exist_ok=True)
+ov.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY
           if [ -f queue/ready_new/reel.mp4 ]; then
-            python3 scripts/apply_credits_overlay.py queue/ready_new/reel.mp4 queue/ready_new/reel_branded.mp4 && mv -f queue/ready_new/reel_branded.mp4 queue/ready_new/reel.mp4
+            python3 scripts/apply_credits_overlay.py queue/ready_new/reel.mp4 queue/ready_new/reel_branded.mp4
+            mv -f queue/ready_new/reel_branded.mp4 queue/ready_new/reel.mp4
           fi
           if [ -f queue/ready_v2/reel.mp4 ]; then
-            python3 scripts/apply_credits_overlay.py queue/ready_v2/reel.mp4 queue/ready_v2/reel_branded.mp4 && mv -f queue/ready_v2/reel_branded.mp4 queue/ready_v2/reel.mp4
+            python3 scripts/apply_credits_overlay.py queue/ready_v2/reel.mp4 queue/ready_v2/reel_branded.mp4
+            mv -f queue/ready_v2/reel_branded.mp4 queue/ready_v2/reel.mp4
           fi
 
       - name: Stage reel into queue/ready_v2
