@@ -247,7 +247,7 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
         dur = synth_tts(text_hi, mp3_p, wav_p)
         build_bg_image(ep_num, i, img_p)
 
-        sub_label = to_ascii_caption_line(text_hi, f"Ep {ep_num} Line {i + 1}")
+        sub_label = to_ascii_caption_line(text_hi, f"Ep {ep_num}")
         words = [w for w in sub_label.split() if w] or [f"Ep{ep_num}"]
         step = dur / len(words)
         for wi, w in enumerate(words):
@@ -290,7 +290,7 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
         "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Default,DejaVu Sans,76,&H00FFD700,&H00FFFFFF,&H00000000,&H99000000,-1,0,0,0,100,100,2,0,1,6,4,2,60,60,390,1",
+        "Style: Default,Noto Sans Devanagari,72,&H00FFD700,&H00FFFFFF,&H00000000,&H99000000,-1,0,0,0,100,100,2,0,1,6,4,2,60,60,390,1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
