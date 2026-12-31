@@ -140,15 +140,23 @@ def to_ascii_caption_line(text: str, fallback: str) -> str:
 
 
 def find_font() -> str:
-    for p in (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    candidates = [
         "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    ):
+        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+        "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ]
+    for p in candidates:
         if os.path.exists(p):
             return p
+    for base in ("/usr/share/fonts/truetype/noto", "/usr/share/fonts/truetype"):
+        bp = pathlib.Path(base)
+        if bp.exists():
+            for fp in sorted(bp.rglob("*.ttf")):
+                name = fp.name.lower()
+                if "devanagari" in name or "lohit" in name or "noto" in name:
+                    return str(fp)
     return ""
-
 
 def esc_drawtext(s: str) -> str:
     return (
