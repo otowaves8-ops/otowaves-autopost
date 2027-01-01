@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
 Otowaves Book Episode Engine
-- GIF-first background priority
+- GIF-first background priority with non-repeating random selection
 - Series-wise one-paragraph-per-episode (no duration cap)
-- Paragraph emotion detection (tense, comedy, emotional, dramatic)
-- Emotion-shaped TTS voice + story-matched BGM ducking
+- Natural human-like voice (no harsh pitch shifting)
+- Real assets/bgm/* only (zero synthetic BGM)
 """
 
 import argparse
+import asyncio
 import json
 import math
 import os
 import pathlib
+import random
 import re
 import shutil
 import subprocess
@@ -39,29 +41,10 @@ HEADING_RE = re.compile(
     re.IGNORECASE,
 )
 
-EMOTION_RULES: Dict[str, Tuple[List[str], Dict[str, float]]] = {
-    "tense": (
-        [
-            "डर", "खौफ", "दहशत", "खतरा", "साजिश", "अंधेरा", "शीशे", "लाश", "खून",
-            "पुलिस", "छुपा", "भाग", "सन्नाटा", "आवाज", "दस्तक", "रहस्य", "धोखा",
-            "fear", "dark", "blood", "kill", "trap", "secret", "gun", "shadow",
-        ],
-        {"pitch": 0.95, "tempo": 0.96, "bgm_db": -12.0, "bass_g": 4.5},
-    ),
-    "comedy": (
-        [
-            "हंस", "हँसी", "मजाक", "मज़ाक", "पागल", "बेवकूफ", "जुगाड़", "कॉमेडी",
-            "चटपटा", "नौटंकी", "उल्टा", "ठहाका", "funny", "joke", "crazy", "laugh",
-        ],
-        {"pitch": 1.03, "tempo": 1.03, "bgm_db": -11.5, "bass_g": 1.5},
-    ),
-    "emotional": (
-        [
-            "आंसू", "रोया", "रोना", "दर्द", "याद", "माँ", "पिता", "अकेला", "दिल",
-            "टूटा", "विदा", "मोहब्बत", "प्यार", "sad", "cry", "tears", "heart",
-        ],
-        {"pitch": 0.98, "tempo": 0.90, "bgm_db": -12.5, "bass_g": 2.0},
-    ),
+EMOTION_KEYWORDS: Dict[str, List[str]] = {
+    "tense": ["डर", "खौफ", "दहशत", "खतरा", "साजिश", "अंधेरा", "शीशे", "लाश", "खून", "पुलिस", "रहस्य"],
+    "comedy": ["हंस", "हँसी", "मजाक", "मज़ाक", "पागल", "जुगाड़", "कॉमेडी", "ठहाका"],
+    "emotional": ["आंसू", "रोया", "रोना", "दर्द", "याद", "माँ", "पिता", "अकेला", "दिल", "टूटा"],
 }
 
 
@@ -75,9 +58,7 @@ def clean_text(text: str) -> str:
 
 def read_json(path: pathlib.Path) -> Dict[str, object]:
     data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError(f"Invalid JSON object in {path}")
-    return data
+    return data if isinstance(data, dict) else {}
 
 
 def write_json(path: pathlib.Path, data: Dict[str, object]) -> None:
@@ -101,11 +82,9 @@ def resolve_book_path(state: Dict[str, object], explicit_book: Optional[str]) ->
                 if c.exists() and c.is_file():
                     return c
 
-    if BOOKS_DIR.exists():
-        txt_files = sorted(p for p in BOOKS_DIR.glob("*.txt") if p.stat().st_size > 0)
-        if txt_files:
-            return txt_files[0]
-
+    txt_files = sorted(p for p in BOOKS_DIR.glob("*.txt") if p.stat().st_size > 0)
+    if txt_files:
+        return txt_files[0]
     raise FileNotFoundError(f"No non-empty book .txt file found in {BOOKS_DIR}")
 
 
@@ -130,21 +109,17 @@ def parse_book_episodes(book_path: pathlib.Path) -> List[Dict[str, object]]:
     for i, ln in enumerate(lines):
         m = HEADING_RE.match(ln)
         if m:
-            ep_num = int(m.group(1))
-            ep_title = clean_text(m.group(2) or f"Episode {ep_num}")
-            markers.append((i, ep_num, ep_title))
+            markers.append((i, int(m.group(1)), clean_text(m.group(2) or f"Episode {m.group(1)}")))
 
     episodes: List[Dict[str, object]] = []
     if markers:
         for idx, (start_i, ep_num, ep_title) in enumerate(markers):
             end_i = markers[idx + 1][0] if idx + 1 < len(markers) else len(lines)
-            body = "\n".join(lines[start_i + 1 : end_i]).strip()
-            para = body_to_single_paragraph(body)
+            para = body_to_single_paragraph("\n".join(lines[start_i + 1 : end_i]))
             if para:
                 episodes.append({"ep": ep_num, "title": ep_title, "paragraph": para})
     else:
-        blocks = [b.strip() for b in re.split(r"\n\s*(?:-{3,}|={3,})\s*\n|\n{2,}", raw) if b.strip()]
-        for i, blk in enumerate(blocks):
+        for i, blk in enumerate(re.split(r"\n\s*(?:-{3,}|={3,})\s*\n|\n{2,}", raw)):
             para = body_to_single_paragraph(blk)
             if para:
                 episodes.append({"ep": i, "title": f"Part {i}", "paragraph": para})
@@ -156,91 +131,77 @@ def parse_book_episodes(book_path: pathlib.Path) -> List[Dict[str, object]]:
 
 def detect_emotion(paragraph: str) -> str:
     low = paragraph.lower()
-    scores = {k: 0 for k in EMOTION_RULES}
-    for mood, (keywords, _) in EMOTION_RULES.items():
-        for kw in keywords:
-            if kw in low:
-                scores[mood] += 1
+    scores = {k: sum(1 for kw in kws if kw in low) for k, kws in EMOTION_KEYWORDS.items()}
     best_mood, best_score = max(scores.items(), key=lambda kv: kv[1])
     return best_mood if best_score > 0 else "dramatic"
 
 
-def build_bgm_track(mood: str, dur: float, out_bgm: pathlib.Path) -> pathlib.Path:
-    """Pick custom BGM from assets/bgm/<mood>.* if present, else synthesize mood BGM."""
-    out_bgm.parent.mkdir(parents=True, exist_ok=True)
-    if BGM_DIR.exists():
-        for ext in (".mp3", ".wav", ".m4a", ".ogg"):
-            matches = sorted(BGM_DIR.glob(f"{mood}*{ext}"))
-            if matches:
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(matches[0]),
-                        "-t", f"{dur:.2f}", "-ar", "44100", "-ac", "1", str(out_bgm),
-                    ],
-                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                )
-                return out_bgm
-
-    if mood == "tense":
-        expr = "0.22*sin(2*PI*55*t)*(0.5+0.5*sin(2*PI*0.35*t)) + 0.12*sin(2*PI*116.54*t)"
-    elif mood == "comedy":
-        expr = "0.18*sin(2*PI*261.63*t)*abs(sin(2*PI*2.2*t)) + 0.12*sin(2*PI*392.0*t)*abs(sin(2*PI*1.1*t))"
-    elif mood == "emotional":
-        expr = "0.18*sin(2*PI*146.83*t) + 0.12*sin(2*PI*220.0*t)*(0.6+0.4*sin(2*PI*0.25*t))"
-    else:
-        expr = "0.15*sin(2*PI*98.0*t) + 0.08*sin(2*PI*146.83*t)"
-
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-f", "lavfi",
-            "-i", f"aevalsrc='{expr}':s=44100:d={dur:.2f}",
-            "-af", "lowpass=f=1800,afade=t=in:st=0:d=1.2,afade=t=out:st=" + f"{max(0.0, dur-1.5):.2f}:d=1.5",
-            "-ar", "44100", "-ac", "1", str(out_bgm),
-        ],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-    return out_bgm
+def find_real_bgm(mood: str) -> Optional[pathlib.Path]:
+    if not BGM_DIR.exists():
+        return None
+    exts = (".mp3", ".wav", ".m4a", ".ogg")
+    for pattern in (f"{mood}*", "*"):
+        for p in sorted(BGM_DIR.iterdir()):
+            if p.is_file() and p.suffix.lower() in exts and p.stat().st_size > 0:
+                if pattern == "*" or p.stem.lower().startswith(mood):
+                    return p
+    return None
 
 
-def synth_paragraph_audio(paragraph: str, mood: str, work_dir: pathlib.Path) -> Tuple[pathlib.Path, float]:
+def try_edge_tts(text: str, out_mp3: pathlib.Path, mood: str) -> bool:
+    try:
+        import edge_tts  # type: ignore
+    except Exception:
+        return False
+
+    rate_map = {"tense": "-2%", "comedy": "+4%", "emotional": "-6%", "dramatic": "0%"}
+    rate = rate_map.get(mood, "0%")
+
+    async def _run() -> None:
+        communicate = edge_tts.Communicate(text=text, voice="hi-IN-MadhurNeural", rate=rate)
+        await communicate.save(str(out_mp3))
+
+    try:
+        asyncio.run(_run())
+        return out_mp3.exists() and out_mp3.stat().st_size > 0
+    except Exception:
+        return False
+
+
+def synth_human_audio(paragraph: str, mood: str, work_dir: pathlib.Path) -> Tuple[pathlib.Path, float]:
     work_dir.mkdir(parents=True, exist_ok=True)
-    cfg = EMOTION_RULES.get(mood, ("", {"pitch": 1.0, "tempo": 0.96, "bgm_db": -12.5, "bass_g": 2.5}))[1]
-    pitch = cfg["pitch"]
-    tempo = cfg["tempo"]
-    bgm_db = cfg["bgm_db"]
-    bass_g = cfg["bass_g"]
-
     sentences = [clean_text(s) for s in re.split(r"(?<=[।.!?])\s+", paragraph) if clean_text(s)]
     segments = sentences or [paragraph]
+
+    tempo_map = {"tense": 0.98, "comedy": 1.03, "emotional": 0.94, "dramatic": 0.99}
+    tempo = tempo_map.get(mood, 0.99)
 
     part_wavs: List[pathlib.Path] = []
     for idx, seg in enumerate(segments):
         mp3_p = work_dir / f"seg_{idx}.mp3"
         wav_p = work_dir / f"seg_{idx}.wav"
-        try:
+        used_edge = try_edge_tts(seg, mp3_p, mood)
+        if not used_edge:
             gTTS(text=seg, lang="hi", tld="co.in", slow=False).save(str(mp3_p))
-            # Emotion-shaped voice: asetrate shifts pitch, atempo restores natural cadence
-            rate_hz = int(44100 * pitch)
-            rel_tempo = max(0.5, min(2.0, tempo / pitch))
-            af = (
-                f"asetrate={rate_hz},aresample=44100,atempo={rel_tempo:.3f},"
-                f"equalizer=f=180:width_type=o:w=1.5:g={bass_g},"
-                f"loudnorm=I=-16:TP=-1.5:LRA=11"
-            )
-            subprocess.run(
-                ["ffmpeg", "-y", "-i", str(mp3_p), "-af", af, "-ar", "44100", "-ac", "1", str(wav_p)],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
-        except Exception:
-            dur_fb = max(2.5, len(seg) * 0.065)
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={dur_fb:.2f}",
-                    "-ar", "44100", "-ac", "1", str(wav_p),
-                ],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
+
+        af = f"atempo={tempo:.2f},loudnorm=I=-16:TP=-1.5:LRA=11"
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(mp3_p), "-af", af, "-ar", "44100", "-ac", "1", str(wav_p)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
         part_wavs.append(wav_p)
+
+        # Natural short breath pause between sentences
+        pause_dur = 0.45 if mood == "emotional" else (0.32 if mood == "tense" else 0.22)
+        pause_wav = work_dir / f"pause_{idx}.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=mono",
+                "-t", f"{pause_dur:.2f}", "-c:a", "pcm_s16le", str(pause_wav),
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        part_wavs.append(pause_wav)
 
     concat_txt = work_dir / "voice_concat.txt"
     concat_txt.write_text("".join(f"file '{w.resolve()}'\n" for w in part_wavs), encoding="utf-8")
@@ -256,16 +217,20 @@ def synth_paragraph_audio(paragraph: str, mood: str, work_dir: pathlib.Path) -> 
     )
     dur = max(1.0, float(probe.stdout.strip()))
 
-    bgm_wav = build_bgm_track(mood, dur, work_dir / "bgm_full.wav")
+    bgm_file = find_real_bgm(mood)
+    if bgm_file is None:
+        return voice_wav, dur
+
     mixed_wav = work_dir / "final_mix.wav"
     fc = (
         f"[0:a]volume=1.0[v];"
-        f"[1:a]volume={bgm_db}dB[b];"
+        f"[1:a]volume=-15dB[b];"
         f"[v][b]amix=inputs=2:duration=first:normalize=0:dropout_transition=2,loudnorm=I=-15:TP=-1.5:LRA=11[out]"
     )
     subprocess.run(
         [
-            "ffmpeg", "-y", "-i", str(voice_wav), "-i", str(bgm_wav),
+            "ffmpeg", "-y", "-i", str(voice_wav),
+            "-stream_loop", "-1", "-i", str(bgm_file),
             "-filter_complex", fc, "-map", "[out]", "-ar", "44100", "-ac", "1", str(mixed_wav),
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -328,13 +293,14 @@ def list_priority_gifs() -> List[pathlib.Path]:
     )
 
 
-def pick_bg_media(series_idx: int) -> Tuple[str, Optional[pathlib.Path]]:
+def pick_bg_media(last_gif: str) -> Tuple[str, Optional[pathlib.Path]]:
     gifs = list_priority_gifs()
     if gifs:
-        return "gif", gifs[series_idx % len(gifs)]
+        pool = [g for g in gifs if g.name != last_gif] or gifs
+        return "gif", random.choice(pool)
     jpgs = sorted(BG_DIR.glob("bg_*.jpg")) if BG_DIR.exists() else []
     if jpgs:
-        return "jpg", jpgs[series_idx % len(jpgs)]
+        return "jpg", random.choice(jpgs)
     return "proc", None
 
 
@@ -363,7 +329,7 @@ def build_karaoke_events(total_dur: float, paragraph: str) -> List[str]:
     return events
 
 
-def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: int, series_idx: int) -> None:
+def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: int, series_idx: int, last_gif: str) -> str:
     ep_num = int(ep["ep"])
     ep_title = clean_text(str(ep["title"]))
     paragraph = clean_text(str(ep["paragraph"]))
@@ -376,16 +342,17 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
     work_dir.mkdir(parents=True, exist_ok=True)
     READY_NEW.mkdir(parents=True, exist_ok=True)
 
-    mixed_wav, dur = synth_paragraph_audio(paragraph, mood, work_dir)
-    kind, media_path = pick_bg_media(series_idx)
-    print(f"EP_RENDER mood={mood} bg_kind={kind} bg_file={media_path.name if media_path else 'proc'} dur={dur:.2f}s")
+    audio_wav, dur = synth_human_audio(paragraph, mood, work_dir)
+    kind, media_path = pick_bg_media(last_gif)
+    bgm_used = find_real_bgm(mood)
+    print(f"EP_RENDER mood={mood} bg_kind={kind} bg_file={media_path.name if media_path else 'proc'} bgm={bgm_used.name if bgm_used else 'none'} dur={dur:.2f}s")
 
     merged_p = BUILD_DIR / "merged.mp4"
     if kind == "gif" and media_path is not None:
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p"
         cmd = [
             "ffmpeg", "-y", "-ignore_loop", "0", "-stream_loop", "-1", "-i", str(media_path),
-            "-i", str(mixed_wav), "-vf", vf, "-map", "0:v", "-map", "1:a",
+            "-i", str(audio_wav), "-vf", vf, "-map", "0:v", "-map", "1:a",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(merged_p),
         ]
@@ -406,7 +373,7 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
         frames = max(1, int(math.ceil(dur * FPS)))
         vf = f"scale=1220:2168,zoompan=z='1.0+0.03*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p"
         cmd = [
-            "ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-i", str(mixed_wav),
+            "ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-i", str(audio_wav),
             "-vf", vf, "-map", "0:v", "-map", "1:a",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(merged_p),
@@ -481,6 +448,7 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
         "episode": f"Episode {ep_num}",
         "title": book_title,
         "emotion": mood,
+        "bgm": bgm_used.name if bgm_used else "none",
         "duration_sec": round(dur, 2),
         "bg_kind": kind,
         "bg_file": media_path.name if media_path else "proc",
@@ -490,10 +458,11 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
     (READY_V2 / "reel.txt").write_text(caption, encoding="utf-8")
     (READY_NEW / "caption.txt").write_text(caption, encoding="utf-8")
     (READY_NEW / "script.txt").write_text(paragraph + "\n", encoding="utf-8")
+    return media_path.name if media_path else ""
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Emotion-aware series-wise book reel engine")
+    parser = argparse.ArgumentParser(description="Natural-voice non-repeating GIF book reel engine")
     parser.add_argument("--book", default="", help="Optional book filename inside incoming_books/")
     parser.add_argument("--reset", action="store_true", help="Reset state index to 0")
     parser.add_argument("--advance", action="store_true", help="Advance state index after rendering")
@@ -509,11 +478,14 @@ def main() -> int:
 
     idx = int(state.get("index", 0)) % len(episodes)
     ep = episodes[idx]
+    last_gif = str(state.get("last_gif", ""))
 
-    render_episode(book_path, ep, len(episodes), idx)
+    picked_gif = render_episode(book_path, ep, len(episodes), idx, last_gif)
 
     if args.advance:
         state["index"] = (idx + 1) % len(episodes)
+    if picked_gif:
+        state["last_gif"] = picked_gif
     state["current_book"] = book_path.name
     state["active_book"] = book_path.name
     write_json(STATE_PATH, state)
