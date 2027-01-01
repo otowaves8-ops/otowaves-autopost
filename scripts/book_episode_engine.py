@@ -46,21 +46,21 @@ EMOTION_RULES: Dict[str, Tuple[List[str], Dict[str, float]]] = {
             "पुलिस", "छुपा", "भाग", "सन्नाटा", "आवाज", "दस्तक", "रहस्य", "धोखा",
             "fear", "dark", "blood", "kill", "trap", "secret", "gun", "shadow",
         ],
-        {"pitch": 0.94, "tempo": 1.06, "bgm_db": -16.0, "bass_g": 4.5},
+        {"pitch": 0.95, "tempo": 0.96, "bgm_db": -12.0, "bass_g": 4.5},
     ),
     "comedy": (
         [
             "हंस", "हँसी", "मजाक", "मज़ाक", "पागल", "बेवकूफ", "जुगाड़", "कॉमेडी",
             "चटपटा", "नौटंकी", "उल्टा", "ठहाका", "funny", "joke", "crazy", "laugh",
         ],
-        {"pitch": 1.06, "tempo": 1.16, "bgm_db": -15.0, "bass_g": 1.5},
+        {"pitch": 1.03, "tempo": 1.03, "bgm_db": -11.5, "bass_g": 1.5},
     ),
     "emotional": (
         [
             "आंसू", "रोया", "रोना", "दर्द", "याद", "माँ", "पिता", "अकेला", "दिल",
             "टूटा", "विदा", "मोहब्बत", "प्यार", "sad", "cry", "tears", "heart",
         ],
-        {"pitch": 0.97, "tempo": 0.98, "bgm_db": -17.5, "bass_g": 2.0},
+        {"pitch": 0.98, "tempo": 0.90, "bgm_db": -12.5, "bass_g": 2.0},
     ),
 }
 
@@ -194,7 +194,7 @@ def build_bgm_track(mood: str, dur: float, out_bgm: pathlib.Path) -> pathlib.Pat
         [
             "ffmpeg", "-y", "-f", "lavfi",
             "-i", f"aevalsrc='{expr}':s=44100:d={dur:.2f}",
-            "-af", "lowpass=f=900,afade=t=in:st=0:d=1.2,afade=t=out:st=" + f"{max(0.0, dur-1.5):.2f}:d=1.5",
+            "-af", "lowpass=f=1800,afade=t=in:st=0:d=1.2,afade=t=out:st=" + f"{max(0.0, dur-1.5):.2f}:d=1.5",
             "-ar", "44100", "-ac", "1", str(out_bgm),
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -204,7 +204,7 @@ def build_bgm_track(mood: str, dur: float, out_bgm: pathlib.Path) -> pathlib.Pat
 
 def synth_paragraph_audio(paragraph: str, mood: str, work_dir: pathlib.Path) -> Tuple[pathlib.Path, float]:
     work_dir.mkdir(parents=True, exist_ok=True)
-    cfg = EMOTION_RULES.get(mood, ("", {"pitch": 1.0, "tempo": 1.08, "bgm_db": -16.5, "bass_g": 2.5}))[1]
+    cfg = EMOTION_RULES.get(mood, ("", {"pitch": 1.0, "tempo": 0.96, "bgm_db": -12.5, "bass_g": 2.5}))[1]
     pitch = cfg["pitch"]
     tempo = cfg["tempo"]
     bgm_db = cfg["bgm_db"]
@@ -261,7 +261,7 @@ def synth_paragraph_audio(paragraph: str, mood: str, work_dir: pathlib.Path) -> 
     fc = (
         f"[0:a]volume=1.0[v];"
         f"[1:a]volume={bgm_db}dB[b];"
-        f"[v][b]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-15:TP=-1.5:LRA=11[out]"
+        f"[v][b]amix=inputs=2:duration=first:normalize=0:dropout_transition=2,loudnorm=I=-15:TP=-1.5:LRA=11[out]"
     )
     subprocess.run(
         [
