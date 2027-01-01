@@ -1,0 +1,6 @@
+file '/workspaces/otowaves-autopost/build_new/ep_work/seg_0.wav'
+file '/workspaces/otowaves-autopost/build_new/ep_work/seg_1.wav'
+file '/workspaces/otowaves-autopost/build_new/ep_work/seg_2.wav'
+file '/workspaces/otowaves-autopost/build_new/ep_work/seg_3.wav'
+file '/workspaces/otowaves-autopost/build_new/ep_work/seg_4.wav'
+file '/workspaces/otowaves-autopost/build_new/ep_work/seg_5.wav'

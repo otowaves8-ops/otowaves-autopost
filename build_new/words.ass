@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Noto Sans Devanagari,62,&H00FFFFFF,&H0000D4FF,&H00000000,&HB8000000,-1,0,0,0,100,100,0,0,3,14,0,2,50,50,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.22,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}पूरे{\c&HFFFFFF&\b0} शहर में नाकेबंदी
+Dialogue: 0,0:00:00.22,0:00:00.44,Karaoke,,0,0,0,,पूरे {\c&H00D4FF&\b1}शहर{\c&HFFFFFF&\b0} में नाकेबंदी
+Dialogue: 0,0:00:00.44,0:00:00.65,Karaoke,,0,0,0,,पूरे शहर {\c&H00D4FF&\b1}में{\c&HFFFFFF&\b0} नाकेबंदी
+Dialogue: 0,0:00:00.65,0:00:00.87,Karaoke,,0,0,0,,पूरे शहर में {\c&H00D4FF&\b1}नाकेबंदी{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:00.87,0:00:01.09,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}लग{\c&HFFFFFF&\b0} चुकी थी और
+Dialogue: 0,0:00:01.09,0:00:01.31,Karaoke,,0,0,0,,लग {\c&H00D4FF&\b1}चुकी{\c&HFFFFFF&\b0} थी और
+Dialogue: 0,0:00:01.31,0:00:01.52,Karaoke,,0,0,0,,लग चुकी {\c&H00D4FF&\b1}थी{\c&HFFFFFF&\b0} और
+Dialogue: 0,0:00:01.52,0:00:01.74,Karaoke,,0,0,0,,लग चुकी थी {\c&H00D4FF&\b1}और{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:01.74,0:00:01.96,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}हर{\c&HFFFFFF&\b0} चौराहे पर खाकी
+Dialogue: 0,0:00:01.96,0:00:02.18,Karaoke,,0,0,0,,हर {\c&H00D4FF&\b1}चौराहे{\c&HFFFFFF&\b0} पर खाकी
+Dialogue: 0,0:00:02.18,0:00:02.39,Karaoke,,0,0,0,,हर चौराहे {\c&H00D4FF&\b1}पर{\c&HFFFFFF&\b0} खाकी
+Dialogue: 0,0:00:02.39,0:00:02.61,Karaoke,,0,0,0,,हर चौराहे पर {\c&H00D4FF&\b1}खाकी{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:02.61,0:00:02.83,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}वर्दी{\c&HFFFFFF&\b0} का साया था।
+Dialogue: 0,0:00:02.83,0:00:03.05,Karaoke,,0,0,0,,वर्दी {\c&H00D4FF&\b1}का{\c&HFFFFFF&\b0} साया था।
+Dialogue: 0,0:00:03.05,0:00:03.26,Karaoke,,0,0,0,,वर्दी का {\c&H00D4FF&\b1}साया{\c&HFFFFFF&\b0} था।
+Dialogue: 0,0:00:03.26,0:00:03.48,Karaoke,,0,0,0,,वर्दी का साया {\c&H00D4FF&\b1}था।{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:03.48,0:00:03.70,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}कालू{\c&HFFFFFF&\b0} भीगी ईंटों की
+Dialogue: 0,0:00:03.70,0:00:03.92,Karaoke,,0,0,0,,कालू {\c&H00D4FF&\b1}भीगी{\c&HFFFFFF&\b0} ईंटों की
+Dialogue: 0,0:00:03.92,0:00:04.13,Karaoke,,0,0,0,,कालू भीगी {\c&H00D4FF&\b1}ईंटों{\c&HFFFFFF&\b0} की
+Dialogue: 0,0:00:04.13,0:00:04.35,Karaoke,,0,0,0,,कालू भीगी ईंटों {\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:04.35,0:00:04.57,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}दीवार{\c&HFFFFFF&\b0} से सटा खड़ा
+Dialogue: 0,0:00:04.57,0:00:04.79,Karaoke,,0,0,0,,दीवार {\c&H00D4FF&\b1}से{\c&HFFFFFF&\b0} सटा खड़ा
+Dialogue: 0,0:00:04.79,0:00:05.00,Karaoke,,0,0,0,,दीवार से {\c&H00D4FF&\b1}सटा{\c&HFFFFFF&\b0} खड़ा
+Dialogue: 0,0:00:05.00,0:00:05.22,Karaoke,,0,0,0,,दीवार से सटा {\c&H00D4FF&\b1}खड़ा{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:05.22,0:00:05.44,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}अपनी{\c&HFFFFFF&\b0} तेज़ धड़कनों को
+Dialogue: 0,0:00:05.44,0:00:05.66,Karaoke,,0,0,0,,अपनी {\c&H00D4FF&\b1}तेज़{\c&HFFFFFF&\b0} धड़कनों को
+Dialogue: 0,0:00:05.66,0:00:05.87,Karaoke,,0,0,0,,अपनी तेज़ {\c&H00D4FF&\b1}धड़कनों{\c&HFFFFFF&\b0} को
+Dialogue: 0,0:00:05.87,0:00:06.09,Karaoke,,0,0,0,,अपनी तेज़ धड़कनों {\c&H00D4FF&\b1}को{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:06.09,0:00:06.31,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}रोकने{\c&HFFFFFF&\b0} की कोशिश कर
+Dialogue: 0,0:00:06.31,0:00:06.53,Karaoke,,0,0,0,,रोकने {\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0} कोशिश कर
+Dialogue: 0,0:00:06.53,0:00:06.74,Karaoke,,0,0,0,,रोकने की {\c&H00D4FF&\b1}कोशिश{\c&HFFFFFF&\b0} कर
+Dialogue: 0,0:00:06.74,0:00:06.96,Karaoke,,0,0,0,,रोकने की कोशिश {\c&H00D4FF&\b1}कर{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:06.96,0:00:07.18,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}रहा{\c&HFFFFFF&\b0} था। वह चुपचाप
+Dialogue: 0,0:00:07.18,0:00:07.40,Karaoke,,0,0,0,,रहा {\c&H00D4FF&\b1}था।{\c&HFFFFFF&\b0} वह चुपचाप
+Dialogue: 0,0:00:07.40,0:00:07.61,Karaoke,,0,0,0,,रहा था। {\c&H00D4FF&\b1}वह{\c&HFFFFFF&\b0} चुपचाप
+Dialogue: 0,0:00:07.61,0:00:07.83,Karaoke,,0,0,0,,रहा था। वह {\c&H00D4FF&\b1}चुपचाप{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:07.83,0:00:08.05,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}भागकर{\c&HFFFFFF&\b0} अपने बचपन के
+Dialogue: 0,0:00:08.05,0:00:08.27,Karaoke,,0,0,0,,भागकर {\c&H00D4FF&\b1}अपने{\c&HFFFFFF&\b0} बचपन के
+Dialogue: 0,0:00:08.27,0:00:08.48,Karaoke,,0,0,0,,भागकर अपने {\c&H00D4FF&\b1}बचपन{\c&HFFFFFF&\b0} के
+Dialogue: 0,0:00:08.48,0:00:08.70,Karaoke,,0,0,0,,भागकर अपने बचपन {\c&H00D4FF&\b1}के{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:08.70,0:00:08.92,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}दोस्त{\c&HFFFFFF&\b0} नीलू के सैलून
+Dialogue: 0,0:00:08.92,0:00:09.14,Karaoke,,0,0,0,,दोस्त {\c&H00D4FF&\b1}नीलू{\c&HFFFFFF&\b0} के सैलून
+Dialogue: 0,0:00:09.14,0:00:09.35,Karaoke,,0,0,0,,दोस्त नीलू {\c&H00D4FF&\b1}के{\c&HFFFFFF&\b0} सैलून
+Dialogue: 0,0:00:09.35,0:00:09.57,Karaoke,,0,0,0,,दोस्त नीलू के {\c&H00D4FF&\b1}सैलून{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:09.57,0:00:09.79,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}में{\c&HFFFFFF&\b0} पहुँचा। नीलू ने
+Dialogue: 0,0:00:09.79,0:00:10.01,Karaoke,,0,0,0,,में {\c&H00D4FF&\b1}पहुँचा।{\c&HFFFFFF&\b0} नीलू ने
+Dialogue: 0,0:00:10.01,0:00:10.22,Karaoke,,0,0,0,,में पहुँचा। {\c&H00D4FF&\b1}नीलू{\c&HFFFFFF&\b0} ने
+Dialogue: 0,0:00:10.22,0:00:10.44,Karaoke,,0,0,0,,में पहुँचा। नीलू {\c&H00D4FF&\b1}ने{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:10.44,0:00:10.66,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}बिना{\c&HFFFFFF&\b0} कुछ पूछे तुरंत
+Dialogue: 0,0:00:10.66,0:00:10.88,Karaoke,,0,0,0,,बिना {\c&H00D4FF&\b1}कुछ{\c&HFFFFFF&\b0} पूछे तुरंत
+Dialogue: 0,0:00:10.88,0:00:11.09,Karaoke,,0,0,0,,बिना कुछ {\c&H00D4FF&\b1}पूछे{\c&HFFFFFF&\b0} तुरंत
+Dialogue: 0,0:00:11.09,0:00:11.31,Karaoke,,0,0,0,,बिना कुछ पूछे {\c&H00D4FF&\b1}तुरंत{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:11.31,0:00:11.53,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}लोहे{\c&HFFFFFF&\b0} का शटर नीचे
+Dialogue: 0,0:00:11.53,0:00:11.75,Karaoke,,0,0,0,,लोहे {\c&H00D4FF&\b1}का{\c&HFFFFFF&\b0} शटर नीचे
+Dialogue: 0,0:00:11.75,0:00:11.96,Karaoke,,0,0,0,,लोहे का {\c&H00D4FF&\b1}शटर{\c&HFFFFFF&\b0} नीचे
+Dialogue: 0,0:00:11.96,0:00:12.18,Karaoke,,0,0,0,,लोहे का शटर {\c&H00D4FF&\b1}नीचे{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:12.18,0:00:12.40,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}खींच{\c&HFFFFFF&\b0} दिया, जिससे बाहर
+Dialogue: 0,0:00:12.40,0:00:12.62,Karaoke,,0,0,0,,खींच {\c&H00D4FF&\b1}दिया,{\c&HFFFFFF&\b0} जिससे बाहर
+Dialogue: 0,0:00:12.62,0:00:12.83,Karaoke,,0,0,0,,खींच दिया, {\c&H00D4FF&\b1}जिससे{\c&HFFFFFF&\b0} बाहर
+Dialogue: 0,0:00:12.83,0:00:13.05,Karaoke,,0,0,0,,खींच दिया, जिससे {\c&H00D4FF&\b1}बाहर{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:13.05,0:00:13.27,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0} दुनिया की आवाजें
+Dialogue: 0,0:00:13.27,0:00:13.49,Karaoke,,0,0,0,,की {\c&H00D4FF&\b1}दुनिया{\c&HFFFFFF&\b0} की आवाजें
+Dialogue: 0,0:00:13.49,0:00:13.70,Karaoke,,0,0,0,,की दुनिया {\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0} आवाजें
+Dialogue: 0,0:00:13.70,0:00:13.92,Karaoke,,0,0,0,,की दुनिया की {\c&H00D4FF&\b1}आवाजें{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:13.92,0:00:14.14,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}दब{\c&HFFFFFF&\b0} गईं। घबराहट के
+Dialogue: 0,0:00:14.14,0:00:14.36,Karaoke,,0,0,0,,दब {\c&H00D4FF&\b1}गईं।{\c&HFFFFFF&\b0} घबराहट के
+Dialogue: 0,0:00:14.36,0:00:14.57,Karaoke,,0,0,0,,दब गईं। {\c&H00D4FF&\b1}घबराहट{\c&HFFFFFF&\b0} के
+Dialogue: 0,0:00:14.57,0:00:14.79,Karaoke,,0,0,0,,दब गईं। घबराहट {\c&H00D4FF&\b1}के{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:14.79,0:00:15.01,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}बीच{\c&HFFFFFF&\b0} कालू ने नीलू
+Dialogue: 0,0:00:15.01,0:00:15.23,Karaoke,,0,0,0,,बीच {\c&H00D4FF&\b1}कालू{\c&HFFFFFF&\b0} ने नीलू
+Dialogue: 0,0:00:15.23,0:00:15.44,Karaoke,,0,0,0,,बीच कालू {\c&H00D4FF&\b1}ने{\c&HFFFFFF&\b0} नीलू
+Dialogue: 0,0:00:15.44,0:00:15.66,Karaoke,,0,0,0,,बीच कालू ने {\c&H00D4FF&\b1}नीलू{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:15.66,0:00:15.88,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}से{\c&HFFFFFF&\b0} अपना हुलिया बदलने
+Dialogue: 0,0:00:15.88,0:00:16.10,Karaoke,,0,0,0,,से {\c&H00D4FF&\b1}अपना{\c&HFFFFFF&\b0} हुलिया बदलने
+Dialogue: 0,0:00:16.10,0:00:16.31,Karaoke,,0,0,0,,से अपना {\c&H00D4FF&\b1}हुलिया{\c&HFFFFFF&\b0} बदलने
+Dialogue: 0,0:00:16.31,0:00:16.53,Karaoke,,0,0,0,,से अपना हुलिया {\c&H00D4FF&\b1}बदलने{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:16.53,0:00:16.75,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0} गुहार लगाई। नीलू
+Dialogue: 0,0:00:16.75,0:00:16.97,Karaoke,,0,0,0,,की {\c&H00D4FF&\b1}गुहार{\c&HFFFFFF&\b0} लगाई। नीलू
+Dialogue: 0,0:00:16.97,0:00:17.18,Karaoke,,0,0,0,,की गुहार {\c&H00D4FF&\b1}लगाई।{\c&HFFFFFF&\b0} नीलू
+Dialogue: 0,0:00:17.18,0:00:17.40,Karaoke,,0,0,0,,की गुहार लगाई। {\c&H00D4FF&\b1}नीलू{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:17.40,0:00:17.62,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0} आँखों में उलझन
+Dialogue: 0,0:00:17.62,0:00:17.84,Karaoke,,0,0,0,,की {\c&H00D4FF&\b1}आँखों{\c&HFFFFFF&\b0} में उलझन
+Dialogue: 0,0:00:17.84,0:00:18.05,Karaoke,,0,0,0,,की आँखों {\c&H00D4FF&\b1}में{\c&HFFFFFF&\b0} उलझन
+Dialogue: 0,0:00:18.05,0:00:18.27,Karaoke,,0,0,0,,की आँखों में {\c&H00D4FF&\b1}उलझन{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:18.27,0:00:18.49,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}थी,{\c&HFFFFFF&\b0} और उसकी नज़र
+Dialogue: 0,0:00:18.49,0:00:18.71,Karaoke,,0,0,0,,थी, {\c&H00D4FF&\b1}और{\c&HFFFFFF&\b0} उसकी नज़र
+Dialogue: 0,0:00:18.71,0:00:18.92,Karaoke,,0,0,0,,थी, और {\c&H00D4FF&\b1}उसकी{\c&HFFFFFF&\b0} नज़र
+Dialogue: 0,0:00:18.92,0:00:19.14,Karaoke,,0,0,0,,थी, और उसकी {\c&H00D4FF&\b1}नज़र{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:19.14,0:00:19.36,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}काउंटर{\c&HFFFFFF&\b0} पर उल्टे रखे
+Dialogue: 0,0:00:19.36,0:00:19.58,Karaoke,,0,0,0,,काउंटर {\c&H00D4FF&\b1}पर{\c&HFFFFFF&\b0} उल्टे रखे
+Dialogue: 0,0:00:19.58,0:00:19.79,Karaoke,,0,0,0,,काउंटर पर {\c&H00D4FF&\b1}उल्टे{\c&HFFFFFF&\b0} रखे
+Dialogue: 0,0:00:19.79,0:00:20.01,Karaoke,,0,0,0,,काउंटर पर उल्टे {\c&H00D4FF&\b1}रखे{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:20.01,0:00:20.23,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}फ़ोन{\c&HFFFFFF&\b0} की लाल बत्ती
+Dialogue: 0,0:00:20.23,0:00:20.45,Karaoke,,0,0,0,,फ़ोन {\c&H00D4FF&\b1}की{\c&HFFFFFF&\b0} लाल बत्ती
+Dialogue: 0,0:00:20.45,0:00:20.66,Karaoke,,0,0,0,,फ़ोन की {\c&H00D4FF&\b1}लाल{\c&HFFFFFF&\b0} बत्ती
+Dialogue: 0,0:00:20.66,0:00:20.88,Karaoke,,0,0,0,,फ़ोन की लाल {\c&H00D4FF&\b1}बत्ती{\c&HFFFFFF&\b0}
+Dialogue: 0,0:00:20.88,0:00:21.10,Karaoke,,0,0,0,,{\c&H00D4FF&\b1}पर{\c&HFFFFFF&\b0} ठहर गई।
+Dialogue: 0,0:00:21.10,0:00:21.32,Karaoke,,0,0,0,,पर {\c&H00D4FF&\b1}ठहर{\c&HFFFFFF&\b0} गई।
+Dialogue: 0,0:00:21.32,0:00:21.53,Karaoke,,0,0,0,,पर ठहर {\c&H00D4FF&\b1}गई।{\c&HFFFFFF&\b0}
