@@ -1,12 +1,9 @@
 {
-  "episode": "Episode 14",
+  "episode": "Episode 16",
   "title": "Kachcha Chittha 20 Episodes",
-  "left_title": "OTOWAVES",
-  "left_sub": "PRODUCTION",
-  "right_title": "PAARTH WADHWA",
-  "right_sub": "DIRECTOR",
-  "hook": "जब सारा काम पूरा हुआ, तो शीशे में दिखने वाला इंसान कोई और ही था।",
-  "chunks_count": 6,
-  "duration_sec": 38.41,
+  "emotion": "tense",
+  "duration_sec": 21.08,
+  "bg_kind": "gif",
+  "bg_file": "24F24DF0-359D-4214-9B03-77E855960E8E.gif",
   "source_book": "Kachcha_Chittha_20_Episodes.txt"
 }
