@@ -466,6 +466,7 @@ def main() -> int:
     parser.add_argument("--book", default="", help="Optional book filename inside incoming_books/")
     parser.add_argument("--reset", action="store_true", help="Reset state index to 0")
     parser.add_argument("--advance", action="store_true", help="Advance state index after rendering")
+    parser.add_argument("--paragraph-done", action="store_true", help="Mark current episode paragraph as finished before +1")
     args = parser.parse_args()
 
     state = read_json(STATE_PATH) if STATE_PATH.exists() else {"index": 0, "posted_ids": []}
@@ -482,8 +483,12 @@ def main() -> int:
 
     picked_gif = render_episode(book_path, ep, len(episodes), idx, last_gif)
 
-    if args.advance:
+    para_done = bool(args.paragraph_done or state.get("paragraph_complete", False))
+    if args.advance and para_done:
         state["index"] = (idx + 1) % len(episodes)
+        state["paragraph_complete"] = False
+    elif args.advance and not para_done:
+        print(f"HOLD_INDEX idx={idx} reason=paragraph_not_complete")
     if picked_gif:
         state["last_gif"] = picked_gif
     state["current_book"] = book_path.name
