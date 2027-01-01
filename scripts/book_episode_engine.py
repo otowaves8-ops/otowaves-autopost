@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Dynamic Book-Driven Reel Engine (Full Episode, No Line Cap, Karaoke ASS).
-Reads full episode narration from incoming_books/<book_file> + queue/book_state.json.
+Dynamic Book-Driven Reel Engine
+- GIF-first background priority
+- Series-wise publishing starting from index 0
+- One full paragraph per episode (no time/duration cap)
 """
 
 import argparse
@@ -58,8 +60,7 @@ def write_json(path: pathlib.Path, data: Dict[str, object]) -> None:
 def resolve_book_path(state: Dict[str, object], explicit_book: Optional[str]) -> pathlib.Path:
     if explicit_book:
         p = pathlib.Path(explicit_book)
-        candidates = [p, ROOT / p, BOOKS_DIR / p, BOOKS_DIR / p.name]
-        for c in candidates:
+        for c in (p, ROOT / p, BOOKS_DIR / p, BOOKS_DIR / p.name):
             if c.exists() and c.is_file():
                 return c
         raise FileNotFoundError(f"Book file not found: {explicit_book}")
@@ -80,37 +81,16 @@ def resolve_book_path(state: Dict[str, object], explicit_book: Optional[str]) ->
     raise FileNotFoundError(f"No non-empty book .txt file found in {BOOKS_DIR}")
 
 
-def split_full_episode_chunks(body: str) -> List[str]:
-    """Split full episode text into natural narration chunks with NO episode truncation."""
-    chunks: List[str] = []
+def body_to_single_paragraph(body: str) -> str:
+    """Keep the entire episode as one continuous paragraph with no truncation or time limit."""
+    parts: List[str] = []
     for raw_line in body.splitlines():
         line = re.sub(r"^\s*(?:[-*•]+|\d+[\.)])\s*", "", raw_line)
         line = clean_text(line)
         if not line or re.fullmatch(r"[-_=*~]{3,}", line):
             continue
-        sentences = [clean_text(p) for p in re.split(r"(?<=[।.!?])\s+", line) if clean_text(p)]
-        for sent in sentences or [line]:
-            if len(sent) <= 180:
-                chunks.append(sent)
-            else:
-                # Break very long paragraphs on commas/clauses so gTTS & captions stay synced
-                clauses = [clean_text(c) for c in re.split(r"[,;:]\s*", sent) if clean_text(c)]
-                buf = ""
-                for cl in clauses:
-                    cand = f"{buf} {cl}".strip() if buf else cl
-                    if len(cand) <= 160:
-                        buf = cand
-                    else:
-                        if buf:
-                            chunks.append(buf)
-                        for i in range(0, len(cl), 160):
-                            part = cl[i : i + 160].strip()
-                            if part:
-                                chunks.append(part)
-                        buf = ""
-                if buf:
-                    chunks.append(buf)
-    return chunks
+        parts.append(line)
+    return clean_text(" ".join(parts))
 
 
 def parse_book_episodes(book_path: pathlib.Path) -> List[Dict[str, object]]:
@@ -132,15 +112,15 @@ def parse_book_episodes(book_path: pathlib.Path) -> List[Dict[str, object]]:
         for idx, (start_i, ep_num, ep_title) in enumerate(markers):
             end_i = markers[idx + 1][0] if idx + 1 < len(markers) else len(lines)
             body = "\n".join(lines[start_i + 1 : end_i]).strip()
-            chunks = split_full_episode_chunks(body)
-            if chunks:
-                episodes.append({"ep": ep_num, "title": ep_title, "chunks": chunks})
+            para = body_to_single_paragraph(body)
+            if para:
+                episodes.append({"ep": ep_num, "title": ep_title, "paragraph": para})
     else:
         blocks = [b.strip() for b in re.split(r"\n\s*(?:-{3,}|={3,})\s*\n|\n{2,}", raw) if b.strip()]
-        for i, blk in enumerate(blocks, start=1):
-            chunks = split_full_episode_chunks(blk)
-            if chunks:
-                episodes.append({"ep": i, "title": f"Part {i}", "chunks": chunks})
+        for i, blk in enumerate(blocks):
+            para = body_to_single_paragraph(blk)
+            if para:
+                episodes.append({"ep": i, "title": f"Part {i}", "paragraph": para})
 
     if not episodes:
         raise ValueError(f"Could not parse any episodes from {book_path}")
@@ -148,7 +128,6 @@ def parse_book_episodes(book_path: pathlib.Path) -> List[Dict[str, object]]:
 
 
 def find_fonts() -> Tuple[str, str]:
-    """Return (hindi_font_path, latin_font_path)."""
     hindi_candidates = [
         "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
         "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
@@ -200,78 +179,91 @@ def ass_escape(s: str) -> str:
     return s.replace("\\", " ").replace("{", "(").replace("}", ")")
 
 
-def build_bg_image(ep_num: int, line_idx: int, out_png: pathlib.Path) -> None:
-    out_png.parent.mkdir(parents=True, exist_ok=True)
-    bgs = sorted(BG_DIR.glob("bg_*.jpg")) if BG_DIR.exists() else []
-    if bgs:
-        src = bgs[(ep_num * 7 + line_idx) % len(bgs)]
-        im = Image.open(src).convert("RGB")
-        scale = max(W / im.width, H / im.height)
-        im = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
-        x0 = (im.width - W) // 2
-        y0 = (im.height - H) // 2
-        im = im.crop((x0, y0, x0 + W, y0 + H))
-        im = ImageEnhance.Contrast(im).enhance(1.15)
-        im.save(out_png)
-        return
-
-    im = Image.new("RGB", (W, H), (16, 16, 22))
-    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    od = ImageDraw.Draw(ov)
-    od.ellipse([-100 + (line_idx % 4) * 120, 500, 780 + (line_idx % 4) * 90, 1380], fill=(255, 200, 0, 75))
-    ov = ov.filter(ImageFilter.GaussianBlur(100))
-    Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB").save(out_png)
+def list_priority_gifs() -> List[pathlib.Path]:
+    if not BG_DIR.exists():
+        return []
+    gifs = sorted(
+        {p.resolve() for p in BG_DIR.rglob("*.gif") if p.is_file() and p.stat().st_size > 0},
+        key=lambda p: p.name.lower(),
+    )
+    return gifs
 
 
-def synth_tts(text: str, mp3_p: pathlib.Path, wav_p: pathlib.Path) -> float:
-    mp3_p.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        gTTS(text=text, lang="hi", tld="co.in", slow=False).save(str(mp3_p))
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(mp3_p),
-                "-af", "atempo=1.15,loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-ar", "44100", "-ac", "1", str(wav_p),
-            ],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-    except Exception:
-        fallback_dur = max(2.2, min(8.0, len(text) * 0.06))
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={fallback_dur:.2f}",
-                "-ar", "44100", "-ac", "1", str(wav_p),
-            ],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
+def pick_bg_media(ep_num: int, slot_idx: int) -> Tuple[str, Optional[pathlib.Path]]:
+    gifs = list_priority_gifs()
+    if gifs:
+        return "gif", gifs[(ep_num * 3 + slot_idx) % len(gifs)]
+
+    jpgs = sorted(BG_DIR.glob("bg_*.jpg")) if BG_DIR.exists() else []
+    if jpgs:
+        return "jpg", jpgs[(ep_num * 7 + slot_idx) % len(jpgs)]
+
+    return "proc", None
+
+
+def synth_paragraph_tts(paragraph: str, work_dir: pathlib.Path) -> Tuple[pathlib.Path, float]:
+    """Synthesize full paragraph audio with NO duration cap."""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    # Split only for gTTS request stability, then concatenate seamlessly into one audio track
+    sentences = [clean_text(s) for s in re.split(r"(?<=[।.!?])\s+", paragraph) if clean_text(s)]
+    segments = sentences or [paragraph]
+
+    part_wavs: List[pathlib.Path] = []
+    for idx, seg in enumerate(segments):
+        mp3_p = work_dir / f"seg_{idx}.mp3"
+        wav_p = work_dir / f"seg_{idx}.wav"
+        try:
+            gTTS(text=seg, lang="hi", tld="co.in", slow=False).save(str(mp3_p))
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-i", str(mp3_p),
+                    "-af", "atempo=1.12,loudnorm=I=-16:TP=-1.5:LRA=11",
+                    "-ar", "44100", "-ac", "1", str(wav_p),
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            dur = max(2.5, len(seg) * 0.065)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={dur:.2f}",
+                    "-ar", "44100", "-ac", "1", str(wav_p),
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        part_wavs.append(wav_p)
+
+    concat_txt = work_dir / "audio_concat.txt"
+    concat_txt.write_text("".join(f"file '{w.resolve()}'\n" for w in part_wavs), encoding="utf-8")
+    full_wav = work_dir / "full_episode.wav"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(full_wav)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
     probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(wav_p)],
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(full_wav)],
         capture_output=True, text=True, check=True,
     )
-    try:
-        return max(0.8, float(probe.stdout.strip()))
-    except Exception:
-        return 2.5
+    dur = max(1.0, float(probe.stdout.strip()))
+    return full_wav, dur
 
 
-def build_karaoke_events(cursor: float, dur: float, text: str) -> List[str]:
-    """Generate word-by-word karaoke highlight events across the chunk duration."""
-    words = [ass_escape(w) for w in text.split() if ass_escape(w)]
+def build_karaoke_events(total_dur: float, paragraph: str) -> List[str]:
+    words = [ass_escape(w) for w in paragraph.split() if ass_escape(w)]
     if not words:
         return []
-    # Group into short windows (up to 4 words) so karaoke stays readable on mobile Reels
     events: List[str] = []
     win = 4
     total_w = len(words)
     for start_i in range(0, total_w, win):
         group = words[start_i : start_i + win]
-        t0 = cursor + (start_i / total_w) * dur
-        t1 = cursor + ((start_i + len(group)) / total_w) * dur
+        t0 = (start_i / total_w) * total_dur
+        t1 = ((start_i + len(group)) / total_w) * total_dur
         if t1 <= t0:
             t1 = t0 + 0.25
-        span = max(0.2, t1 - t0)
-        w_dur = span / len(group)
-        for j, active_word in enumerate(group):
+        w_dur = max(0.15, (t1 - t0) / len(group))
+        for j in range(len(group)):
             wt0 = t0 + j * w_dur
             wt1 = t1 if j == len(group) - 1 else (t0 + (j + 1) * w_dur)
             parts = []
@@ -280,71 +272,67 @@ def build_karaoke_events(cursor: float, dur: float, text: str) -> List[str]:
                     parts.append(f"{{\\c&H00D4FF&\\b1}}{w}{{\\c&HFFFFFF&\\b0}}")
                 else:
                     parts.append(w)
-            line_ass = " ".join(parts)
-            events.append(f"Dialogue: 0,{fmt_ass(wt0)},{fmt_ass(wt1)},Karaoke,,0,0,0,,{line_ass}")
-    return events
+            events.append(f"Dialogue: 0,{fmt_ass(wt0)},{fmt_ass(wt1)},Karaoke,,0,0,0,,{' '.join(parts)}")
+    return [ev for ev in events if not any(ch in ev for ch in ("□", "▯", "▭", "\ufffd"))]
 
 
-def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: int) -> None:
+def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: int, series_idx: int) -> None:
     ep_num = int(ep["ep"])
     ep_title = clean_text(str(ep["title"]))
-    chunks: List[str] = list(ep["chunks"])  # type: ignore[arg-type]
-    hook_wrapped = "\n".join(textwrap.wrap(chunks[0], width=34)[:2])
+    paragraph = clean_text(str(ep["paragraph"]))
+    hook_wrapped = "\n".join(textwrap.wrap(paragraph, width=36)[:2])
 
     if BUILD_DIR.exists():
         shutil.rmtree(BUILD_DIR)
-    lines_dir = BUILD_DIR / "lines"
-    lines_dir.mkdir(parents=True, exist_ok=True)
+    work_dir = BUILD_DIR / "ep_work"
+    work_dir.mkdir(parents=True, exist_ok=True)
     READY_NEW.mkdir(parents=True, exist_ok=True)
+
+    full_wav, dur = synth_paragraph_tts(paragraph, work_dir)
+    kind, media_path = pick_bg_media(series_idx, 0)
+    print(f"BG_SELECTED kind={kind} file={media_path.name if media_path else 'procedural'} dur={dur:.2f}s")
+
+    merged_p = BUILD_DIR / "merged.mp4"
+    if kind == "gif" and media_path is not None:
+        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p"
+        cmd = [
+            "ffmpeg", "-y",
+            "-ignore_loop", "0", "-stream_loop", "-1", "-i", str(media_path),
+            "-i", str(full_wav),
+            "-vf", vf, "-map", "0:v", "-map", "1:a",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(merged_p),
+        ]
+    else:
+        img_p = work_dir / "bg.png"
+        if kind == "jpg" and media_path is not None:
+            im = Image.open(media_path).convert("RGB")
+            scale = max(W / im.width, H / im.height)
+            im = im.resize((int(im.width * scale), int(im.height * scale)), Image.Resampling.LANCZOS)
+            im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width + W) // 2, (im.height + H) // 2))
+            im = ImageEnhance.Contrast(im).enhance(1.15)
+            im.save(img_p)
+        else:
+            im = Image.new("RGB", (W, H), (16, 16, 22))
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(ov).ellipse([120, 520, 960, 1360], fill=(255, 200, 0, 75))
+            Image.alpha_composite(im.convert("RGBA"), ov.filter(ImageFilter.GaussianBlur(100))).convert("RGB").save(img_p)
+        frames = max(1, int(math.ceil(dur * FPS)))
+        vf = f"scale=1220:2168,zoompan=z='1.0+0.03*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p"
+        cmd = [
+            "ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-i", str(full_wav),
+            "-vf", vf, "-map", "0:v", "-map", "1:a",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(merged_p),
+        ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     hindi_font, latin_font = find_fonts()
     karaoke_font_name = "Noto Sans Devanagari" if "NotoSansDevanagari" in hindi_font else (
         "Lohit Devanagari" if "Lohit" in hindi_font else "DejaVu Sans"
     )
-    print(f"FONTS hindi={hindi_font} latin={latin_font} ass_style={karaoke_font_name}")
-
-    clips: List[pathlib.Path] = []
-    ass_events: List[str] = []
-    cursor = 0.0
-
-    for i, text_hi in enumerate(chunks):
-        mp3_p = lines_dir / f"line_{i}.mp3"
-        wav_p = lines_dir / f"line_{i}.wav"
-        img_p = lines_dir / f"bg_{i}.png"
-        clip_p = lines_dir / f"clip_{i}.mp4"
-
-        dur = synth_tts(text_hi, mp3_p, wav_p)
-        build_bg_image(ep_num, i, img_p)
-
-        ass_events.extend(build_karaoke_events(cursor, dur, text_hi))
-        cursor += dur
-
-        frames = max(1, int(math.ceil(dur * FPS)))
-        vf = (
-            f"scale=1220:2168,"
-            f"zoompan=z='1.0+0.04*on/{frames}':x='iw/2-(iw/zoom/2)+14*sin(on/26)':y='ih/2-(ih/zoom/2)+12*cos(on/30)':"
-            f"d={frames}:s={W}x{H}:fps={FPS},format=yuv420p"
-        )
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-i", str(wav_p),
-                "-vf", vf, "-map", "0:v", "-map", "1:a",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-                "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(clip_p),
-            ],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        clips.append(clip_p)
-
-    concat_p = lines_dir / "concat.txt"
-    concat_p.write_text("".join(f"file '{c.resolve()}'\n" for c in clips), encoding="utf-8")
-    merged_p = BUILD_DIR / "merged.mp4"
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_p), "-c", "copy", str(merged_p)],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-
     ass_p = BUILD_DIR / "words.ass"
+    ass_events = build_karaoke_events(dur, paragraph)
     ass_header = [
         "[Script Info]",
         "ScriptType: v4.00+",
@@ -396,34 +384,29 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
     (READY_V2 / ".gitkeep").write_text("", encoding="utf-8")
     shutil.copy2(out_new, READY_V2 / "reel.mp4")
 
-    overlay_meta = {
-        "episode": f"Episode {ep_num}",
-        "title": book_title,
-        "left_title": "OTOWAVES",
-        "left_sub": "PRODUCTION",
-        "right_title": "PAARTH WADHWA",
-        "right_sub": "DIRECTOR",
-        "hook": chunks[0],
-        "chunks_count": len(chunks),
-        "duration_sec": round(cursor, 2),
-        "source_book": book_path.name,
-    }
     caption = (
         f"Book: {book_title}\n"
-        f"Episode: एपिसोड {ep_num:02d}: {ep_title} ({ep_num}/{total_eps})\n"
+        f"Episode: एपिसोड {ep_num:02d}: {ep_title} ({series_idx + 1}/{total_eps})\n"
         f"Production: Otowaves\n"
         f"Director: Paarth Wadhwa\n\n"
         f"#Otowaves #KachchaChittha #HindiStories #Reels\n"
     )
-    write_json(READY_V2 / "overlay.json", overlay_meta)
+    write_json(READY_V2 / "overlay.json", {
+        "episode": f"Episode {ep_num}",
+        "title": book_title,
+        "duration_sec": round(dur, 2),
+        "bg_kind": kind,
+        "bg_file": media_path.name if media_path else "procedural",
+        "source_book": book_path.name,
+    })
     (READY_V2 / "caption.txt").write_text(caption, encoding="utf-8")
     (READY_V2 / "reel.txt").write_text(caption, encoding="utf-8")
     (READY_NEW / "caption.txt").write_text(caption, encoding="utf-8")
-    (READY_NEW / "script.txt").write_text("\n".join(chunks) + "\n", encoding="utf-8")
+    (READY_NEW / "script.txt").write_text(paragraph + "\n", encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Full-episode dynamic book reel builder")
+    parser = argparse.ArgumentParser(description="Series-wise one-paragraph-per-episode reel engine")
     parser.add_argument("--book", default="", help="Optional book filename inside incoming_books/")
     parser.add_argument("--reset", action="store_true", help="Reset state index to 0")
     parser.add_argument("--advance", action="store_true", help="Advance state index after rendering")
@@ -440,7 +423,7 @@ def main() -> int:
     idx = int(state.get("index", 0)) % len(episodes)
     ep = episodes[idx]
 
-    render_episode(book_path, ep, len(episodes))
+    render_episode(book_path, ep, len(episodes), idx)
 
     if args.advance:
         state["index"] = (idx + 1) % len(episodes)
@@ -448,7 +431,7 @@ def main() -> int:
     state["active_book"] = book_path.name
     write_json(STATE_PATH, state)
 
-    print(f"BOOK_ENGINE_OK book={book_path.name} episode={ep['ep']}/{len(episodes)} chunks={len(ep['chunks'])} out={READY_V2 / 'reel.mp4'}")
+    print(f"BOOK_ENGINE_OK book={book_path.name} series_idx={idx} ep={ep['ep']}/{len(episodes)} out={READY_V2 / 'reel.mp4'}")
     return 0
 
 
