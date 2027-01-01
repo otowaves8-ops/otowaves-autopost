@@ -1,10 +1,12 @@
 {
-  "episode": "Episode 4",
+  "episode": "Episode 6",
   "title": "Kachcha Chittha 20 Episodes",
   "left_title": "OTOWAVES",
   "left_sub": "PRODUCTION",
   "right_title": "PAARTH WADHWA",
   "right_sub": "DIRECTOR",
-  "hook": "कालू के क़दम बिना सोचे-समझे वैन की तरफ़ बढ़ गए।",
+  "hook": "बाहर गली में दोपहर की हल्की धूप फैली थी जब कालू की माँ शांति ने नीले लकड़ी के दरवाज़े पर धीरे से दस्तक दी।",
+  "chunks_count": 7,
+  "duration_sec": 37.85,
   "source_book": "Kachcha_Chittha_20_Episodes.txt"
 }
