@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Dynamic Book-Driven Reel Engine
+Otowaves Book Episode Engine
 - GIF-first background priority
-- Series-wise publishing starting from index 0
-- One full paragraph per episode (no time/duration cap)
+- Series-wise one-paragraph-per-episode (no duration cap)
+- Paragraph emotion detection (tense, comedy, emotional, dramatic)
+- Emotion-shaped TTS voice + story-matched BGM ducking
 """
 
 import argparse
@@ -28,6 +29,7 @@ FPS = 30
 STATE_PATH = ROOT / "queue" / "book_state.json"
 BOOKS_DIR = ROOT / "incoming_books"
 BG_DIR = ROOT / "assets" / "backgrounds"
+BGM_DIR = ROOT / "assets" / "bgm"
 READY_NEW = ROOT / "queue" / "ready_new"
 READY_V2 = ROOT / "queue" / "ready_v2"
 BUILD_DIR = ROOT / "build_new"
@@ -37,10 +39,36 @@ HEADING_RE = re.compile(
     re.IGNORECASE,
 )
 
+EMOTION_RULES: Dict[str, Tuple[List[str], Dict[str, float]]] = {
+    "tense": (
+        [
+            "डर", "खौफ", "दहशत", "खतरा", "साजिश", "अंधेरा", "शीशे", "लाश", "खून",
+            "पुलिस", "छुपा", "भाग", "सन्नाटा", "आवाज", "दस्तक", "रहस्य", "धोखा",
+            "fear", "dark", "blood", "kill", "trap", "secret", "gun", "shadow",
+        ],
+        {"pitch": 0.94, "tempo": 1.06, "bgm_db": -16.0, "bass_g": 4.5},
+    ),
+    "comedy": (
+        [
+            "हंस", "हँसी", "मजाक", "मज़ाक", "पागल", "बेवकूफ", "जुगाड़", "कॉमेडी",
+            "चटपटा", "नौटंकी", "उल्टा", "ठहाका", "funny", "joke", "crazy", "laugh",
+        ],
+        {"pitch": 1.06, "tempo": 1.16, "bgm_db": -15.0, "bass_g": 1.5},
+    ),
+    "emotional": (
+        [
+            "आंसू", "रोया", "रोना", "दर्द", "याद", "माँ", "पिता", "अकेला", "दिल",
+            "टूटा", "विदा", "मोहब्बत", "प्यार", "sad", "cry", "tears", "heart",
+        ],
+        {"pitch": 0.97, "tempo": 0.98, "bgm_db": -17.5, "bass_g": 2.0},
+    ),
+}
+
 
 def clean_text(text: str) -> str:
     s = str(text or "")
     s = re.sub(r"[\u200b-\u200f\u202a-\u202e\ufeff\x00-\x08\x0b\x0c\x0e-\x1f]", "", s)
+    s = re.sub(r"[□▯▭\ufffd]", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
@@ -82,7 +110,6 @@ def resolve_book_path(state: Dict[str, object], explicit_book: Optional[str]) ->
 
 
 def body_to_single_paragraph(body: str) -> str:
-    """Keep the entire episode as one continuous paragraph with no truncation or time limit."""
     parts: List[str] = []
     for raw_line in body.splitlines():
         line = re.sub(r"^\s*(?:[-*•]+|\d+[\.)])\s*", "", raw_line)
@@ -127,6 +154,125 @@ def parse_book_episodes(book_path: pathlib.Path) -> List[Dict[str, object]]:
     return episodes
 
 
+def detect_emotion(paragraph: str) -> str:
+    low = paragraph.lower()
+    scores = {k: 0 for k in EMOTION_RULES}
+    for mood, (keywords, _) in EMOTION_RULES.items():
+        for kw in keywords:
+            if kw in low:
+                scores[mood] += 1
+    best_mood, best_score = max(scores.items(), key=lambda kv: kv[1])
+    return best_mood if best_score > 0 else "dramatic"
+
+
+def build_bgm_track(mood: str, dur: float, out_bgm: pathlib.Path) -> pathlib.Path:
+    """Pick custom BGM from assets/bgm/<mood>.* if present, else synthesize mood BGM."""
+    out_bgm.parent.mkdir(parents=True, exist_ok=True)
+    if BGM_DIR.exists():
+        for ext in (".mp3", ".wav", ".m4a", ".ogg"):
+            matches = sorted(BGM_DIR.glob(f"{mood}*{ext}"))
+            if matches:
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(matches[0]),
+                        "-t", f"{dur:.2f}", "-ar", "44100", "-ac", "1", str(out_bgm),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+                return out_bgm
+
+    if mood == "tense":
+        expr = "0.22*sin(2*PI*55*t)*(0.5+0.5*sin(2*PI*0.35*t)) + 0.12*sin(2*PI*116.54*t)"
+    elif mood == "comedy":
+        expr = "0.18*sin(2*PI*261.63*t)*abs(sin(2*PI*2.2*t)) + 0.12*sin(2*PI*392.0*t)*abs(sin(2*PI*1.1*t))"
+    elif mood == "emotional":
+        expr = "0.18*sin(2*PI*146.83*t) + 0.12*sin(2*PI*220.0*t)*(0.6+0.4*sin(2*PI*0.25*t))"
+    else:
+        expr = "0.15*sin(2*PI*98.0*t) + 0.08*sin(2*PI*146.83*t)"
+
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-f", "lavfi",
+            "-i", f"aevalsrc='{expr}':s=44100:d={dur:.2f}",
+            "-af", "lowpass=f=900,afade=t=in:st=0:d=1.2,afade=t=out:st=" + f"{max(0.0, dur-1.5):.2f}:d=1.5",
+            "-ar", "44100", "-ac", "1", str(out_bgm),
+        ],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    return out_bgm
+
+
+def synth_paragraph_audio(paragraph: str, mood: str, work_dir: pathlib.Path) -> Tuple[pathlib.Path, float]:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    cfg = EMOTION_RULES.get(mood, ("", {"pitch": 1.0, "tempo": 1.08, "bgm_db": -16.5, "bass_g": 2.5}))[1]
+    pitch = cfg["pitch"]
+    tempo = cfg["tempo"]
+    bgm_db = cfg["bgm_db"]
+    bass_g = cfg["bass_g"]
+
+    sentences = [clean_text(s) for s in re.split(r"(?<=[।.!?])\s+", paragraph) if clean_text(s)]
+    segments = sentences or [paragraph]
+
+    part_wavs: List[pathlib.Path] = []
+    for idx, seg in enumerate(segments):
+        mp3_p = work_dir / f"seg_{idx}.mp3"
+        wav_p = work_dir / f"seg_{idx}.wav"
+        try:
+            gTTS(text=seg, lang="hi", tld="co.in", slow=False).save(str(mp3_p))
+            # Emotion-shaped voice: asetrate shifts pitch, atempo restores natural cadence
+            rate_hz = int(44100 * pitch)
+            rel_tempo = max(0.5, min(2.0, tempo / pitch))
+            af = (
+                f"asetrate={rate_hz},aresample=44100,atempo={rel_tempo:.3f},"
+                f"equalizer=f=180:width_type=o:w=1.5:g={bass_g},"
+                f"loudnorm=I=-16:TP=-1.5:LRA=11"
+            )
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(mp3_p), "-af", af, "-ar", "44100", "-ac", "1", str(wav_p)],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            dur_fb = max(2.5, len(seg) * 0.065)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={dur_fb:.2f}",
+                    "-ar", "44100", "-ac", "1", str(wav_p),
+                ],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        part_wavs.append(wav_p)
+
+    concat_txt = work_dir / "voice_concat.txt"
+    concat_txt.write_text("".join(f"file '{w.resolve()}'\n" for w in part_wavs), encoding="utf-8")
+    voice_wav = work_dir / "voice_full.wav"
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(voice_wav)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(voice_wav)],
+        capture_output=True, text=True, check=True,
+    )
+    dur = max(1.0, float(probe.stdout.strip()))
+
+    bgm_wav = build_bgm_track(mood, dur, work_dir / "bgm_full.wav")
+    mixed_wav = work_dir / "final_mix.wav"
+    fc = (
+        f"[0:a]volume=1.0[v];"
+        f"[1:a]volume={bgm_db}dB[b];"
+        f"[v][b]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-15:TP=-1.5:LRA=11[out]"
+    )
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(voice_wav), "-i", str(bgm_wav),
+            "-filter_complex", fc, "-map", "[out]", "-ar", "44100", "-ac", "1", str(mixed_wav),
+        ],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    return mixed_wav, dur
+
+
 def find_fonts() -> Tuple[str, str]:
     hindi_candidates = [
         "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
@@ -137,21 +283,15 @@ def find_fonts() -> Tuple[str, str]:
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
     ]
-
     hindi_font = next((p for p in hindi_candidates if os.path.exists(p)), "")
-    if not hindi_font:
-        font_root = pathlib.Path("/usr/share/fonts")
-        if font_root.exists():
-            for fp in sorted(font_root.rglob("*.ttf")):
-                n = fp.name.lower()
-                if "deva" in n or "lohit" in n or "hindi" in n:
-                    hindi_font = str(fp)
-                    break
-
+    if not hindi_font and pathlib.Path("/usr/share/fonts").exists():
+        for fp in sorted(pathlib.Path("/usr/share/fonts").rglob("*.ttf")):
+            n = fp.name.lower()
+            if "deva" in n or "lohit" in n or "hindi" in n:
+                hindi_font = str(fp)
+                break
     latin_font = next((p for p in latin_candidates if os.path.exists(p)), hindi_font)
-    if not hindi_font:
-        hindi_font = latin_font
-    return hindi_font, latin_font
+    return hindi_font or latin_font, latin_font or hindi_font
 
 
 def esc_drawtext(s: str) -> str:
@@ -182,71 +322,20 @@ def ass_escape(s: str) -> str:
 def list_priority_gifs() -> List[pathlib.Path]:
     if not BG_DIR.exists():
         return []
-    gifs = sorted(
+    return sorted(
         {p.resolve() for p in BG_DIR.rglob("*.gif") if p.is_file() and p.stat().st_size > 0},
         key=lambda p: p.name.lower(),
     )
-    return gifs
 
 
-def pick_bg_media(ep_num: int, slot_idx: int) -> Tuple[str, Optional[pathlib.Path]]:
+def pick_bg_media(series_idx: int) -> Tuple[str, Optional[pathlib.Path]]:
     gifs = list_priority_gifs()
     if gifs:
-        return "gif", gifs[(ep_num * 3 + slot_idx) % len(gifs)]
-
+        return "gif", gifs[series_idx % len(gifs)]
     jpgs = sorted(BG_DIR.glob("bg_*.jpg")) if BG_DIR.exists() else []
     if jpgs:
-        return "jpg", jpgs[(ep_num * 7 + slot_idx) % len(jpgs)]
-
+        return "jpg", jpgs[series_idx % len(jpgs)]
     return "proc", None
-
-
-def synth_paragraph_tts(paragraph: str, work_dir: pathlib.Path) -> Tuple[pathlib.Path, float]:
-    """Synthesize full paragraph audio with NO duration cap."""
-    work_dir.mkdir(parents=True, exist_ok=True)
-    # Split only for gTTS request stability, then concatenate seamlessly into one audio track
-    sentences = [clean_text(s) for s in re.split(r"(?<=[।.!?])\s+", paragraph) if clean_text(s)]
-    segments = sentences or [paragraph]
-
-    part_wavs: List[pathlib.Path] = []
-    for idx, seg in enumerate(segments):
-        mp3_p = work_dir / f"seg_{idx}.mp3"
-        wav_p = work_dir / f"seg_{idx}.wav"
-        try:
-            gTTS(text=seg, lang="hi", tld="co.in", slow=False).save(str(mp3_p))
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-i", str(mp3_p),
-                    "-af", "atempo=1.12,loudnorm=I=-16:TP=-1.5:LRA=11",
-                    "-ar", "44100", "-ac", "1", str(wav_p),
-                ],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
-        except Exception:
-            dur = max(2.5, len(seg) * 0.065)
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=220:duration={dur:.2f}",
-                    "-ar", "44100", "-ac", "1", str(wav_p),
-                ],
-                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            )
-        part_wavs.append(wav_p)
-
-    concat_txt = work_dir / "audio_concat.txt"
-    concat_txt.write_text("".join(f"file '{w.resolve()}'\n" for w in part_wavs), encoding="utf-8")
-    full_wav = work_dir / "full_episode.wav"
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c", "copy", str(full_wav)],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-
-    probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(full_wav)],
-        capture_output=True, text=True, check=True,
-    )
-    dur = max(1.0, float(probe.stdout.strip()))
-    return full_wav, dur
 
 
 def build_karaoke_events(total_dur: float, paragraph: str) -> List[str]:
@@ -266,20 +355,19 @@ def build_karaoke_events(total_dur: float, paragraph: str) -> List[str]:
         for j in range(len(group)):
             wt0 = t0 + j * w_dur
             wt1 = t1 if j == len(group) - 1 else (t0 + (j + 1) * w_dur)
-            parts = []
-            for k, w in enumerate(group):
-                if k == j:
-                    parts.append(f"{{\\c&H00D4FF&\\b1}}{w}{{\\c&HFFFFFF&\\b0}}")
-                else:
-                    parts.append(w)
+            parts = [
+                f"{{\\c&H00D4FF&\\b1}}{w}{{\\c&HFFFFFF&\\b0}}" if k == j else w
+                for k, w in enumerate(group)
+            ]
             events.append(f"Dialogue: 0,{fmt_ass(wt0)},{fmt_ass(wt1)},Karaoke,,0,0,0,,{' '.join(parts)}")
-    return [ev for ev in events if not any(ch in ev for ch in ("□", "▯", "▭", "\ufffd"))]
+    return events
 
 
 def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: int, series_idx: int) -> None:
     ep_num = int(ep["ep"])
     ep_title = clean_text(str(ep["title"]))
     paragraph = clean_text(str(ep["paragraph"]))
+    mood = detect_emotion(paragraph)
     hook_wrapped = "\n".join(textwrap.wrap(paragraph, width=36)[:2])
 
     if BUILD_DIR.exists():
@@ -288,18 +376,16 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
     work_dir.mkdir(parents=True, exist_ok=True)
     READY_NEW.mkdir(parents=True, exist_ok=True)
 
-    full_wav, dur = synth_paragraph_tts(paragraph, work_dir)
-    kind, media_path = pick_bg_media(series_idx, 0)
-    print(f"BG_SELECTED kind={kind} file={media_path.name if media_path else 'procedural'} dur={dur:.2f}s")
+    mixed_wav, dur = synth_paragraph_audio(paragraph, mood, work_dir)
+    kind, media_path = pick_bg_media(series_idx)
+    print(f"EP_RENDER mood={mood} bg_kind={kind} bg_file={media_path.name if media_path else 'proc'} dur={dur:.2f}s")
 
     merged_p = BUILD_DIR / "merged.mp4"
     if kind == "gif" and media_path is not None:
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p"
         cmd = [
-            "ffmpeg", "-y",
-            "-ignore_loop", "0", "-stream_loop", "-1", "-i", str(media_path),
-            "-i", str(full_wav),
-            "-vf", vf, "-map", "0:v", "-map", "1:a",
+            "ffmpeg", "-y", "-ignore_loop", "0", "-stream_loop", "-1", "-i", str(media_path),
+            "-i", str(mixed_wav), "-vf", vf, "-map", "0:v", "-map", "1:a",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(merged_p),
         ]
@@ -320,7 +406,7 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
         frames = max(1, int(math.ceil(dur * FPS)))
         vf = f"scale=1220:2168,zoompan=z='1.0+0.03*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p"
         cmd = [
-            "ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-i", str(full_wav),
+            "ffmpeg", "-y", "-loop", "1", "-i", str(img_p), "-i", str(mixed_wav),
             "-vf", vf, "-map", "0:v", "-map", "1:a",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", str(merged_p),
@@ -394,9 +480,10 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
     write_json(READY_V2 / "overlay.json", {
         "episode": f"Episode {ep_num}",
         "title": book_title,
+        "emotion": mood,
         "duration_sec": round(dur, 2),
         "bg_kind": kind,
-        "bg_file": media_path.name if media_path else "procedural",
+        "bg_file": media_path.name if media_path else "proc",
         "source_book": book_path.name,
     })
     (READY_V2 / "caption.txt").write_text(caption, encoding="utf-8")
@@ -406,7 +493,7 @@ def render_episode(book_path: pathlib.Path, ep: Dict[str, object], total_eps: in
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Series-wise one-paragraph-per-episode reel engine")
+    parser = argparse.ArgumentParser(description="Emotion-aware series-wise book reel engine")
     parser.add_argument("--book", default="", help="Optional book filename inside incoming_books/")
     parser.add_argument("--reset", action="store_true", help="Reset state index to 0")
     parser.add_argument("--advance", action="store_true", help="Advance state index after rendering")
