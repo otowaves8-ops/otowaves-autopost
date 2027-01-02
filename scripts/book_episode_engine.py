@@ -154,7 +154,7 @@ def try_edge_tts(text: str, out_mp3: pathlib.Path, mood: str) -> bool:
     except Exception:
         return False
 
-    rate_map = {"tense": "+6%", "comedy": "+12%", "emotional": "0%", "dramatic": "+6%"}
+    rate_map = {"tense": "+14%", "comedy": "+20%", "emotional": "+8%", "dramatic": "+14%"}
     rate = rate_map.get(mood, "0%")
 
     async def _run() -> None:
